@@ -1,0 +1,3133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef2f8">
+<title>LocNote · 位置记录</title>
+<style>
+/* ===================== 主题 ===================== */
+:root{
+  --bg:#eef2f8;
+  --surface:#ffffff;
+  --text:#141a24;
+  --muted:#8b95a7;
+  --line:#e8edf5;
+  --primary:#3d7dff;
+  --primary-2:#5b93ff;
+  --primary-3:#2f6ae8;
+  --primary-rgb:61,125,255;
+  --primary-soft:#e9f0ff;
+  --mint:#12c79b;
+  --warn:#ff8a3d;
+  --danger:#ef4b5c;
+  --r-xl:26px;
+  --r-l:20px;
+  --r-m:14px;
+  --shadow:0 8px 28px rgba(23,43,77,.08);
+  --shadow-s:0 3px 12px rgba(23,43,77,.06);
+  --kb:0px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(110px + env(safe-area-inset-bottom));
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea{font-family:inherit;font-size:16px;color:inherit}
+img{display:block}
+[hidden]{display:none !important}
+
+.app{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* ===================== 顶部 ===================== */
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(14px + env(safe-area-inset-top)) 12px 10px;margin:0 -16px;
+  background:rgba(238,242,248,.62);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);
+  backdrop-filter:saturate(180%) blur(18px);
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:42px;height:42px;border-radius:14px;overflow:hidden;
+  box-shadow:0 6px 16px rgba(var(--primary-rgb),.28);
+}
+.logo .lg{width:100%;height:100%;display:block;object-fit:cover}
+.logo .lg-dark,.about-logo .lg-dark{display:none !important}
+html[data-mode="dark"] .logo .lg-light,html[data-mode="dark"] .about-logo .lg-light{display:none !important}
+html[data-mode="dark"] .logo .lg-dark,html[data-mode="dark"] .about-logo .lg-dark{display:block !important}
+.brand h1{margin:0;font-size:19px;letter-spacing:.4px;font-weight:700}
+.brand p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.icon-btn{
+  width:42px;height:42px;border-radius:14px;background:var(--surface);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  box-shadow:var(--shadow-s);transition:transform .18s;
+}
+.icon-btn:active{transform:scale(.94)}
+
+.env-warn{
+  display:none;margin:0 0 12px;padding:11px 14px;border-radius:14px;
+  background:#fff7e8;border:1px solid #ffe1b3;color:#94601a;font-size:12px;line-height:1.6;
+}
+.env-warn.show{display:block}
+.env-warn b{font-weight:700}
+
+/* ===================== 搜索 ===================== */
+.search-wrap{position:relative;margin:6px 0 12px}
+.search-wrap .s-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.45;pointer-events:none}
+#search{
+  width:100%;height:50px;border:none;outline:none;border-radius:var(--r-l);
+  background:var(--surface);padding:0 44px 0 42px;box-shadow:var(--shadow-s);font-size:15px;
+}
+#search::placeholder{color:#aab3c2}
+#search::-webkit-search-cancel-button{-webkit-appearance:none}
+.clear-btn{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:50%;background:#eef1f6;color:var(--muted);
+  display:none;align-items:center;justify-content:center;font-size:14px;
+}
+.clear-btn.show{display:flex}
+
+/* ===================== 筛选 ===================== */
+.filters{margin-bottom:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;height:34px;padding:0 15px;border-radius:11px;
+  background:var(--surface);color:#5d6a7e;font-size:13.5px;
+  display:flex;align-items:center;box-shadow:var(--shadow-s);transition:.2s;border:1px solid transparent;
+}
+.chip.on{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(var(--primary-rgb),.3)}
+.segment{display:flex;background:#e5eaf3;border-radius:14px;padding:4px;gap:4px}
+.segment button{flex:1;height:36px;border-radius:11px;font-size:13.5px;color:#6b7788;transition:.22s}
+.segment button.on{background:var(--surface);color:var(--text);font-weight:600;box-shadow:var(--shadow-s)}
+
+/* ===================== 卡片 ===================== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:12px}
+.card{
+  background:var(--surface);border-radius:var(--r-l);overflow:hidden;
+  box-shadow:var(--shadow-s);transition:transform .2s;position:relative;animation:pop .28s ease both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.card:active{transform:scale(.975)}
+.card .thumb{
+  position:relative;aspect-ratio:4/3;background:linear-gradient(140deg,#f2f6fc,#e7eef9);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .thumb .ph{font-size:30px;opacity:.35}
+.card .body{padding:10px 12px 12px}
+.card .name{
+  font-size:14.5px;font-weight:650;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card .loc{
+  margin-top:4px;font-size:12px;color:var(--muted);
+  display:flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.badge{position:absolute;top:8px;left:8px;font-size:10.5px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.92);color:var(--warn);font-weight:600}
+.badge.cat{left:auto;right:8px;color:#4a6da8}
+.badge.gps{top:auto;bottom:8px;left:8px;color:#0f8f74}
+.lockmark{position:absolute;bottom:8px;right:8px;font-size:10px;color:#7d8ba0;background:rgba(255,255,255,.9);border-radius:7px;padding:2px 6px}
+.card.done{opacity:.62}
+.card.done .thumb img{filter:grayscale(.4)}
+
+/* 未解锁时的锁屏缩略图 */
+.thumb.locked{background:linear-gradient(140deg,#eef1f6,#e3e9f2)}
+.thumb .lock-icon{font-size:26px;opacity:.5}
+.loc.locked{color:#aab3c2}
+
+/* 主题色选择 */
+.theme-label{font-size:12.5px;color:var(--muted);margin:18px 2px 2px}
+.theme-row{display:flex;gap:12px;flex-wrap:wrap;padding:10px 2px 2px}
+.swatch{
+  width:36px;height:36px;border-radius:50%;position:relative;
+  border:2px solid #fff;box-shadow:0 2px 8px rgba(20,30,50,.16);
+  transition:transform .18s;display:flex;align-items:center;justify-content:center;
+}
+.swatch:active{transform:scale(.92)}
+.swatch.on{transform:scale(1.08);box-shadow:0 0 0 2px var(--primary),0 4px 12px rgba(20,30,50,.18)}
+.swatch .tick{color:#fff;font-size:15px;font-weight:700;line-height:1}
+
+/* 开发者信息 */
+.dev{text-align:center;margin:30px 0 2px}
+.dev-by{font-size:13px;font-weight:600;color:#4a5668;letter-spacing:.2px}
+.dev-with{margin-top:3px}
+.dev-with a{font-size:11.5px;color:#a7b1c0;text-decoration:none;border-bottom:1px dotted #cdd5e1;padding-bottom:1px}
+
+/* ===================== 空状态 ===================== */
+.empty{display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;color:var(--muted);text-align:center}
+.empty.show{display:flex}
+.empty .big{font-size:52px;opacity:.28;margin-bottom:14px}
+.empty h3{margin:0 0 6px;font-size:15px;color:#5c6879;font-weight:600}
+.empty p{margin:0;font-size:13px}
+
+/* ===================== 悬浮按钮 ===================== */
+.fab{
+  position:fixed;right:20px;bottom:calc(24px + env(safe-area-inset-bottom));
+  width:60px;height:60px;border-radius:22px;
+  background:linear-gradient(140deg,var(--primary-2),var(--primary) 55%,var(--primary-3));
+  color:#fff;font-size:30px;font-weight:300;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 26px rgba(var(--primary-rgb),.4);transition:transform .22s,opacity .22s;z-index:40;padding-bottom:3px;
+}
+.fab:active{transform:scale(.92)}
+.fab.hide{transform:translateY(120px);opacity:0;pointer-events:none}
+
+/* ===================== 弹层 ===================== */
+.backdrop{
+  position:fixed;inset:0;background:rgba(15,22,35,.42);
+  opacity:0;pointer-events:none;transition:opacity .3s;z-index:50;backdrop-filter:blur(2px);
+}
+.backdrop.open{opacity:1;pointer-events:auto}
+
+.sheet{
+  position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:60;
+  max-width:760px;margin:0 auto;background:var(--surface);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;transform:translateY(105%);
+  transition:transform .34s cubic-bezier(.32,.72,0,1);
+  max-height:calc(100vh - var(--kb,0px) - 32px);
+  display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(15,22,35,.14);
+}
+.sheet.open{transform:translateY(0)}
+.sheet-head{padding:10px 20px 8px;flex:0 0 auto;position:relative}
+.grabber{width:40px;height:4px;border-radius:99px;background:#e2e8f1;margin:0 auto 12px}
+.sheet-head h2{margin:0;font-size:17px;font-weight:700;text-align:center;line-height:34px}
+
+.back-btn,.edit-btn{
+  position:absolute;top:18px;width:34px;height:34px;border-radius:50%;
+  background:#eef1f6;color:#4a5668;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .16s,background .2s;
+}
+.back-btn{left:16px}
+.edit-btn{right:16px}
+.back-btn:active,.edit-btn:active{transform:scale(.9);background:#e3e8f0}
+
+.sheet-body{
+  overflow-y:auto;padding:4px 20px calc(28px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling:touch;
+  transition:padding-bottom .22s ease;
+}
+/* 输入框聚焦时给底部额外留白，防止被输入法挡住 */
+.sheet.kb .sheet-body{padding-bottom:calc(220px + env(safe-area-inset-bottom))}
+input,textarea{scroll-margin-bottom:120px}
+
+/* ===================== 表单 ===================== */
+.field{margin-bottom:18px}
+.field > label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:8px;font-weight:500;letter-spacing:.3px}
+.input,.textarea{
+  width:100%;border:1.5px solid var(--line);background:#f8fafd;
+  border-radius:var(--r-m);padding:13px 14px;outline:none;transition:.2s;font-size:15px;
+}
+.input:focus,.textarea:focus{border-color:#b7cdfc;background:#fff;box-shadow:0 0 0 4px rgba(var(--primary-rgb),.08)}
+.textarea{resize:none;min-height:78px;line-height:1.55}
+
+.photo-row{display:flex;gap:10px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.photo-row::-webkit-scrollbar{display:none}
+.photo-item{position:relative;flex:0 0 auto}
+.photo-item img{width:82px;height:82px;object-fit:cover;border-radius:var(--r-m)}
+.photo-del{
+  position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;
+  background:rgba(20,26,36,.78);color:#fff;font-size:13px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.photo-add{
+  flex:0 0 auto;width:82px;height:82px;border-radius:var(--r-m);
+  border:1.5px dashed #d3dced;background:#f8fafd;color:#9aa6b8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;
+}
+.photo-add span:first-child{font-size:22px;font-weight:300}
+
+.cat-list{display:flex;flex-wrap:wrap;gap:8px}
+.cat-opt{
+  height:34px;padding:0 14px;border-radius:11px;background:#f3f6fb;
+  color:#5d6a7e;font-size:13px;border:1.5px solid transparent;transition:.18s;
+}
+.cat-opt.on{background:var(--primary-soft);color:var(--primary);border-color:#bcd2ff;font-weight:600}
+.cat-opt.new{background:#fff;border:1.5px dashed #cdd8e8;color:#8b95a7}
+.cat-add-row{display:flex;gap:8px;margin-top:10px}
+.cat-add-row .input{padding:10px 12px;font-size:14px}
+.mini-btn{flex:0 0 auto;height:44px;padding:0 16px;border-radius:12px;background:var(--primary);color:#fff;font-size:14px;font-weight:600}
+
+.switch-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#f8fafd;border-radius:var(--r-m);padding:12px 14px;
+}
+.switch-row .t{font-size:14px}
+.switch-row .d{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.switch{width:48px;height:28px;border-radius:99px;background:#dbe2ee;position:relative;transition:.24s;flex:0 0 auto}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.16);transition:.24s}
+.switch.on{background:var(--primary)}
+.switch.on::after{left:23px}
+
+.geo-box{background:#f8fafd;border:1.5px solid var(--line);border-radius:var(--r-m);padding:12px 14px}
+.geo-info{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:10px;word-break:break-all}
+.geo-info b{color:#0f8f74;font-weight:600}
+.geo-actions{display:flex;gap:8px;flex-wrap:wrap}
+.geo-btn{
+  height:38px;padding:0 14px;border-radius:11px;background:#fff;
+  border:1.5px solid #dce4f0;color:#44536b;font-size:13px;font-weight:500;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.geo-btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.geo-btn:active{transform:scale(.97)}
+.geo-btn[disabled]{opacity:.5}
+
+.btn{width:100%;height:52px;border-radius:16px;font-size:15.5px;font-weight:600;transition:transform .16s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(140deg,var(--primary-2),var(--primary) 60%,var(--primary-3));color:#fff;box-shadow:0 8px 20px rgba(var(--primary-rgb),.3)}
+.btn-ghost{background:#f3f6fb;color:#4a5668}
+.btn-danger{background:#fdeef0;color:var(--danger)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.btn-row{display:flex;gap:10px;margin-top:10px}
+.btn-row .btn{flex:1}
+
+.tip{background:#f4f8ff;border-radius:var(--r-m);padding:13px 14px;font-size:12.5px;color:#5d7290;line-height:1.65;margin-bottom:16px}
+.tip b{color:#31517d}
+.sec-title{
+  font-size:16px;color:var(--text);letter-spacing:.2px;font-weight:700;
+  margin:32px 2px 12px;display:flex;align-items:center;gap:8px;
+}
+.sec-title::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--primary);opacity:.85}
+.sec-title.first{margin-top:4px}
+.sub-title{font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:.2px;margin:0 2px 8px}
+
+/* 关于 */
+.about{
+  display:flex;align-items:center;gap:14px;background:#f8fafd;
+  border-radius:var(--r-m);padding:14px;
+}
+.about-logo{
+  width:52px;height:52px;border-radius:16px;flex:0 0 auto;overflow:hidden;
+  box-shadow:0 6px 16px rgba(var(--primary-rgb),.26);
+}
+.about-logo .lg{width:100%;height:100%;display:block;object-fit:cover}
+html[data-mode="dark"] .logo,html[data-mode="dark"] .about-logo{box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.about-main{min-width:0}
+.about-name{font-size:16px;font-weight:700;letter-spacing:.3px}
+.about-ver{font-size:11.5px;color:var(--muted);margin-top:2px}
+.about-dev{font-size:12px;color:#4a5668;font-weight:600;margin-top:7px}
+.about-with{margin-top:2px}
+.about-with a{font-size:11px;color:#a7b1c0;text-decoration:none;border-bottom:1px dotted #cdd5e1}
+
+/* 反馈选项 */
+.fb-opt{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:15px;background:#f5f8fd;margin-bottom:10px;text-align:left;transition:.16s}
+.fb-opt:active{transform:scale(.985);background:#eef3fc}
+.fb-opt b{display:block;font-size:14.5px;font-weight:600;color:var(--text)}
+.fb-opt i{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
+.fb-ic{width:38px;height:38px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+
+/* ===================== 详情页 ===================== */
+.d-name{font-size:21px;font-weight:700;margin:16px 0 10px;line-height:1.35;word-break:break-word}
+.d-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tag{height:26px;line-height:26px;padding:0 10px;border-radius:9px;background:#f0f4fa;color:#5d6a7e;font-size:12px}
+.tag.out{background:#fff3e8;color:#b5762b}
+.tag.gps{background:#e8faf4;color:#0f8f74}
+.d-card{background:#f8fafd;border-radius:18px;padding:6px 16px;margin-bottom:12px}
+.d-row{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eef2f8}
+.d-row:last-child{border-bottom:none}
+.d-k{flex:0 0 64px;font-size:12.5px;color:#9aa6b8;line-height:1.7}
+.d-v{flex:1;font-size:14px;word-break:break-all;line-height:1.7}
+.ph-scroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px;scrollbar-width:none}
+.ph-scroll::-webkit-scrollbar{display:none}
+.ph-scroll img{flex:0 0 auto;width:86%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;scroll-snap-align:center;background:#eef2f8}
+.ph-empty{
+  aspect-ratio:16/9;border-radius:18px;background:linear-gradient(140deg,#f2f6fc,#e7eef9);
+  display:flex;align-items:center;justify-content:center;font-size:44px;opacity:.4;margin-top:10px;
+}
+
+/* ===================== 密钥输入格（单行 · 下划线样式） ===================== */
+.krow{display:flex;align-items:flex-end;gap:1px;width:100%;margin:18px 0 6px}
+.kcell{
+  flex:1 1 0;min-width:0;height:34px;
+  border:none;border-bottom:2px solid #d8e0ea;background:transparent;border-radius:0;
+  text-align:center;font-size:12px;font-weight:700;color:var(--text);
+  text-transform:uppercase;outline:none;padding:0;caret-color:var(--primary);
+  transition:border-color .18s,color .18s;-webkit-appearance:none;
+}
+.kcell:focus{border-bottom-color:var(--primary);background:rgba(var(--primary-rgb),.05)}
+.kcell.filled{border-bottom-color:var(--primary);color:var(--primary)}
+.kdash{flex:0 0 auto;width:5px;text-align:center;color:#d5dce6;font-size:10px;line-height:34px;user-select:none}
+
+/* ===================== 解锁层 ===================== */
+.lock{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,22,35,.5);backdrop-filter:blur(6px)}
+.lock.open{display:flex}
+.lock-card{
+  width:100%;max-width:340px;background:#fff;border-radius:24px;
+  padding:24px 22px 20px;text-align:center;box-shadow:0 20px 50px rgba(10,20,40,.25);
+  animation:pin .28s ease both;max-height:90vh;overflow-y:auto;
+}
+@keyframes pin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.lock-card.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.lock-card .ico{font-size:28px;margin-bottom:6px}
+.lock-card h3{margin:0 0 5px;font-size:16px}
+.lock-card .sub{margin:0 0 16px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.dots{display:flex;justify-content:center;gap:12px;margin:14px 0 18px}
+.dot{width:14px;height:14px;border-radius:50%;border:1.8px solid #ced8e8;transition:.18s}
+.dot.f{background:var(--primary);border-color:var(--primary);transform:scale(1.06)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.key{height:52px;border-radius:16px;background:#f3f6fb;font-size:21px;font-weight:500;display:flex;align-items:center;justify-content:center;transition:.12s}
+.key:active{background:#e3ebf9;transform:scale(.96)}
+.key.ghost{background:transparent;font-size:16px;color:var(--muted)}
+.lock-cancel{margin-top:10px;font-size:13.5px;color:var(--muted);padding:8px 16px}
+.lock-card .input{text-align:center;letter-spacing:2px;margin-bottom:12px}
+.pad-label{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#3f4a5a;
+  background:#f1f3f7;border-radius:8px;padding:4px 10px;margin-bottom:4px;
+}
+
+/* ===================== 密码圆点：填充+光晕+粒子 ===================== */
+.dot{position:relative}
+.dot.pop{animation:dotPop .38s cubic-bezier(.2,.8,.3,1)}
+@keyframes dotPop{
+  0%{transform:scale(.5);box-shadow:0 0 0 0 rgba(var(--primary-rgb),.55)}
+  55%{transform:scale(1.18);box-shadow:0 0 0 8px rgba(var(--primary-rgb),0)}
+  100%{transform:scale(1.06);box-shadow:0 0 0 0 rgba(var(--primary-rgb),0)}
+}
+.dot .pt{
+  position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;
+  border-radius:50%;background:var(--primary);pointer-events:none;
+  animation:ptFly .62s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes ptFly{
+  0%{opacity:.9;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.25)}
+}
+.key.press{background:linear-gradient(140deg,var(--primary-2),var(--primary));color:#fff;transform:scale(.94);box-shadow:0 6px 16px rgba(var(--primary-rgb),.32)}
+
+/* 未解锁缩略图里的分类图标 */
+.thumb .cat-emoji{font-size:28px;line-height:1;filter:saturate(.95)}
+.chip-emo{margin-right:5px;font-size:13px}
+
+/* ===================== 大图查看 ===================== */
+.viewer{position:fixed;inset:0;z-index:95;background:#070b11;display:none;touch-action:none;overflow:hidden}
+.viewer.open{display:block}
+#vwImg{
+  position:absolute;left:50%;top:50%;max-width:96vw;max-height:82vh;
+  transform-origin:center;transform:translate(-50%,-50%);
+  will-change:transform;user-select:none;-webkit-user-drag:none;
+  border-radius:8px;transition:opacity .18s;
+}
+.vw-top{
+  position:absolute;top:0;left:0;right:0;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+}
+.vw-idx{color:rgba(255,255,255,.72);font-size:12.5px;background:rgba(255,255,255,.12);padding:5px 11px;border-radius:20px}
+.vw-close{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
+.vw-close:active{background:rgba(255,255,255,.3)}
+.vw-bar{
+  position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  display:flex;gap:7px;padding:8px;border-radius:18px;z-index:2;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
+}
+.vw-btn{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center}
+.vw-btn:active{background:rgba(255,255,255,.26)}
+#vwImg.settle{transition:transform .3s cubic-bezier(.22,.75,.3,1)}
+
+/* 设置里的锁信息行 */
+.lock-panel{background:#f8fafd;border-radius:var(--r-m);padding:14px}
+.lock-panel-t{font-size:14px;font-weight:600}
+.lock-panel-d{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.lock-panel-n{font-size:11.5px;color:var(--primary);margin-top:7px;font-weight:500}
+.mini-btn.ghost{height:36px;padding:0 14px;border-radius:11px;background:#f3f6fb;color:#4a5668;font-size:13px;font-weight:500}
+.lock-btn{right:60px;font-size:15px}
+.lock-btn.on{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(var(--primary-rgb),.3)}
+.lock-btn.on:active{background:var(--primary-3)}
+.tag.locktag{background:#eef4ff;color:#3b62a8}
+
+/* ===================== 通用弹窗 ===================== */
+.modal{
+  position:fixed;inset:0;z-index:85;display:none;align-items:center;justify-content:center;
+  padding:18px;padding-bottom:calc(18px + var(--kb,0px));
+  background:rgba(15,22,35,.5);backdrop-filter:blur(6px);
+}
+.modal.open{display:flex}
+.modal-card{
+  width:100%;max-width:380px;max-height:calc(88vh - var(--kb,0px));overflow-y:auto;background:#fff;
+  border-radius:24px;padding:22px 18px 18px;box-shadow:0 20px 50px rgba(10,20,40,.25);
+  animation:pin .26s ease both;
+}
+.modal-card h3{margin:0 0 6px;font-size:16.5px;text-align:center}
+.modal-card .sub{margin:0 0 16px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.65}
+.modal-card .lock-cancel{display:block;margin:6px auto 0;text-align:center}
+
+.key-box{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#f4f8ff;border:1.5px dashed #c5d8fb;border-radius:var(--r-m);padding:14px;margin-bottom:12px;
+}
+.key-text{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:14px;letter-spacing:.6px;color:#1c3a6b;font-weight:600;word-break:break-all;line-height:1.6;
+}
+.copy-btn{flex:0 0 auto;height:34px;padding:0 12px;border-radius:10px;background:var(--primary);color:#fff;font-size:12.5px;font-weight:600}
+.warn-note{font-size:12px;color:#a06a2c;background:#fff8ec;padding:10px 12px;border-radius:12px;margin:0 0 12px;line-height:1.6}
+.warn-note b{font-weight:700}
+.danger-note{background:#fdeef0;color:#b2404f}
+
+/* ===================== 线条图标 ===================== */
+.i{display:inline-block;vertical-align:-3px;flex:0 0 auto;pointer-events:none}
+.loc svg{opacity:.8}
+.tag{display:inline-flex;align-items:center;gap:4px}
+.big svg{opacity:.55}
+.vw-btn svg{pointer-events:none}
+
+/* ===================== 批量管理 ===================== */
+.top-acts{display:flex;gap:8px;align-items:center}
+.batch-top{display:none;align-items:center;justify-content:space-between;width:100%;gap:8px}
+.batch-on .brand,.batch-on .top-acts{display:none}
+.batch-on .batch-top{display:flex}
+.batch-txt{font-size:14px;color:var(--primary);font-weight:600;padding:6px 2px}
+.batch-title{font-size:15px;font-weight:700}
+.pick{
+  position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;z-index:3;
+  border:2px solid #fff;background:rgba(18,28,44,.32);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.18s;
+}
+.pick svg{opacity:0;transform:scale(.5);transition:.16s}
+.pick.on{background:var(--primary)}
+.pick.on svg{opacity:1;transform:none}
+.card.picking .badge.cat{display:none}
+.card.sel{box-shadow:0 0 0 2px var(--primary),var(--shadow-s)}
+.batch-bar{
+  position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;
+  border-radius:20px;padding:11px 14px;display:none;gap:10px;align-items:center;
+  background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:0 10px 30px rgba(20,30,50,.16);
+}
+.batch-on .batch-bar{display:flex}
+.batch-on .fab{display:none}
+.batch-bar .bb-info{flex:0 0 auto;font-size:11px;color:var(--muted);line-height:1.35}
+.batch-bar .bb-info b{display:block;color:var(--text);font-size:13.5px;font-weight:700}
+.bb-acts{flex:1;display:flex;gap:6px;justify-content:flex-end}
+.bb-btn{
+  height:38px;padding:0 11px;border-radius:12px;background:#eef3fa;color:#41506b;
+  font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;transition:transform .16s;
+}
+.bb-btn:active{transform:scale(.95)}
+.bb-btn.danger{background:#fdeef0;color:#c0414f}
+.bb-btn:disabled{opacity:.4;pointer-events:none}
+
+/* 位置历史 */
+.d-move{
+  display:inline-flex;align-items:center;gap:5px;height:29px;padding:0 11px;border-radius:9px;margin-top:9px;
+  background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:600;
+}
+.d-move:active{transform:scale(.96)}
+.hist-head{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:2px 4px 8px}
+.hist-item{display:flex;gap:10px;padding:10px 14px;background:#f8fafd;border-radius:14px;margin-bottom:8px}
+.hist-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);opacity:.35;margin-top:6px;flex:0 0 auto}
+.hist-time{font-size:11.5px;color:#9aa6b8}
+.hist-loc{font-size:13px;line-height:1.5;margin-top:2px;word-break:break-word}
+.hist-empty{font-size:12.5px;color:#a7b1c0;background:#f8fafd;border-radius:14px;padding:12px 14px}
+
+/* ===================== 深色模式 ===================== */
+html[data-mode="dark"]{
+  --bg:#0f131a;--surface:#171d26;--text:#e6ecf5;--muted:#8d99ab;--line:#28313d;
+  --shadow:0 8px 28px rgba(0,0,0,.5);--shadow-s:0 3px 12px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+html[data-mode="dark"] .topbar{background:rgba(15,19,26,.62)}
+html[data-mode="dark"] .batch-bar{background:rgba(23,29,38,.94)}
+html[data-mode="dark"] .bb-btn{background:#1e2632;color:#a8b4c6}
+html[data-mode="dark"] .bb-btn.danger{background:#3a1c22;color:#ff8f9a}
+html[data-mode="dark"] .hist-item,html[data-mode="dark"] .hist-empty{background:#131923}
+html[data-mode="dark"] .clear-btn{background:#232c39;color:#93a0b2}
+html[data-mode="dark"] #search{color:#e6ecf5}
+html[data-mode="dark"] #search::placeholder{color:#6d7a8d}
+html[data-mode="dark"] .chip{color:#a8b4c6}
+html[data-mode="dark"] .card .thumb{background:linear-gradient(140deg,#1c2431,#212a38)}
+html[data-mode="dark"] .thumb.locked{background:linear-gradient(140deg,#1b2431,#202a38)}
+html[data-mode="dark"] .badge{background:rgba(23,29,38,.92)}
+html[data-mode="dark"] .input,html[data-mode="dark"] .textarea{background:#131923;border-color:#2a3340}
+html[data-mode="dark"] .input:focus,html[data-mode="dark"] .textarea:focus{background:#111721;border-color:var(--primary)}
+html[data-mode="dark"] .photo-add{background:#131923;border-color:#2c3644;color:#7e8b9d}
+html[data-mode="dark"] .cat-opt{background:#1e2632;color:#a8b4c6}
+html[data-mode="dark"] .cat-opt.on{background:var(--primary-soft);color:var(--primary-2);border-color:rgba(var(--primary-rgb),.5)}
+html[data-mode="dark"] .cat-opt.new{background:transparent;border-color:#33404f;color:#8b98aa}
+html[data-mode="dark"] .mini-btn.ghost{background:#1e2632;color:#c3cddb}
+html[data-mode="dark"] .switch-row{background:#131923}
+html[data-mode="dark"] .switch{background:#2b3442}
+html[data-mode="dark"] .switch.on{background:var(--primary)}
+html[data-mode="dark"] .geo-box{background:#131923;border-color:#2a3340}
+html[data-mode="dark"] .geo-btn{background:#1c2431;border-color:#2d3745;color:#c3cddb}
+html[data-mode="dark"] .btn-ghost{background:#1e2632;color:#c3cddb}
+html[data-mode="dark"] .btn-danger{background:#2c1720;color:#ef8291}
+html[data-mode="dark"] .tip{background:#16202e;color:#9db0c7}
+html[data-mode="dark"] .tip b{color:#cfe0f5}
+html[data-mode="dark"] .d-card{background:#131923}
+html[data-mode="dark"] .d-row{border-color:#232c38}
+html[data-mode="dark"] .tag{background:#1e2632;color:#a8b4c6}
+html[data-mode="dark"] .tag.out{background:#2a2118;color:#d0a46a}
+html[data-mode="dark"] .tag.gps{background:#10251f;color:#5fd0ac}
+html[data-mode="dark"] .tag.locktag{background:#182437;color:#8fb2e8}
+html[data-mode="dark"] .ph-empty{background:linear-gradient(140deg,#18202c,#1d2634)}
+html[data-mode="dark"] .kcell{border-bottom-color:#2b3543;color:#dbe4f0}
+html[data-mode="dark"] .kdash{color:#2f3a48}
+html[data-mode="dark"] .lock-card,html[data-mode="dark"] .modal-card{background:#171d26}
+html[data-mode="dark"] .dot{border-color:#3a4757}
+html[data-mode="dark"] .key{background:#1e2632;color:#e6ecf5}
+html[data-mode="dark"] .key:active{background:#27313f}
+html[data-mode="dark"] .key-box{background:#141c27;border-color:rgba(var(--primary-rgb),.4)}
+html[data-mode="dark"] .key-text{color:#bcd4f5}
+html[data-mode="dark"] .warn-note{background:#2a2113;color:#d8ab6a}
+html[data-mode="dark"] .danger-note{background:#2c1720;color:#ec8a99}
+html[data-mode="dark"] .env-warn{background:#2a2113;border-color:#4a3a1e;color:#d8ab6a}
+html[data-mode="dark"] .back-btn,html[data-mode="dark"] .edit-btn{background:rgba(35,45,58,.92);color:#c9d4e2}
+html[data-mode="dark"] .grabber{background:#39434f}
+html[data-mode="dark"] .photo-del{background:rgba(10,14,20,.8)}
+html[data-mode="dark"] .vw-bar{background:rgba(30,38,50,.75)}
+html[data-mode="dark"] .vw-btn{background:rgba(255,255,255,.08)}
+html[data-mode="dark"] .vw-idx{background:rgba(255,255,255,.1)}
+html[data-mode="dark"] .dev-by{color:#9aa7b8}
+html[data-mode="dark"] .dev-with a{color:#6f7d8f;border-color:#33404f}
+html[data-mode="dark"] .sheet{box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+html[data-mode="dark"] .sec-title{color:#dbe4f0}
+html[data-mode="dark"] .about{background:#131923}
+html[data-mode="dark"] .about-dev{color:#b8c4d4}
+html[data-mode="dark"] .about-with a{color:#6f7d8f;border-color:#33404f}
+html[data-mode="dark"] .fb-opt{background:#1b2430}
+html[data-mode="dark"] .fb-opt:active{background:#222d3c}
+html[data-mode="dark"] .lock-panel{background:#131923}
+html[data-mode="dark"] .lock-panel-n{color:var(--primary-2)}
+html[data-mode="dark"] .lock-btn.on{background:rgba(var(--primary-rgb),.9);color:#fff}
+
+/* ===================== 轻提示 ===================== */
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  z-index:99;background:rgba(20,26,36,.9);color:#fff;font-size:13.5px;padding:11px 20px;
+  border-radius:14px;opacity:0;pointer-events:none;transition:.28s;max-width:80vw;text-align:center;backdrop-filter:blur(8px);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<script>
+/* 首屏先定深色，避免闪白 */
+(function(){
+  try{
+    var m = localStorage.getItem('item-locator-mode');
+    if(!m) m = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    if(m === 'dark') document.documentElement.dataset.mode = 'dark';
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><img class="lg lg-light" alt="LocNote"><img class="lg lg-dark" alt="LocNote"></div>
+      <div>
+        <h1>LocNote</h1>
+        <p id="stat">共 0 件物品</p>
+      </div>
+    </div>
+    <div class="top-acts">
+      <button class="icon-btn" id="btnBatch" aria-label="批量管理"><span data-ic="checks" data-size="21"></span></button>
+      <button class="icon-btn" id="btnBackup" aria-label="设置"><span data-ic="settings" data-size="21"></span></button>
+    </div>
+    <div class="batch-top">
+      <button class="batch-txt" id="btnBatchCancel">取消</button>
+      <span class="batch-title" id="batchTitle">批量管理</span>
+      <button class="batch-txt" id="btnBatchAll">全选</button>
+    </div>
+  </header>
+
+  <div class="env-warn" id="envWarn"></div>
+
+  <div class="search-wrap">
+    <span class="s-icon" data-ic="search" data-size="17"></span>
+    <input id="search" type="search" placeholder="搜名称 / 位置 / 备注 / 拼音" autocomplete="off">
+    <button class="clear-btn" id="btnClear" aria-label="清空"><span data-ic="close" data-size="13"></span></button>
+  </div>
+
+  <div class="filters">
+    <div class="chips" id="catChips"></div>
+  </div>
+
+  <main class="grid" id="list"></main>
+  <div class="empty" id="empty">
+    <div class="big" data-ic="folder" data-size="54"></div>
+    <h3 id="emptyTitle">还没有记录任何物品</h3>
+    <p id="emptyDesc">点右下角「＋」，第一次把东西的位置记下来</p>
+  </div>
+</div>
+
+<div class="batch-bar" id="batchBar">
+  <div class="bb-info"><b id="bbCount">已选 0 件</b>选中后操作</div>
+  <div class="bb-acts">
+    <button class="bb-btn" id="bbLock"><span data-ic="lock" data-size="15"></span>加锁</button>
+    <button class="bb-btn" id="bbCat"><span data-ic="tag" data-size="15"></span>分类</button>
+    <button class="bb-btn danger" id="bbDel"><span data-ic="trash" data-size="15"></span>删除</button>
+  </div>
+</div>
+
+<button class="fab" id="btnAdd" aria-label="新增物品"><span data-ic="plus" data-size="26"></span></button>
+
+<div class="backdrop" id="backdrop"></div>
+
+<!-- ============ 物品详情（预览） ============ -->
+<div class="sheet" id="sheetDetail">
+  <div class="sheet-head">
+    <div class="grabber"></div>
+    <button class="back-btn" data-close aria-label="返回">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <h2>物品信息</h2>
+    <button class="edit-btn lock-btn" id="btnDetailLock" aria-label="物品锁"><span data-ic="lock" data-size="17"></span></button>
+    <button class="edit-btn" id="btnDetailEdit" aria-label="编辑">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>
+      </svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="detailBody"></div>
+</div>
+
+<!-- ============ 编辑面板 ============ -->
+<div class="sheet" id="sheetEdit">
+  <div class="sheet-head">
+    <div class="grabber"></div>
+    <button class="back-btn" data-close aria-label="返回">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <h2 id="editTitle">新增物品</h2>
+  </div>
+  <div class="sheet-body">
+    <div class="field">
+      <label>照片（可不填）</label>
+      <div class="photo-row" id="photoRow"></div>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden>
+    </div>
+
+    <div class="field">
+      <label>物品名称</label>
+      <input class="input" id="fName" placeholder="如：汽车钥匙、充电宝" maxlength="30">
+    </div>
+
+    <div class="field">
+      <label>存放位置（文字描述）</label>
+      <input class="input" id="fLoc" placeholder="如：书房第二层书架" maxlength="40" list="locList" autocomplete="off">
+      <datalist id="locList"></datalist>
+    </div>
+
+    <div class="field">
+      <label>GPS 坐标（户外用，可不填）</label>
+      <div class="geo-box">
+        <div class="geo-info" id="geoInfo">尚未记录坐标</div>
+        <div class="geo-actions">
+          <button class="geo-btn primary" id="btnGeo"><span data-ic="crosshair" data-size="15"></span> 获取当前位置</button>
+          <button class="geo-btn" id="btnGeoMap" hidden><span data-ic="map" data-size="15"></span> 地图查看</button>
+          <button class="geo-btn" id="btnGeoClear" hidden>清除</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>分类</label>
+      <div class="cat-list" id="catList"></div>
+      <div class="cat-add-row" id="catAddRow" hidden>
+        <input class="input" id="catNewInput" placeholder="新分类名，如：厨房" maxlength="8">
+        <button class="mini-btn" id="catNewOk">添加</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>备注（可不填）</label>
+      <textarea class="textarea" id="fRemark" placeholder="数量、购买时间、注意事项…" maxlength="200"></textarea>
+    </div>
+
+    <div class="field">
+      <div class="switch-row">
+        <div>
+          <div class="t">单独设置这件物品的锁</div>
+          <div class="d">开或关都会覆盖「全部加锁」；不动就跟随全局</div>
+        </div>
+        <div class="switch" id="fLock"></div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="btnSave">保存</button>
+    <div class="btn-row" id="editActions"></div>
+  </div>
+</div>
+
+<!-- ============ 设置面板 ============ -->
+<div class="sheet" id="sheetSettings">
+  <div class="sheet-head">
+    <div class="grabber"></div>
+    <button class="back-btn" data-close aria-label="返回">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <h2>设置</h2>
+  </div>
+  <div class="sheet-body">
+
+    <div class="sec-title first">安全</div>
+    <div class="sub-title">物品锁</div>
+    <div class="lock-panel">
+      <div class="lock-panel-t">物品锁密码</div>
+      <div class="lock-panel-d" id="lockStateDesc">还没有设置密码</div>
+      <div class="lock-panel-n" id="lockCount">还没有物品加锁</div>
+    </div>
+    <div class="btn-row" id="lockActions"></div>
+
+    <div class="sec-title">备份</div>
+    <div class="tip">
+      数据全部存在<b>这台设备本地</b>，不上传任何服务器。<br>
+      备份用密钥加密，密钥与物品锁密码互相独立。
+    </div>
+
+    <button class="btn btn-primary" id="btnGenKey">生成恢复密钥并备份</button>
+
+    <div class="sub-title" style="margin-top:22px">恢复备份</div>
+    <button class="btn btn-ghost" id="btnChooseFile">选择备份文件</button>
+    <p id="fileName" style="font-size:12px;color:#9aa6b8;text-align:center;margin:8px 0 0">选择后输入密钥即可恢复</p>
+    <input type="file" id="importFile" accept=".locbackup,text/plain,application/octet-stream" hidden>
+
+    <div class="sec-title">个性化</div>
+    <div class="switch-row">
+      <div>
+        <div class="t">深色模式</div>
+        <div class="d">夜间或暗光环境下更护眼</div>
+      </div>
+      <div class="switch" id="darkSwitch"></div>
+    </div>
+    <div class="theme-label">主题色</div>
+    <div class="theme-row" id="themeRow"></div>
+
+    <div class="sec-title">关于</div>
+    <div class="about">
+      <div class="about-logo"><img class="lg lg-light" alt="Location Note"><img class="lg lg-dark" alt="Location Note"></div>
+      <div class="about-main">
+        <div class="about-name">Location Note</div>
+        <div class="about-ver">版本 1.0.0 · 本地离线存储</div>
+        <div class="about-dev">Developed By Cczmmb_2425</div>
+      </div>
+    </div>
+    <button class="btn btn-ghost" id="btnFeedback" style="margin-top:12px"><span data-ic="chat" data-size="17"></span> 反馈建议</button>
+
+    <div class="btn-row" style="margin-top:26px">
+      <button class="btn btn-danger" id="btnClearAll">清空全部数据</button>
+    </div>
+    <p style="text-align:center;font-size:11.5px;color:#aab3c2;margin:14px 0 0" id="storageInfo"></p>
+  </div>
+</div>
+
+<!-- ============ 解锁层 ============ -->
+<div class="lock" id="lockOverlay">
+  <div class="lock-card" id="lockCard">
+    <div class="ico" data-ic="lock" data-size="30"></div>
+    <h3 id="lockTitle">验证身份</h3>
+    <p class="sub" id="lockDesc">请输入 4 位数字密码</p>
+
+    <div id="lockPadWrap">
+      <div class="pad-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1b1f27" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="margin-right:3px;vertical-align:-2px"><path d="M12 3.2l6.6 2.8v5.4c0 4.2-2.8 7.5-6.6 9.1-3.8-1.6-6.6-4.9-6.6-9.1V6z"/></svg> 安全键盘</div>
+      <div class="dots" id="lockDots"></div>
+      <div class="keypad" id="keypad"></div>
+    </div>
+
+    <input class="input" id="lockPwdInput" type="password" placeholder="输入密码" hidden autocomplete="off">
+    <button class="btn btn-primary" id="lockSubmit" hidden>确认</button>
+
+    <button class="lock-cancel" id="lockCancel">取消</button>
+  </div>
+</div>
+
+<!-- ============ 设置密码弹窗 ============ -->
+<div class="modal" id="setupModal">
+  <div class="modal-card">
+    <h3>设置物品锁</h3>
+    <p class="sub" id="setupHint">先选择密码类型</p>
+
+    <div class="cat-list" id="setupTypeList" style="justify-content:center;margin-bottom:16px">
+      <button class="cat-opt" data-type="pin4">4 位数字</button>
+      <button class="cat-opt" data-type="pin6">6 位数字</button>
+      <button class="cat-opt" data-type="pwd">混合密码</button>
+    </div>
+
+    <div id="setupPin" hidden>
+      <div style="text-align:center"><span class="pad-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1b1f27" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="margin-right:3px;vertical-align:-2px"><path d="M12 3.2l6.6 2.8v5.4c0 4.2-2.8 7.5-6.6 9.1-3.8-1.6-6.6-4.9-6.6-9.1V6z"/></svg> 安全键盘</span></div>
+      <div class="dots" id="setupDots"></div>
+      <div class="keypad" id="setupKeypad"></div>
+    </div>
+
+    <div id="setupPwd" hidden>
+      <p class="sub" style="margin-bottom:12px">使用系统安全键盘输入</p>
+      <input class="input" id="setupPwd1" type="password" placeholder="输入混合密码（至少 4 位）" autocomplete="new-password" style="margin-bottom:10px">
+      <input class="input" id="setupPwd2" type="password" placeholder="再输入一次" autocomplete="new-password" style="margin-bottom:12px">
+      <button class="btn btn-primary" id="setupPwdOk">确认开启</button>
+    </div>
+
+    <button class="lock-cancel" id="setupCancel">取消</button>
+  </div>
+</div>
+
+<!-- ============ 反馈建议 ============ -->
+<div class="modal" id="fbModal">
+  <div class="modal-card">
+    <h3>反馈建议</h3>
+    <p class="sub">用着不顺手的地方、想要的功能，都可以说</p>
+    <button class="fb-opt" id="fbNew">
+      <span class="fb-ic"><span data-ic="chat" data-size="18"></span></span>
+      <span><b>新增反馈</b><i>填写遇到的问题或功能建议</i></span>
+    </button>
+    <button class="fb-opt" id="fbQuery">
+      <span class="fb-ic"><span data-ic="clock" data-size="18"></span></span>
+      <span><b>查询进度</b><i>查看已提交反馈的处理情况</i></span>
+    </button>
+    <button class="lock-cancel" id="fbCancel">取消</button>
+  </div>
+</div>
+
+<!-- ============ 大图查看 ============ -->
+<div class="viewer" id="viewer">
+  <div class="vw-top">
+    <span class="vw-idx" id="vwIdx">1 / 1</span>
+    <button class="vw-close" id="vwClose" aria-label="关闭"><span data-ic="close" data-size="16"></span></button>
+  </div>
+  <img id="vwImg" alt="">
+  <div class="vw-bar">
+    <button class="vw-btn" id="vwPrev" aria-label="上一张"><span data-ic="left" data-size="19"></span></button>
+    <button class="vw-btn" id="vwRotL" aria-label="逆时针旋转"><span data-ic="rotl" data-size="19"></span></button>
+    <button class="vw-btn" id="vwRotR" aria-label="顺时针旋转"><span data-ic="rotr" data-size="19"></span></button>
+    <button class="vw-btn" id="vwNext" aria-label="下一张"><span data-ic="right" data-size="19"></span></button>
+    <button class="vw-btn" id="vwDown" aria-label="下载"><span data-ic="download" data-size="19"></span></button>
+  </div>
+</div>
+
+<!-- ============ 密钥弹窗 ============ -->
+<div class="modal" id="keyModal">
+  <div class="modal-card">
+    <h3>恢复密钥</h3>
+    <p class="sub" id="keySub">—</p>
+
+    <div id="keyWarn" hidden>
+      <p class="warn-note danger-note">
+        ⚠️ 密钥<b>只能查看一次</b>。请立刻抄写或复制保存到纸上 / 备忘录。<br>
+        关掉这个窗口后就再也看不到它了；密钥丢失，这份备份将永久无法恢复。
+      </p>
+      <button class="btn btn-primary" id="btnReveal" disabled>查看恢复密钥（5）</button>
+    </div>
+
+    <div id="keyShown" hidden>
+      <div class="key-box">
+        <div class="key-text" id="keyText">—</div>
+        <button class="copy-btn" id="btnCopyKey">复制</button>
+      </div>
+      <button class="btn btn-ghost" id="btnDownload">下载备份文件</button>
+    </div>
+
+    <div id="keyBlocked" hidden>
+      <p class="warn-note danger-note" id="keyBlockedText"></p>
+      <button class="btn btn-ghost" id="btnDownload2">直接下载备份文件</button>
+    </div>
+
+    <button class="lock-cancel" id="keyModalClose">关闭</button>
+  </div>
+</div>
+
+<!-- ============ 输入恢复密钥弹窗 ============ -->
+<div class="modal" id="restoreModal">
+  <div class="modal-card">
+    <h3>输入恢复密钥</h3>
+    <p class="sub" id="restoreFile">—</p>
+
+    <div class="krow" id="keyRow"></div>
+    <p style="font-size:11px;color:#aab3c2;text-align:center;margin:4px 0 16px">共 25 位，只使用 2-9 与部分字母</p>
+
+    <button class="btn btn-primary" id="btnRestore" disabled>恢复备份</button>
+    <button class="lock-cancel" id="restoreCancel">取消</button>
+  </div>
+</div>
+
+<!-- ============ 通用确认弹窗 ============ -->
+<div class="modal" id="confirmModal">
+  <div class="modal-card">
+    <h3 id="cfTitle">确认</h3>
+    <p class="sub" id="cfMsg" style="white-space:pre-line">—</p>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="cfCancel">取消</button>
+      <button class="btn btn-danger" id="cfOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 更换位置 ============ -->
+<div class="modal" id="moveModal">
+  <div class="modal-card">
+    <h3>更换位置</h3>
+    <p class="sub" id="moveSub">—</p>
+    <input class="input" id="mvLoc" list="mvList" placeholder="新的存放位置，如 客厅收纳箱" autocomplete="off" maxlength="40">
+    <datalist id="mvList"></datalist>
+    <div style="margin:10px 0 2px">
+      <button class="btn btn-ghost" id="mvGeoBtn" style="width:100%;height:40px;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px"><span data-ic="crosshair" data-size="15"></span><span id="mvGeoBtnTxt">用当前位置记录 GPS</span></button>
+      <div id="mvGeoTxt" style="font-size:11.5px;color:var(--muted);line-height:1.5;text-align:center;margin-top:6px">未记录坐标</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="mvCancel">取消</button>
+      <button class="btn btn-primary" id="mvSave">保存位置</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 批量分类 ============ -->
+<div class="modal" id="bcModal">
+  <div class="modal-card">
+    <h3>批量修改分类</h3>
+    <p class="sub" id="bcSub">—</p>
+    <div class="cat-list" id="bcList"></div>
+    <div class="cat-add-row" id="bcAddRow" hidden>
+      <input class="input" id="bcNew" placeholder="新分类名称" maxlength="10">
+      <button class="btn btn-ghost" id="bcNewOk" style="flex:0 0 auto;padding:0 14px">确定</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="bcCancel">取消</button>
+      <button class="btn btn-primary" id="bcOk">应用到已选</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LOGO_LIGHT='data:image/jpeg;base64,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';
+const LOGO_DARK='data:image/jpeg;base64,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';
+/* ==================================================================
+   LocNote · 本地单文件版 v5
+   ================================================================== */
+const $ = s => document.querySelector(s);
+
+/* ============================ 线条图标 ============================ */
+const ICONS = {
+  box:'<path d="M12 3l8 4.6v8.8L12 21l-8-4.6V7.6z"/><path d="M12 12l8-4.4M12 12v9M12 12L4 7.6"/>',
+  settings:'<circle cx="12" cy="12" r="3.2"/><path d="M19.3 14.6a1.5 1.5 0 0 0 .3 1.6l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.5 1.5 0 0 0-1.6-.3 1.5 1.5 0 0 0-.9 1.4V21a2 2 0 1 1-4 0v-.2a1.5 1.5 0 0 0-1-1.4 1.5 1.5 0 0 0-1.6.3l-.1.1a2 2 0 1 1-2.9-2.8l.1-.1a1.5 1.5 0 0 0 .3-1.6 1.5 1.5 0 0 0-1.4-.9H3a2 2 0 1 1 0-4h.2a1.5 1.5 0 0 0 1.4-1 1.5 1.5 0 0 0-.3-1.6l-.1-.1a2 2 0 1 1 2.9-2.8l.1.1a1.5 1.5 0 0 0 1.6.3H9a1.5 1.5 0 0 0 .9-1.4V3a2 2 0 1 1 4 0v.2a1.5 1.5 0 0 0 .9 1.4 1.5 1.5 0 0 0 1.7-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.5 1.5 0 0 0-.3 1.6V9a1.5 1.5 0 0 0 1.4.9H21a2 2 0 1 1 0 4h-.2a1.5 1.5 0 0 0-1.4.9z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4-4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.6"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/>',
+  pin:'<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+  download:'<path d="M12 4v10.5"/><path d="M8 11l4 4 4-4"/><path d="M4.5 19.5h15"/>',
+  left:'<path d="M15 4.5L7.5 12 15 19.5"/>',
+  right:'<path d="M9 4.5L16.5 12 9 19.5"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  folder:'<path d="M3 7.5A2 2 0 0 1 5 5.5h3.8l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  map:'<path d="M9 4l6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/>',
+  crosshair:'<circle cx="12" cy="12" r="6.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+  backspace:'<path d="M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5-6z"/><path d="M12.5 10l3.5 4M16 10l-3.5 4"/>',
+  chat:'<path d="M20 7a2.6 2.6 0 0 0-2.6-2.6H6.6A2.6 2.6 0 0 0 4 7v7.2a2.6 2.6 0 0 0 2.6 2.6H9v3.6l4.2-3.6h4.2A2.6 2.6 0 0 0 20 14.2z"/>',
+  clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7.6V12l3 1.9"/>',
+  rotl:'<path d="M4.2 12a7.8 7.8 0 1 0 2.3-5.5"/><path d="M4 4.6V10h5.4"/>',
+  rotr:'<path d="M19.8 12a7.8 7.8 0 1 1-2.3-5.5"/><path d="M20 4.6V10h-5.4"/>',
+  image:'<rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.5" cy="10" r="1.5"/><path d="M3.6 17.2l5-4.4 4 3.4 3-2.4 4.4 3.8"/>',
+  checks:'<path d="M9.5 6.5h11M9.5 12h11M9.5 17.5h11"/><path d="M3.4 6.4l1.5 1.5 2.6-3"/><path d="M3.4 11.9l1.5 1.5 2.6-3"/><path d="M3.4 17.4l1.5 1.5 2.6-3"/>',
+  tag:'<path d="M4 11.6V5.5A1.5 1.5 0 0 1 5.5 4h6.1L20 12.4 12.4 20z"/><circle cx="8.6" cy="8.6" r="1.3"/>',
+  trash:'<path d="M4 7h16M9.6 7V4.8h4.8V7"/><path d="M6.6 7l.8 12a2 2 0 0 0 2 1.9h5.2a2 2 0 0 0 2-1.9L17.4 7"/>',
+  check:'<path d="M4.5 12.5l5 5 10-11"/>',
+  move:'<path d="M20 12H4"/><path d="M9.5 7L4 12l5.5 5"/>'
+};
+function ic(name, size, cls){
+  return '<svg class="i' + (cls ? ' ' + cls : '') + '" width="' + (size||18) + '" height="' + (size||18) +
+    '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+    (ICONS[name] || '') + '</svg>';
+}
+function hydrateIcons(root){
+  (root || document).querySelectorAll('[data-ic]').forEach(el=>{
+    if(el.dataset.done) return;
+    el.dataset.done = '1';
+    el.innerHTML = ic(el.dataset.ic, Number(el.dataset.size) || 18);
+  });
+}
+const esc = s => String(s == null ? '' : s)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+}
+
+const b64 = buf => {
+  const bytes = new Uint8Array(buf);
+  let s = '';
+  const CHUNK = 0x8000;
+  for(let i = 0; i < bytes.length; i += CHUNK){
+    s += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(s);
+};
+const unb64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
+const cryptoOK = () => !!(window.crypto && window.crypto.subtle);
+
+/* ==================================================================
+   存储层：IndexedDB → localStorage → 内存
+   ================================================================== */
+const DB_NAME = 'item-locator';
+const STORE = 'items';
+const LS_KEY = 'item-locator-rows';
+
+let storageMode = 'idb';
+let db = null;
+let memRows = [];
+
+function idbOpen(){
+  return new Promise((res, rej)=>{
+    let settled = false;
+    const timer = setTimeout(()=>{ if(!settled){ settled = true; rej(new Error('timeout')); } }, 3000);
+    let req;
+    try{ req = indexedDB.open(DB_NAME, 1); }
+    catch(e){ clearTimeout(timer); return rej(e); }
+
+    req.onupgradeneeded = ev=>{
+      const d = ev.target.result;
+      if(!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE, { keyPath:'id' });
+    };
+    req.onsuccess = ev=>{
+      if(settled) return; settled = true; clearTimeout(timer);
+      db = ev.target.result; res();
+    };
+    req.onerror = ()=>{
+      if(settled) return; settled = true; clearTimeout(timer);
+      rej(req.error || new Error('idb error'));
+    };
+    req.onblocked = ()=>{
+      if(settled) return; settled = true; clearTimeout(timer);
+      rej(new Error('blocked'));
+    };
+  });
+}
+
+function lsAvailable(){
+  try{ localStorage.setItem('__probe__','1'); localStorage.removeItem('__probe__'); return true; }
+  catch(e){ return false; }
+}
+
+function persistLocal(){
+  if(storageMode !== 'local') return;
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(memRows)); }
+  catch(e){
+    console.warn(e);
+    toast('本地空间不足，照片太多会存不下，建议导出备份');
+  }
+}
+
+async function storageInit(){
+  try{
+    await idbOpen();
+    storageMode = 'idb';
+  }catch(e){
+    console.warn('[storage] IDB 不可用，降级', e);
+    if(lsAvailable()){
+      storageMode = 'local';
+      try{
+        const raw = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+        memRows = Array.isArray(raw) ? raw : [];
+      }catch(_){ memRows = []; }
+    }else{
+      storageMode = 'memory';
+      memRows = [];
+    }
+  }
+  showEnvWarn();
+}
+
+function showEnvWarn(){
+  const el = $('#envWarn');
+  if(storageMode === 'idb'){ el.classList.remove('show'); el.innerHTML = ''; return; }
+  el.classList.add('show');
+  el.innerHTML = storageMode === 'local'
+    ? '⚠️ 当前内置浏览器禁用了本地数据库，已切换到<b>兼容存储</b>。<br>数据能保存但容量小（照片别放太多），重要内容请随时导出备份；用手机自带浏览器打开更稳。'
+    : '⚠️ 当前环境完全不允许本地存储，数据<b>只在本次打开期间有效</b>。<br>请用手机/电脑自带浏览器（Chrome、Edge、Safari）打开本文件。';
+}
+
+async function storeAll(){
+  if(storageMode === 'idb'){
+    return new Promise((res,rej)=>{
+      const q = db.transaction(STORE,'readonly').objectStore(STORE).getAll();
+      q.onsuccess = ()=> res(q.result || []);
+      q.onerror = ()=> rej(q.error);
+    });
+  }
+  return memRows.slice();
+}
+async function storePut(obj){
+  if(storageMode === 'idb'){
+    return new Promise((res,rej)=>{
+      const t = db.transaction(STORE,'readwrite');
+      t.objectStore(STORE).put(obj);
+      t.oncomplete = res; t.onerror = ()=> rej(t.error);
+    });
+  }
+  const i = memRows.findIndex(r=> String(r.id) === String(obj.id));
+  if(i >= 0) memRows[i] = obj; else memRows.push(obj);
+  persistLocal();
+}
+async function storeDel(id){
+  if(storageMode === 'idb'){
+    return new Promise((res,rej)=>{
+      const t = db.transaction(STORE,'readwrite');
+      t.objectStore(STORE).delete(id);
+      t.oncomplete = res; t.onerror = ()=> rej(t.error);
+    });
+  }
+  memRows = memRows.filter(r=> String(r.id) !== String(id));
+  persistLocal();
+}
+async function storeClear(){
+  if(storageMode === 'idb'){
+    return new Promise((res,rej)=>{
+      const t = db.transaction(STORE,'readwrite');
+      t.objectStore(STORE).clear();
+      t.oncomplete = res; t.onerror = ()=> rej(t.error);
+    });
+  }
+  memRows = []; persistLocal();
+}
+
+/* ==================================================================
+   状态
+   ================================================================== */
+const PRESET_CATS = ['家居','工具','证件','数码','衣物','药品','其他'];
+
+const CAT_EMOJI = {
+  '家居':'🏠','家具':'🛋️','厨房':'🍳','家电':'📺','工具':'🔧','五金':'🪛',
+  '证件':'🪪','卡片':'💳','数码':'💻','电子':'💻','配件':'🔌','充电':'🔋',
+  '衣物':'👕','鞋子':'👟','药品':'💊','医护':'🩹','文具':'✏️','书籍':'📚',
+  '玩具':'🧸','食品':'🍫','零食':'🍬','饮料':'🥤','化妆':'💄','护肤':'🧴',
+  '宠物':'🐾','户外':'🏕️','露营':'⛺','运动':'🏀','乐器':'🎸','摄影':'📷',
+  '车':'🚗','汽车':'🚗','钥匙':'🔑','收藏':'🎁','清洁':'🧽','雨具':'☂️',
+  '其他':'📦','未分类':'📦'
+};
+
+/* 常用汉字拼音表（GB2312 全集，用于拼音搜索） */
+const PY_SRC = '啊a阿a埃ai挨ai哎ai唉ai哀ai皑ai癌ai蔼ai矮ai艾ai碍ai爱ai隘ai鞍an氨an安an俺an按an暗an岸an胺an案an肮ang昂ang盎ang凹ao敖ao熬ao翱ao袄ao傲ao奥ao懊ao澳ao芭ba捌ba扒ba叭ba吧ba笆ba八ba疤ba巴ba拔ba跋ba靶ba把ba耙ba坝ba霸ba罢ba爸ba白bai柏bai百bai摆bai佰bai败bai拜bai稗bai斑ban班ban搬ban扳ban般ban颁ban板ban版ban扮ban拌ban伴ban瓣ban半ban办ban绊ban邦bang帮bang梆bang榜bang膀bang绑bang棒bang磅bang蚌bang镑bang傍bang谤bang苞bao胞bao包bao褒bao剥bo薄bao雹bao保bao堡bao饱bao宝bao抱bao报bao暴bao豹bao鲍bao爆bao杯bei碑bei悲bei卑bei北bei辈bei背bei贝bei钡bei倍bei狈bei备bei惫bei焙bei被bei奔ben苯ben本ben笨ben崩beng绷beng甭beng泵beng蹦beng迸beng逼bi鼻bi比bi鄙bi笔bi彼bi碧bi蓖bi蔽bi毕bi毙bi毖bi币bi庇bi痹bi闭bi敝bi弊bi必bi辟pi壁bi臂bi避bi陛bi鞭bian边bian编bian贬bian扁bian便bian变bian卞bian辨bian辩bian辫bian遍bian标biao彪biao膘biao表biao鳖bie憋bie别bie瘪bie彬bin斌bin濒bin滨bin宾bin摈bin兵bing冰bing柄bing丙bing秉bing饼bing炳bing病bing并bing玻bo菠bo播bo拨bo钵bo波bo博bo勃bo搏bo铂bo箔bo伯bo帛bo舶bo脖bo膊bo渤bo泊po驳bo捕bu卜bo哺bu补bu埠bu不bu布bu步bu簿bu部bu怖bu擦ca猜cai裁cai材cai才cai财cai睬cai踩cai采cai彩cai菜cai蔡cai餐can参can蚕can残can惭can惨can灿can苍cang舱cang仓cang沧cang藏cang操cao糙cao槽cao曹cao草cao厕ce策ce侧ce册ce测ce层ceng蹭ceng插cha叉cha茬cha茶cha查cha碴cha搽cha察cha岔cha差cha诧cha拆chai柴chai豺chai搀chan掺can蝉chan馋chan谗chan缠chan铲chan产chan阐chan颤chan昌chang猖chang场chang尝chang常chang长zhang偿chang肠chang厂chang敞chang畅chang唱chang倡chang超chao抄chao钞chao朝chao嘲chao潮chao巢chao吵chao炒chao车che扯che撤che掣che彻che澈che郴chen臣chen辰chen尘chen晨chen忱chen沉chen陈chen趁chen衬chen撑cheng称cheng城cheng橙cheng成cheng呈cheng乘cheng程cheng惩cheng澄cheng诚cheng承cheng逞cheng骋cheng秤cheng吃chi痴chi持chi匙shi池chi迟chi弛chi驰chi耻chi齿chi侈chi尺chi赤chi翅chi斥chi炽chi充chong冲chong虫chong崇chong宠chong抽chou酬chou畴chou踌chou稠chou愁chou筹chou仇chou绸chou瞅chou丑chou臭chou初chu出chu橱chu厨chu躇chu锄chu雏chu滁chu除chu楚chu础chu储chu矗chu搐chu触chu处chu揣chuai川chuan穿chuan椽chuan传chuan船chuan喘chuan串chuan疮chuang窗chuang幢chuang床chuang闯chuang创chuang吹chui炊chui捶chui锤chui垂chui春chun椿chun醇chun唇chun淳chun纯chun蠢chun戳chuo绰chuo疵ci茨ci磁ci雌ci辞ci慈ci瓷ci词ci此ci刺ci赐ci次ci聪cong葱cong囱cong匆cong从cong丛cong凑cou粗cu醋cu簇cu促cu蹿cuan篡cuan窜cuan摧cui崔cui催cui脆cui瘁cui粹cui淬cui翠cui村cun存cun寸cun磋cuo撮cuo搓cuo措cuo挫cuo错cuo搭da达da答da瘩da打da大da呆dai歹dai傣dai戴dai带dai殆dai代dai贷dai袋dai待dai逮dai怠dai耽dan担dan丹dan单dan郸dan掸dan胆dan旦dan氮dan但dan惮dan淡dan诞dan弹dan蛋dan当dang挡dang党dang荡dang档dang刀dao捣dao蹈dao倒dao岛dao祷dao导dao到dao稻dao悼dao道dao盗dao德de得de的de蹬deng灯deng登deng等deng瞪deng凳deng邓deng堤di低di滴di迪di敌di笛di狄di涤di翟di嫡di抵di底di地di蒂di第di帝di弟di递di缔di颠dian掂dian滇dian碘dian点dian典dian靛dian垫dian电dian佃dian甸dian店dian惦dian奠dian淀dian殿dian碉diao叼diao雕diao凋diao刁diao掉diao吊diao钓diao调diao跌die爹die碟die蝶die迭die谍die叠die丁ding盯ding叮ding钉ding顶ding鼎ding锭ding定ding订ding丢diu东dong冬dong董dong懂dong动dong栋dong侗dong恫dong冻dong洞dong兜dou抖dou斗dou陡dou豆dou逗dou痘dou都dou督du毒du犊du独du读du堵du睹du赌du杜du镀du肚du度du渡du妒du端duan短duan锻duan段duan断duan缎duan堆dui兑dui队dui对dui墩dun吨dun蹲dun敦dun顿dun囤dun钝dun盾dun遁dun掇duo哆duo多duo夺duo垛duo躲duo朵duo跺duo舵duo剁duo惰duo堕duo蛾e峨e鹅e俄e额e讹e娥e恶e厄e扼e遏e鄂e饿e恩en而er儿er耳er尔er饵er洱er二er贰er发fa罚fa筏fa伐fa乏fa阀fa法fa珐fa藩fan帆fan番fan翻fan樊fan矾fan钒fan繁fan凡fan烦fan反fan返fan范fan贩fan犯fan饭fan泛fan坊fang芳fang方fang肪fang房fang防fang妨fang仿fang访fang纺fang放fang菲fei非fei啡fei飞fei肥fei匪fei诽fei吠fei肺fei废fei沸fei费fei芬fen酚fen吩fen氛fen分fen纷fen坟fen焚fen汾fen粉fen奋fen份fen忿fen愤fen粪fen丰feng封feng枫feng蜂feng峰feng锋feng风feng疯feng烽feng逢feng冯feng缝feng讽feng奉feng凤feng佛fu否fou夫fu敷fu肤fu孵fu扶fu拂fu辐fu幅fu氟fu符fu伏fu俘fu服fu浮fu涪fu福fu袱fu弗fu甫fu抚fu辅fu俯fu釜fu斧fu脯pu腑fu府fu腐fu赴fu副fu覆fu赋fu复fu傅fu付fu阜fu父fu腹fu负fu富fu讣fu附fu妇fu缚fu咐fu噶ga嘎ga该gai改gai概gai钙gai盖gai溉gai干gan甘gan杆gan柑gan竿gan肝gan赶gan感gan秆gan敢gan赣gan冈gang刚gang钢gang缸gang肛gang纲gang岗gang港gang杠gang篙gao皋gao高gao膏gao羔gao糕gao搞gao镐gao稿gao告gao哥ge歌ge搁ge戈ge鸽ge胳ge疙ge割ge革ge葛ge格ge蛤ha阁ge隔ge铬ge个ge各ge给gei根gen跟gen耕geng更geng庚geng羹geng埂geng耿geng梗geng工gong攻gong功gong恭gong龚gong供gong躬gong公gong宫gong弓gong巩gong汞gong拱gong贡gong共gong钩gou勾gou沟gou苟gou狗gou垢gou构gou购gou够gou辜gu菇gu咕gu箍gu估gu沽gu孤gu姑gu鼓gu古gu蛊gu骨gu谷gu股gu故gu顾gu固gu雇gu刮gua瓜gua剐gua寡gua挂gua褂gua乖guai拐guai怪guai棺guan关guan官guan冠guan观guan管guan馆guan罐guan惯guan灌guan贯guan光guang广guang逛guang瑰gui规gui圭gui硅gui归gui龟gui闺gui轨gui鬼gui诡gui癸gui桂gui柜gui跪gui贵gui刽gui辊gun滚gun棍gun锅guo郭guo国guo果guo裹guo过guo哈ha骸hai孩hai海hai氦hai亥hai害hai骇hai酣han憨han邯han韩han含han涵han寒han函han喊han罕han翰han撼han捍han旱han憾han悍han焊han汗han汉han夯hang杭hang航hang壕hao嚎hao豪hao毫hao郝hao好hao耗hao号hao浩hao呵he喝he荷he菏he核he禾he和he何he合he盒he貉hao阂he河he涸he赫he褐he鹤he贺he嘿hei黑hei痕hen很hen狠hen恨hen哼heng亨heng横heng衡heng恒heng轰hong哄hong烘hong虹hong鸿hong洪hong宏hong弘hong红hong喉hou侯hou猴hou吼hou厚hou候hou后hou呼hu乎hu忽hu瑚hu壶hu葫hu胡hu蝴hu狐hu糊hu湖hu弧hu虎hu唬hu护hu互hu沪hu户hu花hua哗hua华hua猾hua滑hua画hua划hua化hua话hua槐huai徊huai怀huai淮huai坏huai欢huan环huan桓huan还hai缓huan换huan患huan唤huan痪huan豢huan焕huan涣huan宦huan幻huan荒huang慌huang黄huang磺huang蝗huang簧huang皇huang凰huang惶huang煌huang晃huang幌huang恍huang谎huang灰hui挥hui辉hui徽hui恢hui蛔hui回hui毁hui悔hui慧hui卉hui惠hui晦hui贿hui秽hui会hui烩hui汇hui讳hui诲hui绘hui荤hun昏hun婚hun魂hun浑hun混hun豁huo活huo伙huo火huo获huo或huo惑huo霍huo货huo祸huo击ji圾ji基ji机ji畸ji稽ji积ji箕ji肌ji饥ji迹ji激ji讥ji鸡ji姬ji绩ji缉ji吉ji极ji棘ji辑ji籍ji集ji及ji急ji疾ji汲ji即ji嫉ji级ji挤ji几ji脊ji己ji蓟ji技ji冀ji季ji伎ji祭ji剂ji悸ji济ji寄ji寂ji计ji记ji既ji忌ji际ji妓ji继ji纪ji嘉jia枷jia夹jia佳jia家jia加jia荚jia颊jia贾jia甲jia钾jia假jia稼jia价jia架jia驾jia嫁jia歼jian监jian坚jian尖jian笺jian间jian煎jian兼jian肩jian艰jian奸jian缄jian茧jian检jian柬jian碱jian硷jian拣jian捡jian简jian俭jian剪jian减jian荐jian槛kan鉴jian践jian贱jian见jian键jian箭jian件jian健jian舰jian剑jian饯jian渐jian溅jian涧jian建jian僵jiang姜jiang将jiang浆jiang江jiang疆jiang蒋jiang桨jiang奖jiang讲jiang匠jiang酱jiang降jiang蕉jiao椒jiao礁jiao焦jiao胶jiao交jiao郊jiao浇jiao骄jiao娇jiao嚼jue搅jiao铰jiao矫jiao侥jiao脚jiao狡jiao角jiao饺jiao缴jiao绞jiao剿jiao教jiao酵jiao轿jiao较jiao叫jiao窖jiao揭jie接jie皆jie秸jie街jie阶jie截jie劫jie节jie桔ju杰jie捷jie睫jie竭jie洁jie结jie解jie姐jie戒jie藉ji芥jie界jie借jie介jie疥jie诫jie届jie巾jin筋jin斤jin金jin今jin津jin襟jin紧jin锦jin仅jin谨jin进jin靳jin晋jin禁jin近jin烬jin浸jin尽jin劲jin荆jing兢jing茎jing睛jing晶jing鲸jing京jing惊jing精jing粳jing经jing井jing警jing景jing颈jing静jing境jing敬jing镜jing径jing痉jing靖jing竟jing竞jing净jing炯jiong窘jiong揪jiu究jiu纠jiu玖jiu韭jiu久jiu灸jiu九jiu酒jiu厩jiu救jiu旧jiu臼jiu舅jiu咎jiu就jiu疚jiu鞠ju拘ju狙ju疽ju居ju驹ju菊ju局ju咀ju矩ju举ju沮ju聚ju拒ju据ju巨ju具ju距ju踞ju锯ju俱ju句ju惧ju炬ju剧ju捐juan鹃juan娟juan倦juan眷juan卷juan绢juan撅jue攫jue抉jue掘jue倔jue爵jue觉jue决jue诀jue绝jue均jun菌jun钧jun军jun君jun峻jun俊jun竣jun浚jun郡jun骏jun喀ka咖ka卡ka咯ge开kai揩kai楷kai凯kai慨kai刊kan堪kan勘kan坎kan砍kan看kan康kang慷kang糠kang扛kang抗kang亢kang炕kang考kao拷kao烤kao靠kao坷ke苛ke柯ke棵ke磕ke颗ke科ke壳ke咳ke可ke渴ke克ke刻ke客ke课ke肯ken啃ken垦ken恳ken坑keng吭keng空kong恐kong孔kong控kong抠kou口kou扣kou寇kou枯ku哭ku窟ku苦ku酷ku库ku裤ku夸kua垮kua挎kua跨kua胯kua块kuai筷kuai侩kuai快kuai宽kuan款kuan匡kuang筐kuang狂kuang框kuang矿kuang眶kuang旷kuang况kuang亏kui盔kui岿kui窥kui葵kui奎kui魁kui傀gui馈kui愧kui溃kui坤kun昆kun捆kun困kun括kuo扩kuo廓kuo阔kuo垃la拉la喇la蜡la腊la辣la啦la莱lai来lai赖lai蓝lan婪lan栏lan拦lan篮lan阑lan兰lan澜lan谰lan揽lan览lan懒lan缆lan烂lan滥lan琅lang榔lang狼lang廊lang郎lang朗lang浪lang捞lao劳lao牢lao老lao佬lao姥lao酪lao烙lao涝lao勒lei乐le雷lei镭lei蕾lei磊lei累lei儡lei垒lei擂lei肋le类lei泪lei棱leng楞leng冷leng厘li梨li犁li黎li篱li狸li离li漓li理li李li里li鲤li礼li莉li荔li吏li栗li丽li厉li励li砾li历li利li傈li例li俐li痢li立li粒li沥li隶li力li璃li哩li俩lia联lian莲lian连lian镰lian廉lian怜lian涟lian帘lian敛lian脸lian链lian恋lian炼lian练lian粮liang凉liang梁liang粱liang良liang两liang辆liang量liang晾liang亮liang谅liang撩liao聊liao僚liao疗liao燎liao寥liao辽liao潦lao了le撂liao镣liao廖liao料liao列lie裂lie烈lie劣lie猎lie琳lin林lin磷lin霖lin临lin邻lin鳞lin淋lin凛lin赁lin吝lin拎lin玲ling菱ling零ling龄ling铃ling伶ling羚ling凌ling灵ling陵ling岭ling领ling另ling令ling溜liu琉liu榴liu硫liu馏liu留liu刘liu瘤liu流liu柳liu六liu龙long聋long咙long笼long窿long隆long垄long拢long陇long楼lou娄lou搂lou篓lou漏lou陋lou芦lu卢lu颅lu庐lu炉lu掳lu卤lu虏lu鲁lu麓lu碌lu露lu路lu赂lu鹿lu潞lu禄lu录lu陆lu戮lu驴lv吕lv铝lv侣lv旅lv履lv屡lv缕lv虑lv氯lv律lv率lv滤lv绿lv峦luan挛luan孪luan滦luan卵luan乱luan掠lve略lve抡lun轮lun伦lun仑lun沦lun纶lun论lun萝luo螺luo罗luo逻luo锣luo箩luo骡luo裸luo落luo洛luo骆luo络luo妈ma麻ma玛ma码ma蚂ma马ma骂ma嘛ma吗ma埋mai买mai麦mai卖mai迈mai脉mai瞒man馒man蛮man满man蔓man曼man慢man漫man谩man芒mang茫mang盲mang氓mang忙mang莽mang猫mao茅mao锚mao毛mao矛mao铆mao卯mao茂mao冒mao帽mao貌mao贸mao么me玫mei枚mei梅mei酶mei霉mei煤mei没mei眉mei媒mei镁mei每mei美mei昧mei寐mei妹mei媚mei门men闷men们men萌meng蒙meng檬meng盟meng锰meng猛meng梦meng孟meng眯mi醚mi靡mi糜mi迷mi谜mi弥mi米mi秘mi觅mi泌mi蜜mi密mi幂mi棉mian眠mian绵mian冕mian免mian勉mian娩mian缅mian面mian苗miao描miao瞄miao藐miao秒miao渺miao庙miao妙miao蔑mie灭mie民min抿min皿min敏min悯min闽min明ming螟ming鸣ming铭ming名ming命ming谬miu摸mo摹mo蘑mo模mo膜mo磨mo摩mo魔mo抹mo末mo莫mo墨mo默mo沫mo漠mo寞mo陌mo谋mou牟mou某mou拇mu牡mu亩mu姆mu母mu墓mu暮mu幕mu募mu慕mu木mu目mu睦mu牧mu穆mu拿na哪na呐na钠na那na娜na纳na氖nai乃nai奶nai耐nai奈nai南nan男nan难nan囊nang挠nao脑nao恼nao闹nao淖nao呢ne馁nei内nei嫩nen能neng妮ni霓ni倪ni泥ni尼ni拟ni你ni匿ni腻ni逆ni溺ni蔫nian拈nian年nian碾nian撵nian捻nian念nian娘niang酿niang鸟niao尿niao捏nie聂nie孽nie啮nie镊nie镍nie涅nie您nin柠ning狞ning凝ning宁ning拧ning泞ning牛niu扭niu钮niu纽niu脓nong浓nong农nong弄nong奴nu努nu怒nu女nv暖nuan虐nve疟nve挪nuo懦nuo糯nuo诺nuo哦o欧ou鸥ou殴ou藕ou呕ou偶ou沤ou啪pa趴pa爬pa帕pa怕pa琶pa拍pai排pai牌pai徘pai湃pai派pai攀pan潘pan盘pan磐pan盼pan畔pan判pan叛pan乓pang庞pang旁pang耪pang胖pang抛pao咆pao刨pao炮pao袍pao跑pao泡pao呸pei胚pei培pei裴pei赔pei陪pei配pei佩pei沛pei喷pen盆pen砰peng抨peng烹peng澎peng彭peng蓬peng棚peng硼peng篷peng膨peng朋peng鹏peng捧peng碰peng坯pi砒pi霹pi批pi披pi劈pi琵pi毗pi啤pi脾pi疲pi皮pi匹pi痞pi僻pi屁pi譬pi篇pian偏pian片pian骗pian飘piao漂piao瓢piao票piao撇pie瞥pie拼pin频pin贫pin品pin聘pin乒ping坪ping苹ping萍ping平ping凭ping瓶ping评ping屏ping坡po泼po颇po婆po破po魄po迫po粕po剖pou扑pu铺pu仆pu莆pu葡pu菩pu蒲pu埔pu朴pu圃pu普pu浦pu谱pu曝pu瀑pu期qi欺qi栖qi戚qi妻qi七qi凄qi漆qi柒qi沏qi其qi棋qi奇qi歧qi畦qi崎qi脐qi齐qi旗qi祈qi祁qi骑qi起qi岂qi乞qi企qi启qi契qi砌qi器qi气qi迄qi弃qi汽qi泣qi讫qi掐qia恰qia洽qia牵qian扦qian钎qian铅qian千qian迁qian签qian仟qian谦qian乾qian黔qian钱qian钳qian前qian潜qian遣qian浅qian谴qian堑qian嵌qian欠qian歉qian枪qiang呛qiang腔qiang羌qiang墙qiang蔷qiang强qiang抢qiang橇qiao锹qiao敲qiao悄qiao桥qiao瞧qiao乔qiao侨qiao巧qiao鞘qiao撬qiao翘qiao峭qiao俏qiao窍qiao切qie茄jia且qie怯qie窃qie钦qin侵qin亲qin秦qin琴qin勤qin芹qin擒qin禽qin寝qin沁qin青qing轻qing氢qing倾qing卿qing清qing擎qing晴qing氰qing情qing顷qing请qing庆qing琼qiong穷qiong秋qiu丘qiu邱qiu球qiu求qiu囚qiu酋qiu泅qiu趋qu区qu蛆qu曲qu躯qu屈qu驱qu渠qu取qu娶qu龋qu趣qu去qu圈quan颧quan权quan醛quan泉quan全quan痊quan拳quan犬quan券quan劝quan缺que炔gui瘸que却que鹊que榷que确que雀que裙qun群qun然ran燃ran冉ran染ran瓤rang壤rang攘rang嚷rang让rang饶rao扰rao绕rao惹re热re壬ren仁ren人ren忍ren韧ren任ren认ren刃ren妊ren纫ren扔reng仍reng日ri戎rong茸rong蓉rong荣rong融rong熔rong溶rong容rong绒rong冗rong揉rou柔rou肉rou茹ru蠕ru儒ru孺ru如ru辱ru乳ru汝ru入ru褥ru软ruan阮ruan蕊rui瑞rui锐rui闰run润run若ruo弱ruo撒sa洒sa萨sa腮sai鳃sai塞sai赛sai三san叁san伞san散san桑sang嗓sang丧sang搔sao骚sao扫sao嫂sao瑟se色se涩se森sen僧seng莎sha砂sha杀sha刹sha沙sha纱sha傻sha啥sha煞sha筛shai晒shai珊shan苫shan杉shan山shan删shan煽shan衫shan闪shan陕shan擅shan赡shan膳shan善shan汕shan扇shan缮shan墒shang伤shang商shang赏shang晌shang上shang尚shang裳shang梢shao捎shao稍shao烧shao芍shao勺shao韶shao少shao哨shao邵shao绍shao奢she赊she蛇she舌she舍she赦she摄she射she慑she涉she社she设she砷shen申shen呻shen伸shen身shen深shen娠shen绅shen神shen沈shen审shen婶shen甚shen肾shen慎shen渗shen声sheng生sheng甥sheng牲sheng升sheng绳sheng省sheng盛sheng剩sheng胜sheng圣sheng师shi失shi狮shi施shi湿shi诗shi尸shi虱shi十shi石shi拾shi时shi什shen食shi蚀shi实shi识shi史shi矢shi使shi屎shi驶shi始shi式shi示shi士shi世shi柿shi事shi拭shi誓shi逝shi势shi是shi嗜shi噬shi适shi仕shi侍shi释shi饰shi氏shi市shi恃shi室shi视shi试shi收shou手shou首shou守shou寿shou授shou售shou受shou瘦shou兽shou蔬shu枢shu梳shu殊shu抒shu输shu叔shu舒shu淑shu疏shu书shu赎shu孰shu熟shu薯shu暑shu曙shu署shu蜀shu黍shu鼠shu属shu术shu述shu树shu束shu戍shu竖shu墅shu庶shu数shu漱shu恕shu刷shua耍shua摔shuai衰shuai甩shuai帅shuai栓shuan拴shuan霜shuang双shuang爽shuang谁shui水shui睡shui税shui吮shun瞬shun顺shun舜shun说shuo硕shuo朔shuo烁shuo斯si撕si嘶si思si私si司si丝si死si肆si寺si嗣si四si伺ci似shi饲si巳si松song耸song怂song颂song送song宋song讼song诵song搜sou艘sou擞sou嗽sou苏su酥su俗su素su速su粟su僳su塑su溯su宿su诉su肃su酸suan蒜suan算suan虽sui隋sui随sui绥sui髓sui碎sui岁sui穗sui遂sui隧sui祟sui孙sun损sun笋sun蓑suo梭suo唆suo缩suo琐suo索suo锁suo所suo塌ta他ta它ta她ta塔ta獭ta挞ta蹋ta踏ta胎tai苔tai抬tai台tai泰tai酞tai太tai态tai汰tai坍tan摊tan贪tan瘫tan滩tan坛tan檀tan痰tan潭tan谭tan谈tan坦tan毯tan袒tan碳tan探tan叹tan炭tan汤tang塘tang搪tang堂tang棠tang膛tang唐tang糖tang倘tang躺tang淌tang趟tang烫tang掏tao涛tao滔tao绦tao萄tao桃tao逃tao淘tao陶tao讨tao套tao特te藤teng腾teng疼teng誊teng梯ti剔ti踢ti锑ti提ti题ti蹄ti啼ti体ti替ti嚏ti惕ti涕ti剃ti屉ti天tian添tian填tian田tian甜tian恬tian舔tian腆tian挑tiao条tiao迢tiao眺tiao跳tiao贴tie铁tie帖tie厅ting听ting烃ting汀ting廷ting停ting亭ting庭ting挺ting艇ting通tong桐tong酮tong瞳tong同tong铜tong彤tong童tong桶tong捅tong筒tong统tong痛tong偷tou投tou头tou透tou凸tu秃tu突tu图tu徒tu途tu涂tu屠tu土tu吐tu兔tu湍tuan团tuan推tui颓tui腿tui蜕tui褪tui退tui吞tun屯tun臀tun拖tuo托tuo脱tuo鸵tuo陀tuo驮tuo驼tuo椭tuo妥tuo拓tuo唾tuo挖wa哇wa蛙wa洼wa娃wa瓦wa袜wa歪wai外wai豌wan弯wan湾wan玩wan顽wan丸wan烷wan完wan碗wan挽wan晚wan皖wan惋wan宛wan婉wan万wan腕wan汪wang王wang亡wang枉wang网wang往wang旺wang望wang忘wang妄wang威wei巍wei微wei危wei韦wei违wei桅wei围wei唯wei惟wei为wei潍wei维wei苇wei萎wei委wei伟wei伪wei尾wei纬wei未wei蔚wei味wei畏wei胃wei喂wei魏wei位wei渭wei谓wei尉wei慰wei卫wei瘟wen温wen蚊wen文wen闻wen纹wen吻wen稳wen紊wen问wen嗡weng翁weng瓮weng挝wo蜗wo涡wo窝wo我wo斡wo卧wo握wo沃wo巫wu呜wu钨wu乌wu污wu诬wu屋wu无wu芜wu梧wu吾wu吴wu毋wu武wu五wu捂wu午wu舞wu伍wu侮wu坞wu戊wu雾wu晤wu物wu勿wu务wu悟wu误wu昔xi熙xi析xi西xi硒xi矽xi晰xi嘻xi吸xi锡xi牺xi稀xi息xi希xi悉xi膝xi夕xi惜xi熄xi烯xi溪xi汐xi犀xi檄xi袭xi席xi习xi媳xi喜xi铣xi洗xi系xi隙xi戏xi细xi瞎xia虾xia匣xia霞xia辖xia暇xia峡xia侠xia狭xia下xia厦sha夏xia吓xia掀xian锨xian先xian仙xian鲜xian纤xian咸xian贤xian衔xian舷xian闲xian涎xian弦xian嫌xian显xian险xian现xian献xian县xian腺xian馅xian羡xian宪xian陷xian限xian线xian相xiang厢xiang镶xiang香xiang箱xiang襄xiang湘xiang乡xiang翔xiang祥xiang详xiang想xiang响xiang享xiang项xiang巷xiang橡xiang像xiang向xiang象xiang萧xiao硝xiao霄xiao削xue哮xiao嚣xiao销xiao消xiao宵xiao淆xiao晓xiao小xiao孝xiao校xiao肖xiao啸xiao笑xiao效xiao楔xie些xie歇xie蝎xie鞋xie协xie挟xie携xie邪xie斜xie胁xie谐xie写xie械xie卸xie蟹xie懈xie泄xie泻xie谢xie屑xie薪xin芯xin锌xin欣xin辛xin新xin忻xin心xin信xin衅xin星xing腥xing猩xing惺xing兴xing刑xing型xing形xing邢xing行xing醒xing幸xing杏xing性xing姓xing兄xiong凶xiong胸xiong匈xiong汹xiong雄xiong熊xiong休xiu修xiu羞xiu朽xiu嗅xiu锈xiu秀xiu袖xiu绣xiu墟xu戌xu需xu虚xu嘘xu须xu徐xu许xu蓄xu酗xu叙xu旭xu序xu畜chu恤xu絮xu婿xu绪xu续xu轩xuan喧xuan宣xuan悬xuan旋xuan玄xuan选xuan癣xuan眩xuan绚xuan靴xue薛xue学xue穴xue雪xue血xue勋xun熏xun循xun旬xun询xun寻xun驯xun巡xun殉xun汛xun训xun讯xun逊xun迅xun压ya押ya鸦ya鸭ya呀ya丫ya芽ya牙ya蚜ya崖ya衙ya涯ya雅ya哑ya亚ya讶ya焉yan咽yan阉yan烟yan淹yan盐yan严yan研yan蜒yan岩yan延yan言yan颜yan阎yan炎yan沿yan奄yan掩yan眼yan衍yan演yan艳yan堰yan燕yan厌yan砚yan雁yan唁yan彦yan焰yan宴yan谚yan验yan殃yang央yang鸯yang秧yang杨yang扬yang佯yang疡yang羊yang洋yang阳yang氧yang仰yang痒yang养yang样yang漾yang邀yao腰yao妖yao瑶yao摇yao尧yao遥yao窑yao谣yao姚yao咬yao舀yao药yao要yao耀yao椰ye噎ye耶ye爷ye野ye冶ye也ye页ye掖ye业ye叶ye曳ye腋ye夜ye液ye一yi壹yi医yi揖yi铱yi依yi伊yi衣yi颐yi夷yi遗yi移yi仪yi胰yi疑yi沂yi宜yi姨yi彝yi椅yi蚁yi倚yi已yi乙yi矣yi以yi艺yi抑yi易yi邑yi屹yi亿yi役yi臆yi逸yi肄yi疫yi亦yi裔yi意yi毅yi忆yi义yi益yi溢yi诣yi议yi谊yi译yi异yi翼yi翌yi绎yi茵yin荫yin因yin殷yin音yin阴yin姻yin吟yin银yin淫yin寅yin饮yin尹yin引yin隐yin印yin英ying樱ying婴ying鹰ying应ying缨ying莹ying萤ying营ying荧ying蝇ying迎ying赢ying盈ying影ying颖ying硬ying映ying哟yo拥yong佣yong臃yong痈yong庸yong雍yong踊yong蛹yong咏yong泳yong涌yong永yong恿yong勇yong用yong幽you优you悠you忧you尤you由you邮you铀you犹you油you游you酉you有you友you右you佑you釉you诱you又you幼you迂yu淤yu于yu盂yu榆yu虞yu愚yu舆yu余yu俞yu逾yu鱼yu愉yu渝yu渔yu隅yu予yu娱yu雨yu与yu屿yu禹yu宇yu语yu羽yu玉yu域yu芋yu郁yu吁xu遇yu喻yu峪yu御yu愈yu欲yu狱yu育yu誉yu浴yu寓yu裕yu预yu豫yu驭yu鸳yuan渊yuan冤yuan元yuan垣yuan袁yuan原yuan援yuan辕yuan园yuan员yuan圆yuan猿yuan源yuan缘yuan远yuan苑yuan愿yuan怨yuan院yuan曰yue约yue越yue跃yue钥yao岳yue粤yue月yue悦yue阅yue耘yun云yun郧yun匀yun陨yun允yun运yun蕴yun酝yun晕yun韵yun孕yun匝za砸za杂za栽zai哉zai灾zai宰zai载zai再zai在zai咱zan攒zan暂zan赞zan赃zang脏zang葬zang遭zao糟zao凿zao藻zao枣zao早zao澡zao蚤zao躁zao噪zao造zao皂zao灶zao燥zao责ze择ze则ze泽ze贼zei怎zen增zeng憎zeng曾ceng赠zeng扎zha喳zha渣zha札zha轧ya铡zha闸zha眨zha栅zha榨zha咋za乍zha炸zha诈zha摘zhai斋zhai宅zhai窄zhai债zhai寨zhai瞻zhan毡zhan詹zhan粘zhan沾zhan盏zhan斩zhan辗nian崭zhan展zhan蘸zhan栈zhan占zhan战zhan站zhan湛zhan绽zhan樟zhang章zhang彰zhang漳zhang张zhang掌zhang涨zhang杖zhang丈zhang帐zhang账zhang仗zhang胀zhang瘴zhang障zhang招zhao昭zhao找zhao沼zhao赵zhao照zhao罩zhao兆zhao肇zhao召zhao遮zhe折zhe哲zhe蛰zhe辙zhe者zhe锗zhe蔗zhe这zhe浙zhe珍zhen斟zhen真zhen甄zhen砧zhen臻zhen贞zhen针zhen侦zhen枕zhen疹zhen诊zhen震zhen振zhen镇zhen阵zhen蒸zheng挣zheng睁zheng征zheng狰zheng争zheng怔zheng整zheng拯zheng正zheng政zheng帧zhen症zheng郑zheng证zheng芝zhi枝zhi支zhi吱zhi蜘zhi知zhi肢zhi脂zhi汁zhi之zhi织zhi职zhi直zhi植zhi殖zhi执zhi值zhi侄zhi址zhi指zhi止zhi趾zhi只zhi旨zhi纸zhi志zhi挚zhi掷zhi至zhi致zhi置zhi帜zhi峙zhi制zhi智zhi秩zhi稚zhi质zhi炙zhi痔zhi滞zhi治zhi窒zhi中zhong盅zhong忠zhong钟zhong衷zhong终zhong种zhong肿zhong重zhong仲zhong众zhong舟zhou周zhou州zhou洲zhou诌zhou粥zhou轴zhou肘zhou帚zhou咒zhou皱zhou宙zhou昼zhou骤zhou珠zhu株zhu蛛zhu朱zhu猪zhu诸zhu诛zhu逐zhu竹zhu烛zhu煮zhu拄zhu瞩zhu嘱zhu主zhu著zhu柱zhu助zhu蛀zhu贮zhu铸zhu筑zhu住zhu注zhu祝zhu驻zhu抓zhua爪zhao拽zhuai专zhuan砖zhuan转zhuan撰zhuan赚zhuan篆zhuan桩zhuang庄zhuang装zhuang妆zhuang撞zhuang壮zhuang状zhuang椎chui锥zhui追zhui赘zhui坠zhui缀zhui谆zhun准zhun捉zhuo拙zhuo卓zhuo桌zhuo琢zuo茁zhuo酌zhuo啄zhuo着zhe灼zhuo浊zhuo兹zi咨zi资zi姿zi滋zi淄zi孜zi紫zi仔zai籽zi滓zi子zi自zi渍zi字zi鬃zong棕zong踪zong宗zong综zong总zong纵zong邹zou走zou奏zou揍zou租zu足zu卒zu族zu祖zu诅zu阻zu组zu钻zuan纂zuan嘴zui醉zui最zui罪zui尊zun遵zun昨zuo左zuo佐zuo柞zha做zuo作zuo坐zuo座zuo亍chu丌ji兀wu丐gai廿nian卅sa丕pi亘gen丞cheng鬲ge孬nao噩e丨gun禺yu丿pie匕bi乇tuo夭yao爻yao卮zhi氐di囟xin胤yin馗kui毓yu睾gao鼗tao丶zhu亟ji鼐nai乜mie乩ji亓qi芈mi孛bei啬se嘏gu仄ze厍she厝cuo厣yan厥jue厮si靥ye赝yan匚fang叵po匦gui匮kui匾bian赜ze卦gua卣you刂dao刈yi刎wen刭jing刳ku刿gui剀kai剌la剞ji剡shan剜wan蒯kuai剽piao劂jue劁qiao劐huo劓yi冂jiong罔wang亻ren仃ding仉zhang仂le仨sa仡ge仫mu仞ren伛yu仳pi伢ya佤wa仵wu伥chang伧cang伉kang伫zhu佞ning佧ka攸you佚yi佝gou佟tong佗tuo伲ni伽ga佶ji佴er侑you侉kua侃kan侏zhu佾yi佻tiao侪chai佼jiao侬nong侔mou俦chou俨yan俪li俅qiu俚li俣yu俜ping俑yong俟qi俸feng倩qian偌ruo俳pai倬zhuo倏shu倮luo倭wo俾bi倜ti倌guan倥kong倨ju偾fen偃yan偕xie偈ji偎wei偬zong偻lou傥tang傧bin傩nuo傺chi僖xi儆jing僭jian僬jiao僦jiu僮tong儇xuan儋dan仝tong氽tun佘she佥qian俎zu龠yue汆cuan籴di兮xi巽xun黉hong馘guo冁chan夔kui勹bao匍pu訇hong匐fu凫fu夙su兕si亠tou兖yan亳bo衮gun袤mao亵xie脔luan裒pou禀bing嬴ying蠃luo羸lei冫bing冱hu冽lie冼xian凇song冖mi冢zhong冥ming讠yan讦jie讧hong讪shan讴ou讵ju讷ne诂gu诃he诋di诏zhao诎qu诒yi诓kuang诔lei诖gua诘ji诙hui诜shen诟gou诠quan诤zheng诨hun诩xu诮qiao诰gao诳kuang诶ei诹zou诼zhuo诿wei谀yu谂shen谄chan谇sui谌chen谏jian谑xue谒ye谔e谕yu谖xuan谙an谛di谘zi谝pian谟mo谠dang谡su谥shi谧mi谪zhe谫jian谮zen谯qiao谲jue谳yan谵zhan谶chen卩jie卺jin阝fu阢wu阡qian阱jing阪ban阽dian阼zuo陂bei陉xing陔gai陟zhi陧nie陬zou陲chui陴pi隈wei隍huang隗kui隰xi邗han邛qiong邝kuang邙mang邬wu邡fang邴bing邳pi邶bei邺ye邸di邰tai郏jia郅zhi邾zhu郐kuai郄qie郇huan郓yun郦li郢ying郜gao郗xi郛fu郫pi郯tan郾yan鄄juan鄢yan鄞yin鄣zhang鄱po鄯shan鄹zou酃ling酆feng刍chu奂huan劢mai劬qu劭shao劾he哿ge勐meng勖xu勰xie叟sou燮xie矍jue廴yin凵qian凼dang鬯chang厶si弁bian畚ben巯qiu坌ben垩e垡fa塾shu墼ji壅yong壑he圩wei圬wu圪ge圳zhen圹kuang圮pi圯yi坜li圻qi坂ban坩gan垅long坫dian垆lu坼che坻chi坨tuo坭ni坶mu坳ao垭ya垤die垌dong垲kai埏shan垧shang垴nao垓gai垠yin埕cheng埘shi埚guo埙xun埒lie垸yuan埴zhi埯an埸yi埤pi埝nian堋peng堍tu埽sao埭dai堀ku堞die堙yin塄leng堠hou塥ge塬yuan墁man墉yong墚liang墀chi馨xin鼙pi懿yi艹cao艽jiao艿nai芏du芊qian芨ji芄wan芎qiong芑qi芗xiang芙fu芫yan芸yun芾fei芰ji苈li苊e苣ju芘pi芷zhi芮rui苋xian苌chang苁cong芩qin芴wu芡qian芪qi芟shan苄bian苎zhu芤kou苡yi茉mo苷gan苤pie茏long茇ba苜mu苴ju苒ran苘qing茌chi苻fu苓ling茑niao茚yin茆mao茔ying茕qiong苠min苕shao茜qian荑ti荛rao荜bi茈ci莒ju茼tong茴hui茱zhu莛ting荞qiao茯fu荏ren荇xing荃quan荟hui荀xun茗ming荠ji茭jiao茺chong茳jiang荦luo荥xing荨xun茛gen荩jin荬mai荪sun荭hong荮zhou莰kan荸bi莳shi莴wo莠you莪e莓mei莜you莅li荼tu莶xian莩fu荽sui莸you荻di莘shen莞guan莨lang莺ying莼chun菁jing萁qi菥xi菘song堇jin萘nai萋qi菝ba菽shu菖chang萜tie萸yu萑huan萆bi菔fu菟tu萏dan萃cui菸yan菹ju菪dang菅jian菀wan萦ying菰gu菡han葜qia葑feng葚ren葙xiang葳wei蒇chan蒈kai葺qi蒉kui葸xi萼e葆bao葩pa葶ting蒌lou蒎pai萱xuan葭jia蓁zhen蓍shi蓐ru蓦mo蒽en蓓bei蓊weng蒿hao蒺ji蓠li蒡bang蒹jian蒴shuo蒗lang蓥ying蓣yu蔌su甍meng蔸dou蓰xi蔹lian蔟cu蔺lin蕖qu蔻kou蓿xu蓼liao蕙hui蕈xun蕨jue蕤rui蕞zui蕺ji瞢meng蕃fan蕲qi蕻hong薤xie薨hong薇wei薏yi蕹weng薮sou薜bi薅hao薹tai薷ru薰xun藓xian藁gao藜li藿huo蘧qu蘅heng蘩fan蘖nie蘼mi廾gong弈yi夼kuang奁lian耷da奕yi奚xi奘zang匏pao尢you尥liao尬ga尴gan扌shou扪men抟tuan抻chen拊fu拚pan拗ao拮jie挢jiao拶za挹yi捋lv捃jun掭tian揶ye捱ai捺na掎ji掴guai捭bai掬ju掊pou捩lie掮qian掼guan揲die揸zha揠ya揿qin揄yu揞an揎xuan摒bing揆kui掾yuan摅shu摁en搋chuai搛jian搠shuo搌zhan搦nuo搡sang摞luo撄ying摭zhi撖han摺zhe撷xie撸lu撙zun撺cuan擀gan擐huan擗pi擤xing擢zhuo攉huo攥zuan攮nang弋yi忒te甙dai弑shi卟bu叱chi叽ji叩kou叨dao叻le吒zha吖ya吆yao呋fu呒wu呓yi呔dai呖li呃e吡bi呗bei呙guo吣qin吲yin咂za咔ka呷ga呱gu呤ling咚dong咛ning咄duo呶nao呦you咝si哐kuang咭ji哂shen咴hui哒da咧lie咦yi哓xiao哔bi呲ci咣guang哕hui咻xiu咿yi哌pai哙kuai哚duo哜ji咩mie咪mi咤zha哝nong哏gen哞mou唛ma哧chi唠lao哽geng唔wu哳zha唢suo唣zao唏xi唑zuo唧ji唪feng啧ze喏nuo喵miao啉lin啭zhuan啁zhao啕tao唿hu啐cui唼sha唷yo啖dan啵bo啶ding啷lang唳li唰shua啜chuai喋die嗒da喃nan喱li喹kui喈jie喁yong喟kui啾jiu嗖sou喑yin啻chi嗟jie喽lou喾ku喔o喙hui嗪qin嗷ao嗉su嘟du嗑ke嗫nie嗬he嗔chen嗦suo嗝ge嗄a嗯n嗥hao嗲die嗳ai嗌ai嗍suo嗨hai嗵tong嗤chi辔pei嘞lei嘈cao嘌piao嘁qi嘤ying嘣beng嗾sou嘀di嘧mi嘭peng噘jue嘹liao噗pu嘬chuai噍jiao噢o噙qin噜lu噌ceng噔deng嚆hao噤jin噱jue噫yi噻sai噼pi嚅ru嚓ca嚯huo囔nang囗wei囝jian囡nan囵lun囫hu囹ling囿you圄yu圊qing圉yu圜huan帏wei帙zhi帔pei帑tang帱chou帻ze帼guo帷wei幄wo幔man幛zhang幞fu幡fan岌ji屺qi岍qian岐qi岖qu岈ya岘xian岙ao岑cen岚lan岜ba岵hu岢ke岽dong岬jia岫xiu岱dai岣gou峁mao岷min峄yi峒dong峤jiao峋xun峥zheng崂lao崃lai崧song崦yan崮gu崤xiao崞guo崆kong崛jue嵘rong崾yao崴wai崽zai嵬wei嵛yu嵯cuo嵝lou嵫zi嵋mei嵊sheng嵩song嵴ji嶂zhang嶙lin嶝deng豳bin嶷yi巅dian彳chi彷pang徂cu徇xun徉yang後hou徕lai徙xi徜chang徨huang徭yao徵zheng徼jiao衢qu彡shan犭quan犰qiu犴an犷guang犸ma狃niu狁yun狎xia狍pao狒fei狨rong狯kuai狩shou狲sun狴bi狷juan猁li狳yu猃xian狺yin狻suan猗yi猓guo猡luo猊ni猞she猝cu猕mi猢hu猹cha猥wei猬wei猸mei猱nao獐zhang獍jing獗jue獠liao獬xie獯xun獾huan舛chuan夥huo飧sun夤yin夂zhi饣shi饧tang饨tun饩xi饪ren饫yu饬chi饴yi饷xiang饽bo馀yu馄hun馇cha馊sou馍mo馐xiu馑jin馓san馔zhuan馕nang庀pi庑wu庋gui庖pao庥xiu庠xiang庹tuo庵an庾yu庳bi赓geng廒ao廑jin廛chan廨xie廪lin膺ying忄xin忉dao忖cun忏chan怃wu忮zhi怄ou忡chong忤wu忾kai怅chang怆chuang忪song忭bian忸niu怙hu怵chu怦peng怛da怏yang怍zuo怩ni怫fu怊chao怿yi怡yi恸tong恹yan恻ce恺kai恂xun恪ke恽yun悖bei悚song悭qian悝kui悃kun悒yi悌ti悛quan惬qie悻xing悱fei惝chang惘wang惆chou惚hu悴cui愠yun愦kui愕e愣leng惴zhui愀qiao愎bi愫su慊qian慵yong憬jing憔qiao憧chong憷chu懔lin懵meng忝tian隳hui闩shuan闫yan闱wei闳hong闵min闶kang闼ta闾lv阃kun阄jiu阆lang阈yu阊chang阋xi阌wen阍hun阏e阒qu阕que阖he阗tian阙que阚han丬qiang爿pan戕qiang氵shui汔qi汜si汊cha沣feng沅yuan沐mu沔mian沌dun汨mi汩gu汴bian汶wen沆hang沩wei泐le泔gan沭shu泷long泸lu泱yang泗si沲tuo泠ling泖mao泺luo泫xuan泮pan沱tuo泓hong泯min泾jing洹huan洧wei洌lie浃jia浈zhen洇yin洄hui洙zhu洎ji洫xu浍hui洮tao洵xun洚jiang浏liu浒hu浔xun洳ru涑su浯wu涞lai涠wei浞zhuo涓juan涔cen浜bang浠xi浼mei浣huan渚zhu淇qi淅xi淞song渎du涿zhuo淠pi渑mian淦gan淝fei淙cong渖shen涫guan渌lu涮shuan渫xie湮yan湎mian湫jiao溲sou湟huang溆xu湓pen湔jian渲xuan渥wo湄mei滟yan溱qin溘ke滠she漭mang滢ying溥pu溧li溽ru溻ta溷hun滗bi溴xiu滏fu溏tang滂pang溟ming潢huang潆ying潇xiao漤lan漕cao滹hu漯luo漶huan潋lian潴zhu漪yi漉lu漩xuan澉gan澍shu澌si潸shan潲shao潼tong潺chan濑lai濉sui澧li澹dan澶chan濂lian濡ru濮pu濞bi濠hao濯zhuo瀚han瀣xie瀛ying瀹yue瀵fen灏hao灞ba宀mian宄gui宕dang宓mi宥you宸chen甯ning骞qian搴qian寤wu寮liao褰qian寰huan蹇jian謇jian辶chuo迓ya迕wu迥jiong迮ze迤yi迩er迦jia迳jing迨dai逅hou逄pang逋bu逦li逑qiu逍xiao逖ti逡qun逵kui逶wei逭huan逯lu遄chuan遑huang遒qiu遐xia遨ao遘gou遢ta遛liu暹xian遴lin遽ju邂xie邈miao邃sui邋la彐ji彗hui彖tuan彘zhi尻kao咫zhi屐ji屙e孱can屣xi屦ju羼chan弪jing弩nu弭mi艴fu弼bi鬻yu屮che妁shuo妃fei妍yan妩wu妪yu妣bi妗jin姊zi妫gui妞niu妤yu姒si妲da妯zhou姗shan妾qie娅ya娆rao姝shu娈luan姣jiao姘pin姹cha娌li娉ping娲wa娴xian娑suo娣di娓wei婀e婧jing婊biao婕jie娼chang婢bi婵chan胬nu媪ao媛yuan婷ting婺wu媾gou嫫mo媲pi嫒ai嫔pin媸chi嫠li嫣yan嫱qiang嫖piao嫦chang嫘lei嫜zhang嬉xi嬗shan嬖bi嬲niao嬷ma孀shuang尕ga尜ga孚fu孥nu孳zi孑jie孓jue孢bao驵zang驷si驸fu驺zou驿yi驽nu骀dai骁xiao骅hua骈pian骊li骐qi骒ke骓zhui骖can骘zhi骛wu骜ao骝liu骟shan骠biao骢cong骣chan骥ji骧xiang纟si纡yu纣zhou纥ge纨wan纩kuang纭yun纰pi纾shu绀gan绁xie绂fu绉zhou绋fu绌chu绐dai绔ku绗hang绛jiang绠geng绡xiao绨ti绫ling绮qi绯fei绱shang绲gun缍duo绶shou绺liu绻quan绾wan缁zi缂ke缃xiang缇ti缈miao缋hui缌si缏bian缑gou缒zhui缗min缙jin缜zhen缛ru缟gao缡li缢yi缣jian缤bin缥piao缦man缧lei缪mou缫sao缬xie缭liao缯zeng缰jiang缱qian缲qiao缳huan缵zuan幺yao畿ji巛chuan甾zai邕yong玎ding玑ji玮wei玢bin玟wen珏jue珂ke珑long玷dian玳dai珀po珉min珈jia珥er珙gong顼xu琊ya珩hang珧yao珞luo玺xi珲hui琏lian琪qi瑛ying琦qi琥hu琨kun琰yan琮cong琬wan琛chen琚ju瑁mao瑜yu瑗yuan瑕xia瑙nao瑷ai瑭tang瑾jin璜huang璎ying璀cui璁cong璇xuan璋zhang璞pu璨can璩qu璐lu璧bi瓒zan璺wen韪wei韫yun韬tao杌wu杓biao杞qi杈cha杩ma枥li枇pi杪miao杳yao枘rui枧jian杵chu枨cheng枞cong枭xiao枋fang杷pa杼zhu柰nai栉zhi柘zhe栊long柩jiu枰ping栌lu柙xia枵xiao柚you枳zhi柝tuo栀zhi柃ling枸gou柢di栎li柁duo柽cheng栲kao栳lao桠ya桡rao桎zhi桢zhen桄guang桤qi梃ting栝gua桕jiu桦hua桁heng桧gui桀jie栾luan桊juan桉an栩xu梵fan梏gu桴fu桷jue梓zi桫suo棂ling楮chu棼fen椟du椠qian棹zhao椤luo棰chui椋liang椁guo楗jian棣di椐ju楱zou椹shen楠nan楂zha楝lian榄lan楫ji榀pin榘ju楸qiu椴duan槌chui榇chen榈lv槎cha榉ju楦xuan楣mei楹ying榛zhen榧fei榻ta榫sun榭xie槔gao榱cui槁gao槊shuo槟bin榕rong槠zhu榍xie槿jin樯qiang槭qi樗chu樘tang橥zhu槲hu橄gan樾yue檠qing橐tuo橛jue樵qiao檎qin橹lu樽zun樨xi橘ju橼yuan檑lei檐yan檩lin檗bo檫cha猷you獒ao殁mo殂cu殇shang殄tian殒yun殓lian殍piao殚dan殛ji殡bin殪yi轫ren轭e轱gu轲ke轳lu轵zhi轶yi轸zhen轷hu轹li轺yao轼shi轾zhi辁quan辂lu辄zhe辇nian辋wang辍chuo辎zi辏cou辘lu辚lin軎wei戋jian戗qiang戛jia戟ji戢ji戡kan戥deng戤gai戬jian臧zang瓯ou瓴ling瓿bu甏beng甑zeng甓pi攴pu旮ga旯la旰gan昊hao昙tan杲gao昃ze昕xin昀yun炅jiong曷he昝zan昴mao昱yu昶chang昵ni耆qi晟cheng晔ye晁chao晏yan晖hui晡bu晗han晷gui暄xuan暌kui暧ai暝ming暾tun曛xun曜yao曦xi曩nang贲ben贳shi贶kuang贻yi贽zhi赀zi赅gai赆jin赈zhen赉lai赇qiu赍ji赕dan赙fu觇chan觊ji觋xi觌di觎yu觏gou觐jin觑qu牮jian犟jiang牝pin牦mao牯gu牾wu牿gu犄ji犋ju犍jian犏pian犒kao挈qie挲sa掰bai搿ge擘bai耄mao毪mu毳cui毽jian毵san毹shu氅chang氇lu氆pu氍qu氕pie氘dao氙xian氚chuan氡dong氩ya氤yin氪ke氲yun攵pu敕chi敫jiao牍du牒die牖you爰yuan虢guo刖yue肟wo肜rong肓huang肼jing朊ruan肽tai肱gong肫zhun肭na肴yao肷qian胧long胨dong胩ka胪lu胛jia胂shen胄zhou胙zuo胍gua胗zhen朐qu胝zhi胫jing胱guang胴dong胭yan脍kuai脎sa胲hai胼pian朕zhen脒mi豚tun脶luo脞cuo脬pao脘wan脲niao腈jing腌yan腓fei腴yu腙zong腚ding腱jian腠cou腩nan腼mian腽wa腭e腧shu塍cheng媵ying膈ge膂lv膑bin滕teng膣zhi膪chuai臌gu朦meng臊sao膻shan臁lian膦lin欤yu欷xi欹yi歃sha歆xin歙she飑biao飒sa飓ju飕sou飙biao飚biao殳shu彀gou毂gu觳hu斐fei齑ji斓lan於yu旆pei旄mao旃zhan旌jing旎ni旒liu旖yi炀yang炜wei炖dun炝qiang炻shi烀hu炷zhu炫xuan炱tai烨ye烊yang焐wu焓han焖men焯chao焱yan煳hu煜yu煨wei煅duan煲bao煊xuan煸bian煺tui熘liu熳man熵shang熨yun熠yi燠yu燔fan燧sui燹xian爝jue爨cuan灬biao焘dao煦xu熹xi戾li戽hu扃jiong扈hu扉fei礻shi祀si祆xian祉zhi祛qu祜hu祓fu祚zuo祢mi祗zhi祠ci祯zhen祧tiao祺qi禅chan禊xi禚zhuo禧xi禳rang忑te忐tan怼dui恝jia恚hui恧nv恁nen恙yang恣zi悫que愆qian愍min慝te憩qi憝dui懋mao懑men戆gang肀yu聿yu沓da泶xue淼miao矶ji矸gan砀dang砉huo砗che砘dun砑ya斫zhuo砭bian砜feng砝fa砹ai砺li砻long砟zha砼tong砥di砬la砣tuo砩fu硎xing硭mang硖xia硗qiao砦zhai硐dong硇nao硌ge硪wo碛qi碓dui碚bei碇ding碜chen碡du碣jie碲di碹xuan碥bian磔zhe磙gun磉sang磬qing磲qu礅dun磴deng礓jiang礤ca礞meng礴bo龛kan黹zhi黻fu黼fu盱xu眄mian眍kou盹dun眇miao眈dan眚sheng眢yuan眙yi眭sui眦zi眵chi眸mou睐lai睑jian睇di睃suo睚ya睨ni睢sui睥pi睿rui瞍sou睽kui瞀mao瞌ke瞑ming瞟piao瞠cheng瞰kan瞵lin瞽gu町ting畀bi畎quan畋tian畈fan畛zhen畲she畹wan疃tuan罘fu罡gang罟gu詈li罨yan罴pi罱lan罹li羁ji罾zeng盍he盥guan蠲juan钅jin钆ga钇yi钋po钊zhao钌liao钍tu钏chuan钐shan钔men钗chai钕nv钚bu钛tai钜ju钣ban钤qian钫fang钪kang钭tou钬huo钯ba钰yu钲zheng钴gu钶ke钷po钸bu钹bo钺yue钼mu钽tan钿dian铄shuo铈shi铉xuan铊ta铋bi铌ni铍pi铎duo铐kao铑lao铒er铕you铖cheng铗jia铙nao铘ye铛dang铞diao铟yin铠kai铢zhu铤ding铥diu铧hua铨quan铪ha铩sha铫diao铮zheng铯se铳chong铴tang铵an铷ru铹lao铼lai铽te铿keng锃zeng锂li锆gao锇e锉cuo锊lve锍liu锎kai锏jian锒lang锓qin锔ju锕a锖qiang锘nuo锛ben锝de锞ke锟kun锢gu锪huo锫pei锩juan锬tan锱zi锲qie锴kai锶si锷e锸cha锼sou锾huan锿ai镂lou锵qiang镄fei镅mei镆mo镉ge镌juan镎na镏liu镒yi镓jia镔bin镖biao镗tang镘man镙luo镛yong镞zu镟xuan镝di镡chan镢jue镤pu镥lu镦dui镧lan镨pu镩cuan镪qiang镫deng镬huo镯zhuo镱yi镲cha镳biao锺zhong矧shen矬cuo雉zhi秕bi秭zi秣mo秫shu稆lv嵇ji稃fu稂lang稞ke稔ren稹zhen稷ji穑se黏nian馥fu穰rang皈gui皎jiao皓hao皙xi皤po瓞die瓠hu甬yong鸠jiu鸢yuan鸨bao鸩zhen鸪gu鸫dong鸬lu鸲qu鸱chi鸶si鸸er鸷zhi鸹gua鸺xiu鸾luan鹁bo鹂li鹄gu鹆yu鹇xian鹈ti鹉wu鹋miao鹌an鹎bei鹑chun鹕hu鹗e鹚ci鹛mei鹜wu鹞yao鹣jian鹦ying鹧zhe鹨liu鹩liao鹪jiao鹫jiu鹬yu鹱hu鹭lu鹳guan疒ne疔ding疖jie疠li疝shan疬li疣you疳gan疴ke疸dan痄zha疱pao疰zhu痃xuan痂jia痖ya痍yi痣zhi痨lao痦wu痤cuo痫xian痧sha瘃zhu痱fei痼gu痿wei瘐yu瘀yu瘅dan瘌la瘗yi瘊hou瘥chai瘘lou瘕jia瘙sao瘛chi瘼mo瘢ban瘠ji癀huang瘭biao瘰luo瘿ying瘵zhai癃long瘾yin瘳chou癍ban癞lai癔yi癜dian癖pi癫dian癯qu翊yi竦song穸xi穹qiong窀zhun窆bian窈yao窕tiao窦dou窠ke窬yu窨xun窭ju窳yu衤yi衩cha衲na衽ren衿jin袂mei袢pan裆dang袷jia袼ge裉ken裢lian裎cheng裣lian裥jian裱biao褚chu裼ti裨bi裾ju裰duo褡da褙bei褓bao褛lv褊bian褴lan褫chi褶zhe襁qiang襦ru襻pan疋pi胥xu皲jun皴cun矜jin耒lei耔zi耖chao耜si耠huo耢lao耥tang耦ou耧lou耩jiang耨nou耱mo耋die耵ding聃dan聆ling聍ning聒gua聩kui聱ao覃tan顸han颀qi颃hang颉jie颌he颍ying颏ke颔han颚e颛zhuan颞nie颟man颡sang颢hao颥ru颦pin虍hu虔qian虬qiu虮ji虿chai虺hui虼ge虻meng蚨fu蚍pi蚋rui蚬xian蚝hao蚧jie蚣gong蚪dou蚓yin蚩chi蚶han蛄gu蚵he蛎li蚰you蚺ran蚱zha蚯qiu蛉ling蛏cheng蚴you蛩qiong蛱jia蛲nao蛭zhi蛳si蛐qu蜓ting蛞kuo蛴qi蛟jiao蛘yang蛑mou蜃shen蜇zhe蛸shao蜈wu蜊li蜍chu蜉fu蜣qiang蜻qing蜞qi蜥xi蜮yu蜚fei蜾guo蝈guo蜴yi蜱pi蜩tiao蜷quan蜿wan螂lang蜢meng蝽chun蝾rong蝻nan蝠fu蝰kui蝌ke蝮fu螋sou蝓yu蝣you蝼lou蝤qiu蝙bian蝥mao螓qin螯ao螨man蟒mang蟆ma螈yuan螅xi螭chi螗tang螃pang螫shi蟥huang螬cao螵piao螳tang蟋xi蟓xiang螽zhong蟑zhang蟀shuai蟊mao蟛peng蟪hui蟠pan蟮shan蠖huo蠓meng蟾chan蠊lian蠛mie蠡li蠹du蠼qu缶fou罂ying罄qing罅xia舐shi竺zhu竽yu笈ji笃du笄ji笕jian笊zhao笫zi笏hu筇qiong笸po笪da笙sheng笮ze笱gou笠li笥si笤tiao笳jia笾bian笞chi筘kou筚bi筅xian筵yan筌quan筝zheng筠yun筮shi筻gang筢pa筲shao筱xiao箐qing箦ze箧qie箸zhu箬ruo箝qian箨tuo箅bi箪dan箜kong箢yuan箫xiao箴zhen篑kui篁huang篌hou篝gou篚fei篥li篦bi篪chi簌su篾mie篼dou簏lu簖duan簋gui簟dian簪zan簦deng簸bo籁lai籀zhou臾yu舁yu舂chong舄xi臬nie衄nv舡chuan舢shan舣yi舭bi舯zhong舨ban舫fang舸ge舻lu舳zhu舴ze舾xi艄shao艉wei艋meng艏shou艚cao艟chong艨meng衾qin袅niao袈jia裘qiu裟sha襞bi羝di羟qiang羧suo羯jie羰tang羲xi籼xian敉mi粑ba粝li粜tiao粞xi粢zi粲can粼lin粽zong糁san糇hou糌zan糍ci糈xu糅rou糗qiu糨jiang艮gen暨ji羿yi翎ling翕xi翥zhu翡fei翦jian翩pian翮he翳yi糸mi絷zhi綦qi綮qi繇yao纛dao麸fu麴qu赳jiu趄ju趔lie趑zi趱zan赧nan赭zhe豇jiang豉shi酊ding酐gan酎zhou酏yi酤gu酢cu酡tuo酰xian酩ming酯zhi酽yan酾shai酲cheng酴tu酹lei醌kun醅pei醐hu醍ti醑xu醢hai醣tang醪lao醭bu醮jiao醯xi醵ju醴li醺xun豕shi鹾cuo趸dun跫qiong踅xue蹙cu蹩bie趵bao趿ta趼jian趺fu跄qiang跖zhi跗fu跚shan跞li跎tuo跏jia跛bo跆tai跬kui跷qiao跸bi跣xian跹xian跻ji跤jiao踉liang跽ji踔chuo踝huai踟chi踬zhi踮dian踣bo踯zhi踺jian蹀die踹chuai踵zhong踽ju踱duo蹉cuo蹁pian蹂rou蹑nie蹒pan蹊qi蹰chu蹶jue蹼pu蹯fan蹴cu躅zhu躏lin躔chan躐lie躜zuan躞xie豸zhi貂diao貊mo貅xiu貘mo貔pi斛hu觖jue觞shang觚gu觜zi觥gong觫su觯zhi訾zi謦qing靓jing雩yu雳li雯wen霆ting霁ji霈pei霏fei霎sha霪yin霭ai霰xian霾mai龀chen龃ju龅bao龆tiao龇zi龈ken龉yu龊chuo龌wo黾min鼋yuan鼍tuo隹zhui隼sun隽juan雎ju雒luo瞿qu雠chou銎qiong銮luan鋈wu錾zan鍪mou鏊ao鎏liu鐾bei鑫xin鱿you鲂fang鲅ba鲆ping鲇nian鲈lu稣su鲋fu鲎hou鲐tai鲑gui鲒jie鲔wei鲕er鲚ji鲛jiao鲞xiang鲟xun鲠geng鲡li鲢lian鲣jian鲥shi鲦tiao鲧gun鲨sha鲩huan鲫ji鲭qing鲮ling鲰zou鲱fei鲲kun鲳chang鲴gu鲵ni鲶nian鲷diao鲺shi鲻zi鲼fen鲽die鳄e鳅qiu鳆fu鳇huang鳊bian鳋sao鳌ao鳍qi鳎ta鳏guan鳐yao鳓le鳔biao鳕xue鳗man鳘min鳙yong鳜gui鳝shan鳟zun鳢li靼da鞅yang鞑da鞒qiao鞔man鞯jian鞫ju鞣rou鞲gou鞴bei骱jie骰tou骷ku鹘gu骶di骺hou骼ge髁ke髀bi髅lou髂qia髋kuan髌bin髑du魅mei魃ba魇yan魉liang魈xiao魍wang魑chi飨xiang餍yan餮tie饕tao饔yong髟biao髡kun髦mao髯ran髫tiao髻ji髭zi髹xiu鬈quan鬏jiu鬓bin鬟huan鬣lie麽mo麾hui縻mi麂ji麇jun麈zhu麋mi麒qi鏖ao麝she麟lin黛dai黜chu黝you黠xia黟yi黢qu黩du黧li黥qing黪can黯an鼢fen鼬you鼯wu鼹yan鼷xi鼽qiu鼾han齄zha';
+const PINYIN = (()=>{
+  const m = {};
+  const re = /([\u4e00-\u9fa5])([a-z]+)/g;
+  let r;
+  while((r = re.exec(PY_SRC))) m[r[1]] = r[2];
+  return m;
+})();
+/* 把一段文字转成「全拼 + 首字母」，用于模糊搜索 */
+function textPY(text){
+  let full = '', ini = '';
+  for(const ch of text){
+    const py = PINYIN[ch];
+    if(py){ full += py; ini += py.charAt(0); }
+    else if(/[a-z0-9]/i.test(ch)){ const c = ch.toLowerCase(); full += c; ini += c; }
+  }
+  return { full, ini };
+}
+
+function catEmoji(cat){
+  if(!cat) return '📦';
+  if(CAT_EMOJI[cat]) return CAT_EMOJI[cat];
+  for(const k in CAT_EMOJI){
+    if(cat.indexOf(k) > -1 || k.indexOf(cat) > -1) return CAT_EMOJI[k];
+  }
+  return '📦';
+}
+
+const state = {
+  items: [],
+  keyword: '',
+  category: '全部',
+  detailId: null,
+  editing: null,
+  draftPhotos: [],
+  draftCat: '未分类',
+  draftGeo: null,
+  draftLockMode: null,
+  batch: false,
+  sel: new Set(),
+  movingId: null,
+  mvGeo: null
+};
+
+/* ---------------- 列表渲染 ---------------- */
+function renderStat(){
+  const total = state.items.length;
+  $('#stat').textContent = total ? `共 ${total} 件物品` : '共 0 件物品';
+}
+function allCategories(){
+  const set = new Set(PRESET_CATS);
+  state.items.forEach(i=>{ if(i.category && i.category !== '未分类') set.add(i.category); });
+  return ['全部', ...set];
+}
+function renderChips(){
+  const cats = allCategories();
+  if(!cats.includes(state.category)) state.category = '全部';
+  $('#catChips').innerHTML = cats.map(c=>{
+    const emo = c === '全部' ? '🗂️' : catEmoji(c);
+    return `<button class="chip ${c === state.category ? 'on' : ''}" data-cat="${esc(c)}"><span class="chip-emo">${emo}</span>${esc(c)}</button>`;
+  }).join('');
+}
+function matchKeyword(it, k){
+  const text = [it.name, it.location, it.remark, it.category].filter(Boolean).join(' ');
+  if(text.toLowerCase().indexOf(k) > -1) return true;      // 直接按文字匹配
+  const py = textPY(text);                                  // 再按拼音匹配
+  return py.full.indexOf(k) > -1 || py.ini.indexOf(k) > -1;
+}
+function filtered(){
+  const k = state.keyword.trim().toLowerCase().replace(/\s+/g, '');
+  return state.items.filter(it=>{
+    if(state.category !== '全部' && (it.category || '未分类') !== state.category) return false;
+    if(!k) return true;
+    return matchKeyword(it, k);
+  }).sort((a,b)=> (b.updatedAt || 0) - (a.updatedAt || 0));
+}
+function renderList(){
+  const list = filtered();
+  const box = $('#list');
+  const empty = $('#empty');
+
+  if(!list.length){
+    box.innerHTML = '';
+    empty.classList.add('show');
+    const hasAny = state.items.length > 0;
+    $('#emptyTitle').textContent = hasAny ? '没有匹配的物品' : '还没有记录任何物品';
+    $('#emptyDesc').textContent = hasAny ? '换个关键词，或者切回「全部」看看'
+      : '点右下角「＋」，第一次把东西的位置记下来';
+    return;
+  }
+  empty.classList.remove('show');
+
+  box.innerHTML = list.map(it=>{
+    const locked = isLocked(it);
+    const hasPhoto = !!(it.photos && it.photos[0]);
+    const photo = locked
+      ? `<span class="cat-emoji">${catEmoji(it.category)}</span>`
+      : (hasPhoto ? `<img src="${it.photos[0]}" alt="" loading="lazy">` : `<span class="ph">${catEmoji(it.category)}</span>`);
+    const catBadge = (it.category && it.category !== '未分类') ? `<span class="badge cat">${esc(it.category)}</span>` : '';
+    const gpsBadge = (!locked && it.geo) ? `<span class="badge gps">GPS</span>` : '';
+    const locText = locked
+      ? '位置已加密'
+      : (it.location || (it.geo ? 'GPS 坐标已记录' : '未填位置'));
+    const picked = state.batch && state.sel.has(String(it.id));
+    const pick = state.batch ? `<div class="pick${picked ? ' on' : ''}">${ic('check', 13)}</div>` : '';
+    return `<div class="card${state.batch ? ' picking' : ''}${picked ? ' sel' : ''}" data-id="${it.id}">
+      ${pick}
+      <div class="thumb${locked ? ' locked' : ''}">${photo}${catBadge}${gpsBadge}</div>
+      <div class="body">
+        <div class="name">${esc(it.name)}</div>
+        <div class="loc${locked ? ' locked' : ''}">${locked ? ic('lock', 12) : ic('pin', 12)}<span>${esc(locText)}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderLocList(){
+  const locs = [...new Set(state.items.map(i=> i.location).filter(Boolean))].slice(0, 50);
+  $('#locList').innerHTML = locs.map(l=> `<option value="${esc(l)}"></option>`).join('');
+}
+function renderAll(){
+  renderStat(); renderChips(); renderList(); renderLocList();
+}
+
+/* ---------------- 弹层 ---------------- */
+function openSheet(el){
+  $('#backdrop').classList.add('open');
+  el.classList.add('open');
+  $('#btnAdd').classList.add('hide');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheets(){
+  $('#backdrop').classList.remove('open');
+  document.querySelectorAll('.sheet').forEach(s=>{ s.classList.remove('open'); s.classList.remove('kb'); });
+  $('#btnAdd').classList.remove('hide');
+  document.body.style.overflow = '';
+}
+
+/* ---------------- 软键盘 ---------------- */
+function syncKeyboard(){
+  const vv = window.visualViewport;
+  if(!vv) return;
+  const layoutH = window.innerHeight || document.documentElement.clientHeight;
+  let kb = layoutH - vv.height - vv.offsetTop;
+  if(kb < 60) kb = 0;
+  document.documentElement.style.setProperty('--kb', kb + 'px');
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize', syncKeyboard);
+  window.visualViewport.addEventListener('scroll', syncKeyboard);
+  window.addEventListener('orientationchange', ()=> setTimeout(syncKeyboard, 300));
+}
+window.addEventListener('resize', syncKeyboard);
+/* 聚焦输入框：给所在面板增加底部留白，并把输入框滚到可视区中间；
+   失去焦点后再把留白收回去 */
+document.addEventListener('focusin', e=>{
+  const el = e.target;
+  if(!el || !el.matches) return;
+  if(!el.matches('input, textarea')) return;
+  if(el.type === 'file') return;
+
+  const sheet = el.closest('.sheet');
+  if(sheet) sheet.classList.add('kb');
+
+  syncKeyboard();
+  setTimeout(()=>{
+    try{ el.scrollIntoView({ block:'center', behavior:'smooth' }); }
+    catch(_){ el.scrollIntoView(); }
+  }, 320);
+  setTimeout(syncKeyboard, 420);
+});
+
+document.addEventListener('focusout', e=>{
+  const el = e.target;
+  const sheet = el && el.closest ? el.closest('.sheet') : null;
+  setTimeout(()=>{
+    syncKeyboard();
+    if(sheet && !sheet.contains(document.activeElement)) sheet.classList.remove('kb');
+  }, 160);
+});
+
+/* ---------------- 图片 ---------------- */
+function fileToDataURL(file){
+  return new Promise((res,rej)=>{
+    const fr = new FileReader();
+    fr.onload = ()=> res(fr.result);
+    fr.onerror = ()=> rej(fr.error);
+    fr.readAsDataURL(file);
+  });
+}
+function loadImage(src){
+  return new Promise((res,rej)=>{
+    const img = new Image();
+    img.onload = ()=> res(img);
+    img.onerror = rej;
+    img.src = src;
+  });
+}
+async function compressImage(file){
+  const maxSide = storageMode === 'idb' ? 1000 : 720;
+  const quality = storageMode === 'idb' ? 0.72 : 0.55;
+  const raw = await fileToDataURL(file);
+  try{
+    const img = await loadImage(raw);
+    const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+    const w = Math.max(1, Math.round(img.width * scale));
+    const h = Math.max(1, Math.round(img.height * scale));
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    cv.getContext('2d').drawImage(img, 0, 0, w, h);
+    return cv.toDataURL('image/jpeg', quality);
+  }catch(e){ return raw; }
+}
+function renderPhotos(){
+  const row = $('#photoRow');
+  row.innerHTML =
+    state.draftPhotos.map((p,i)=>
+      `<div class="photo-item"><img src="${p}" alt="">
+         <button class="photo-del" data-i="${i}">${ic('close', 12)}</button></div>`
+    ).join('') +
+    `<button class="photo-add" id="photoAdd"><span>${ic('plus', 22)}</span><span>添加照片</span></button>`;
+
+  const addBtn = $('#photoAdd');
+  if(addBtn) addBtn.onclick = ()=> $('#fileInput').click();
+
+  row.querySelectorAll('.photo-del').forEach(btn=>{
+    btn.onclick = ()=>{
+      state.draftPhotos.splice(Number(btn.dataset.i), 1);
+      renderPhotos();
+    };
+  });
+}
+
+/* ---------------- GPS ---------------- */
+function geoErrorText(err){
+  const code = err && err.code;
+  if(code === 1) return '定位权限被拒绝：请在浏览器设置里允许获取位置';
+  if(code === 2) return '暂时拿不到定位信号，到空旷处再试一次';
+  if(code === 3) return '定位超时，稍后重试';
+  return '定位失败：' + ((err && err.message) || '未知原因');
+}
+function getGeoOnce(){
+  return new Promise((res, rej)=>{
+    if(!navigator.geolocation) return rej({ code:0, message:'当前浏览器不支持定位' });
+    navigator.geolocation.getCurrentPosition(
+      pos=> res({
+        lat: Number(pos.coords.latitude.toFixed(6)),
+        lng: Number(pos.coords.longitude.toFixed(6)),
+        acc: Math.round(pos.coords.accuracy || 0),
+        at: Date.now()
+      }),
+      err=> rej(err),
+      { enableHighAccuracy:true, timeout:15000, maximumAge:0 }
+    );
+  });
+}
+function geoText(g){
+  const t = new Date(g.at || Date.now());
+  const pad = n => String(n).padStart(2,'0');
+  return `<b>${g.lat.toFixed(6)}, ${g.lng.toFixed(6)}</b><br>
+    精度约 ${g.acc || 0} 米 · ${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())} 记录`;
+}
+function renderGeo(){
+  const g = state.draftGeo;
+  $('#geoInfo').innerHTML = g ? geoText(g) : '尚未记录坐标 · 户外露营、车载装备可以记一下';
+  $('#btnGeoMap').hidden = !g;
+  $('#btnGeoClear').hidden = !g;
+  $('#btnGeo').textContent = g ? '📍 重新定位' : '📍 获取当前位置';
+}
+function mapUrl(g, name){
+  const q = encodeURIComponent(name || '物品位置');
+  return `https://uri.amap.com/marker?position=${g.lng},${g.lat}&name=${q}&coordinate=wgs84&callnative=1`;
+}
+
+$('#btnGeo').onclick = async ()=>{
+  const btn = $('#btnGeo');
+  btn.disabled = true;
+  btn.textContent = '定位中…';
+  try{
+    const g = await getGeoOnce();
+    state.draftGeo = g;
+    renderGeo();
+    toast('已记录当前坐标');
+  }catch(err){
+    console.warn(err);
+    toast(geoErrorText(err));
+  }finally{
+    btn.disabled = false;
+    btn.textContent = state.draftGeo ? '📍 重新定位' : '📍 获取当前位置';
+  }
+};
+$('#btnGeoClear').onclick = ()=>{
+  state.draftGeo = null; renderGeo(); toast('已清除坐标');
+};
+$('#btnGeoMap').onclick = ()=>{
+  if(!state.draftGeo) return;
+  openExternal(mapUrl(state.draftGeo, $('#fName').value.trim()), '高德地图');
+};
+
+/* ---------------- 分类 ---------------- */
+function renderCatOptions(){
+  const cats = ['未分类', ...allCategories().filter(c=> c !== '全部')];
+  const known = new Set(cats);
+  if(state.draftCat && !known.has(state.draftCat)) cats.push(state.draftCat);
+
+  $('#catList').innerHTML = cats.map(c=>
+    `<button class="cat-opt ${c === state.draftCat ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+  ).join('') + `<button class="cat-opt new" id="catNewBtn">${ic('plus', 13)} 自定义</button>`;
+
+  $('#catList').querySelectorAll('.cat-opt[data-cat]').forEach(btn=>{
+    btn.onclick = ()=>{
+      state.draftCat = btn.dataset.cat;
+      renderCatOptions();
+      $('#catAddRow').hidden = true;
+    };
+  });
+  $('#catNewBtn').onclick = ()=>{
+    const row = $('#catAddRow');
+    row.hidden = false;
+    $('#catNewInput').value = '';
+    $('#catNewInput').focus();
+  };
+}
+$('#catNewOk').onclick = ()=>{
+  const v = $('#catNewInput').value.trim().replace(/[，,]/g, '');
+  if(!v){ toast('先输入分类名'); return; }
+  if(v === '全部'){ toast('这个名称不能用'); return; }
+  state.draftCat = v;
+  $('#catAddRow').hidden = true;
+  renderCatOptions();
+  toast('已选用分类：' + v);
+};
+
+/* ==================================================================
+   物品详情（预览页）
+   ================================================================== */
+function fmtTime(ts){
+  if(!ts) return '—';
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function renderDetail(item){
+  const photos = (item.photos || []).filter(Boolean);
+  const photosHtml = photos.length
+    ? `<div class="ph-scroll">${photos.map(p=> `<img src="${p}" alt="">`).join('')}</div>`
+    : `<div class="ph-empty">📦</div>`;
+
+  const tags = [
+    item.category && item.category !== '未分类' ? `<span class="tag">${catEmoji(item.category)} ${esc(item.category)}</span>` : '',
+    item.geo ? `<span class="tag gps">含 GPS 坐标</span>` : '',
+    isLocked(item) ? `<span class="tag locktag">${ic('lock', 12)} 已加锁</span>` : ''
+  ].filter(Boolean).join('');
+
+  const rows = [];
+  const hist = Array.isArray(item.locations) ? item.locations : [];
+  rows.push(`<div class="d-row"><div class="d-k">存放位置</div><div class="d-v">${esc(item.location || '未填写')}
+    <div><button class="d-move" id="btnMove">${ic('move', 13)} 更换位置</button></div></div></div>`);
+  if(item.geo){
+    rows.push(`<div class="d-row"><div class="d-k">GPS</div><div class="d-v">
+      ${item.geo.lat.toFixed(6)}, ${item.geo.lng.toFixed(6)}
+      <span style="color:#9aa6b8;font-size:12px">（精度约 ${item.geo.acc || 0} 米）</span><br>
+      <button class="geo-btn" id="detailMapBtn" style="margin-top:8px">🗺️ 在地图中打开</button>
+    </div></div>`);
+  }
+  if(item.remark){
+    rows.push(`<div class="d-row"><div class="d-k">备注</div><div class="d-v">${esc(item.remark)}</div></div>`);
+  }
+  rows.push(`<div class="d-row"><div class="d-k">记录时间</div><div class="d-v">${fmtTime(item.createdAt)}</div></div>`);
+  if(item.updatedAt && item.updatedAt !== item.createdAt){
+    rows.push(`<div class="d-row"><div class="d-k">最后修改</div><div class="d-v">${fmtTime(item.updatedAt)}</div></div>`);
+  }
+
+  const histHtml = hist.length
+    ? `<div style="margin-top:14px">
+        <div class="hist-head">${ic('clock', 13)} 位置历史 · 共 ${hist.length} 次变更</div>
+        ${hist.map(h=> `<div class="hist-item"><div class="hist-dot"></div><div>
+          <div class="hist-time">${fmtTime(h.at)}</div>
+          <div class="hist-loc">${esc(h.location || '（未填写位置描述）')}${h.geo ? ' · GPS' : ''}</div>
+        </div></div>`).join('')}
+      </div>`
+    : `<div style="margin-top:14px"><div class="hist-empty">还没有更换过位置 · 点上面「更换位置」会保留每次记录</div></div>`;
+
+  $('#detailBody').innerHTML = `
+    ${photosHtml}
+    <div class="d-name">${esc(item.name)}</div>
+    <div class="d-tags">${tags}</div>
+    <div class="d-card">${rows.join('')}</div>
+    ${histHtml}
+  `;
+
+  const mvb = $('#btnMove');
+  if(mvb) mvb.onclick = ()=> openMove(item);
+
+  const mb = $('#detailMapBtn');
+  if(mb) mb.onclick = ()=> openExternal(mapUrl(item.geo, item.name), '高德地图');
+
+  // 点图片看大图
+  document.querySelectorAll('#detailBody .ph-scroll img').forEach((img, i)=>{
+    img.onclick = ()=> openViewer(photos, i);
+  });
+
+  // 右上角盾牌：单独加锁 / 解锁
+  const lb = $('#btnDetailLock');
+  if(lb){
+    const locked = isLocked(item);
+    lb.classList.toggle('on', locked);
+    lb.title = locked ? '解除这件物品的锁' : '给这件物品加锁';
+    lb.onclick = ()=> toggleItemLock(item);
+  }
+}
+
+function openDetail(item){
+  state.detailId = item.id;
+  renderDetail(item);
+  openSheet($('#sheetDetail'));
+}
+
+$('#btnDetailEdit').onclick = ()=>{
+  const item = state.items.find(i=> String(i.id) === String(state.detailId));
+  if(!item) return;
+  closeSheets();
+  setTimeout(()=> openEdit(item), 260);
+};
+
+/* ---------------- 编辑 ---------------- */
+function openEdit(item){
+  state.editing = item ? item.id : null;
+  state.draftPhotos = item && item.photos ? [...item.photos] : [];
+  state.draftCat = item ? (item.category || '未分类') : '未分类';
+  state.draftGeo = item && item.geo ? { ...item.geo } : null;
+  state.draftLockMode = item && (item.lock === true || item.lock === false) ? item.lock : null;
+
+  $('#editTitle').textContent = item ? '编辑物品' : '新增物品';
+  $('#fName').value = item ? item.name : '';
+  $('#fLoc').value = item ? item.location : '';
+  $('#fRemark').value = item ? (item.remark || '') : '';
+  $('#catAddRow').hidden = true;
+
+  renderCatOptions();
+  renderGeo();
+
+  const lsw = $('#fLock');
+  const nowLocked = item ? isLocked(item) : false;
+  lsw.classList.toggle('on', nowLocked);
+  lsw.onclick = ()=>{
+    const willLock = !lsw.classList.contains('on');
+    if(willLock && !getLock()){
+      openSetupModal(()=>{
+        const c = getLock();
+        if(c) saveLock({ ...c, all:false });
+        state.draftLockMode = true;
+        lsw.classList.add('on');
+      });
+      return;
+    }
+    state.draftLockMode = willLock;
+    lsw.classList.toggle('on', willLock);
+  };
+
+  renderPhotos();
+
+  const actions = $('#editActions');
+  if(item){
+    actions.innerHTML = `<button class="btn btn-danger" id="btnDelete">删除这件物品</button>`;
+    $('#btnDelete').onclick = async ()=>{
+      const sure = await askConfirm({
+        title: '删除物品',
+        message: `确定删除「${item.name}」吗？删除后无法恢复（除非有备份）。`,
+        okText: '删除'
+      });
+      if(!sure) return;
+      try{
+        await storeDel(item.id);
+        await reload();
+        closeSheets();
+        toast('已删除');
+      }catch(e){ toast('删除失败：' + (e.message || '未知错误')); }
+    };
+  }else{
+    actions.innerHTML = '';
+  }
+
+  openSheet($('#sheetEdit'));
+  if(!item) setTimeout(()=> $('#fName').focus(), 330);
+}
+
+async function saveItem(){
+  const name = $('#fName').value.trim();
+  const loc = $('#fLoc').value.trim();
+  if(!name){ toast('请填一下物品名称'); $('#fName').focus(); return; }
+
+  const btn = $('#btnSave');
+  btn.disabled = true;
+  btn.textContent = '保存中…';
+
+  try{
+    const old = state.editing ? state.items.find(i=> String(i.id) === String(state.editing)) : null;
+    const data = {
+      id: state.editing || (Date.now() + '_' + Math.random().toString(36).slice(2,7)),
+      name,
+      location: loc,
+      category: state.draftCat,
+      remark: $('#fRemark').value.trim(),
+      photos: state.draftPhotos.slice(),
+      geo: state.draftGeo ? { ...state.draftGeo } : null,
+      createdAt: old ? (old.createdAt || Date.now()) : Date.now(),
+      updatedAt: Date.now()
+    };
+    if(state.draftLockMode === true || state.draftLockMode === false) data.lock = state.draftLockMode;
+    else if(old && (old.lock === true || old.lock === false)) data.lock = old.lock;
+
+    let hist = old && Array.isArray(old.locations) ? [...old.locations] : [];
+    if(old){
+      const movedLoc = (old.location || '') !== loc;
+      const movedGeo = JSON.stringify(old.geo || null) !== JSON.stringify(data.geo);
+      if((movedLoc || movedGeo) && (old.location || old.geo)){
+        hist.unshift({ location: old.location || '', geo: old.geo || null, at: old.updatedAt || Date.now() });
+      }
+    }
+    data.locations = hist.slice(0, 60);
+
+    await storePut(data);
+    await reload();
+    closeSheets();
+    toast(old ? '已保存修改' : '记录成功');
+  }catch(e){
+    console.error('[save]', e);
+    toast('保存失败：' + (e && e.message ? e.message : '存储不可用，请换浏览器打开'));
+  }finally{
+    btn.disabled = false;
+    btn.textContent = '保存';
+  }
+}
+
+/* ==================================================================
+   更换位置 / 位置历史
+   ================================================================== */
+function histOf(item){
+  return item && Array.isArray(item.locations) ? [...item.locations] : [];
+}
+async function applyMove(item, loc, geo){
+  const hist = histOf(item);
+  if(item.location || item.geo){
+    hist.unshift({ location: item.location || '', geo: item.geo || null, at: Date.now() });
+  }
+  const data = { ...item, location: loc, geo: geo || null, locations: hist.slice(0, 60), updatedAt: Date.now() };
+  await storePut(data);
+  await reload();
+  const fresh = state.items.find(i=> String(i.id) === String(item.id));
+  if(fresh){
+    const open = $('#sheetDetail').classList.contains('open');
+    if(open) renderDetail(fresh);
+  }
+  return fresh;
+}
+function openMove(item){
+  state.movingId = item.id;
+  state.mvGeo = null;
+  $('#moveSub').textContent = `当前「${item.location || '未填写'}」，保存后旧位置会留进历史`;
+  $('#mvLoc').value = '';
+  $('#mvGeoTxt').textContent = '未记录坐标';
+  $('#mvList').innerHTML = [...new Set(state.items.map(i=> i.location).filter(Boolean))]
+    .map(l=> `<option value="${esc(l)}"></option>`).join('');
+  $('#moveModal').classList.add('open');
+  setTimeout(()=>{ $('#mvLoc').focus(); }, 260);
+}
+$('#mvCancel').onclick = ()=>{ $('#moveModal').classList.remove('open'); };
+$('#moveModal').addEventListener('click', e=>{ if(e.target.id === 'moveModal') $('#moveModal').classList.remove('open'); });
+$('#mvGeoBtn').onclick = async ()=>{
+  const btn = $('#mvGeoBtn');
+  btn.disabled = true; $('#mvGeoBtnTxt').textContent = '定位中…';
+  try{
+    state.mvGeo = await getGeoOnce();
+    $('#mvGeoTxt').innerHTML = `已取到坐标 ${state.mvGeo.lat}, ${state.mvGeo.lng}（精度约 ${state.mvGeo.acc} 米）`;
+  }catch(err){ toast(geoErrorText(err)); }
+  finally{ btn.disabled = false; $('#mvGeoBtnTxt').textContent = '重新获取 GPS'; }
+};
+$('#mvSave').onclick = async ()=>{
+  const item = state.items.find(i=> String(i.id) === String(state.movingId));
+  if(!item) return;
+  const loc = $('#mvLoc').value.trim();
+  if(!loc && !state.mvGeo){ toast('写个新位置，或者记录一下 GPS'); $('#mvLoc').focus(); return; }
+  const btn = $('#mvSave');
+  btn.disabled = true; btn.textContent = '保存中…';
+  try{
+    await applyMove(item, loc || item.location || '', state.mvGeo || item.geo || null);
+    $('#moveModal').classList.remove('open');
+    toast('位置已更新，旧位置已存入历史');
+  }catch(e){
+    toast('保存失败：' + (e.message || '存储不可用'));
+  }finally{ btn.disabled = false; btn.textContent = '保存位置'; }
+};
+
+/* ==================================================================
+   批量管理
+   ================================================================== */
+function batchList(){
+  return state.items.filter(i=> state.sel.has(String(i.id)));
+}
+function renderBatchUI(){
+  const n = state.sel.size;
+  const all = filtered();
+  $('#bbCount').textContent = `已选 ${n} 件`;
+  $('#batchTitle').textContent = n ? `已选 ${n} 件` : '批量管理';
+  const btnAll = $('#btnBatchAll');
+  btnAll.textContent = (all.length && n === all.length) ? '取消全选' : '全选';
+  const lockBtn = $('#bbLock');
+  const list = batchList();
+  const allLocked = list.length > 0 && list.every(i=> isLocked(i));
+  lockBtn.innerHTML = ic('lock', 15) + (allLocked ? '解锁' : '加锁');
+  ['#bbLock', '#bbCat', '#bbDel'].forEach(id=>{ $(id).disabled = n === 0; });
+}
+function toggleSel(id){
+  const k = String(id);
+  if(state.sel.has(k)) state.sel.delete(k); else state.sel.add(k);
+  renderBatchUI();
+  renderList();
+}
+function enterBatch(){
+  state.batch = true;
+  state.sel.clear();
+  document.body.classList.add('batch-on');
+  closeSheets();
+  renderBatchUI();
+  renderList();
+}
+function exitBatch(){
+  state.batch = false;
+  state.sel.clear();
+  document.body.classList.remove('batch-on');
+  renderList();
+}
+$('#btnBatch').onclick = enterBatch;
+$('#btnBatchCancel').onclick = exitBatch;
+$('#btnBatchAll').onclick = ()=>{
+  const all = filtered();
+  const every = all.length && all.every(i=> state.sel.has(String(i.id)));
+  state.sel.clear();
+  if(!every) all.forEach(i=> state.sel.add(String(i.id)));
+  renderBatchUI(); renderList();
+};
+
+$('#bbLock').onclick = async ()=>{
+  const list = batchList();
+  if(!list.length) return;
+  const allLocked = list.every(i=> isLocked(i));
+  if(!allLocked && !getLock()){
+    openSetupModal(async ()=>{
+      await applyBatchLock(list, true);
+    });
+    return;
+  }
+  await applyBatchLock(list, !allLocked);
+};
+async function applyBatchLock(list, lock){
+  try{
+    for(const it of list){
+      const data = { ...it, lock, updatedAt: Date.now() };
+      await storePut(data);
+    }
+    await reload();
+    toast(lock ? `已给 ${list.length} 件物品加锁` : `已解除 ${list.length} 件物品的锁`);
+  }catch(e){ toast('操作失败：' + (e.message || '未知错误')); }
+  renderBatchUI(); renderList(); renderLockUI();
+}
+
+$('#bbCat').onclick = ()=>{
+  const list = batchList();
+  if(!list.length) return;
+  const cats = ['未分类', ...allCategories().filter(c=> c !== '全部')];
+  state.bcCat = null;
+  $('#bcSub').textContent = `将把 ${list.length} 件物品改到同一个分类`;
+  $('#bcAddRow').hidden = true;
+  const render = ()=>{
+    $('#bcList').innerHTML = cats.map(c=>
+      `<button class="cat-opt ${c === state.bcCat ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+    ).join('') + `<button class="cat-opt new" id="bcNewBtn">${ic('plus', 13)} 自定义</button>`;
+    $('#bcList').querySelectorAll('.cat-opt[data-cat]').forEach(b=>{
+      b.onclick = ()=>{ state.bcCat = b.dataset.cat; render(); };
+    });
+    $('#bcNewBtn').onclick = ()=>{ $('#bcAddRow').hidden = false; $('#bcNew').value = ''; $('#bcNew').focus(); };
+  };
+  render();
+  $('#bcNewOk').onclick = ()=>{
+    const v = $('#bcNew').value.trim().replace(/[，,]/g, '');
+    if(!v){ toast('先输入分类名'); return; }
+    if(v === '全部'){ toast('这个名称不能用'); return; }
+    state.bcCat = v;
+    $('#bcAddRow').hidden = true;
+    if(!cats.includes(v)) cats.push(v);
+    render();
+  };
+  $('#bcModal').classList.add('open');
+};
+$('#bcCancel').onclick = ()=> $('#bcModal').classList.remove('open');
+$('#bcModal').addEventListener('click', e=>{ if(e.target.id === 'bcModal') $('#bcModal').classList.remove('open'); });
+$('#bcOk').onclick = async ()=>{
+  const list = batchList();
+  if(!state.bcCat){ toast('先选一个分类'); return; }
+  if(!list.length) return;
+  try{
+    for(const it of list){
+      await storePut({ ...it, category: state.bcCat, updatedAt: Date.now() });
+    }
+    await reload();
+    $('#bcModal').classList.remove('open');
+    toast(`已把 ${list.length} 件物品改为「${state.bcCat}」`);
+  }catch(e){ toast('操作失败：' + (e.message || '未知错误')); }
+  renderBatchUI(); renderList();
+};
+
+$('#bbDel').onclick = async ()=>{
+  const list = batchList();
+  if(!list.length) return;
+  const sure = await askConfirm({
+    title: '批量删除',
+    message: `确定删除已选的 ${list.length} 件物品吗？删除后无法恢复（除非有备份）。`,
+    okText: '删除'
+  });
+  if(!sure) return;
+  try{
+    for(const it of list) await storeDel(it.id);
+    await reload();
+    state.sel.clear();
+    toast(`已删除 ${list.length} 件物品`);
+    if(!state.items.length) exitBatch(); else { renderBatchUI(); renderList(); }
+  }catch(e){ toast('删除失败：' + (e.message || '未知错误')); }
+};
+
+/* ==================================================================
+   物品锁
+   ================================================================== */
+const LOCK_KEY = 'item-locator-lock';
+
+function getLock(){
+  try{
+    const c = JSON.parse(localStorage.getItem(LOCK_KEY) || 'null');
+    return (c && c.enabled && c.hash) ? c : null;
+  }catch(e){ return null; }
+}
+/* 某件物品当前是否需要密码才能查看 */
+function isLocked(item){
+  const cfg = getLock();
+  if(!cfg || !item) return false;
+  if(item.lock === false) return false;            // 单独设为「不锁」，优先于全部加锁
+  if(item.lock === true) return true;
+  return !!cfg.all;                                 // 没单独设置就跟随设置里的开关
+}
+function lockedCount(){
+  const cfg = getLock();
+  if(!cfg) return 0;
+  return state.items.filter(i=> isLocked(i)).length;
+}
+function saveLock(cfg){
+  try{ localStorage.setItem(LOCK_KEY, JSON.stringify(cfg)); return true; }
+  catch(e){ return false; }
+}
+function removeLock(){ try{ localStorage.removeItem(LOCK_KEY); }catch(e){} }
+
+async function sha256(text){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return b64(buf);
+}
+function randSalt(){ return b64(crypto.getRandomValues(new Uint8Array(16))); }
+function lockTypeName(type){
+  return type === 'pin4' ? '4 位数字密码' : type === 'pin6' ? '6 位数字密码' : '混合密码';
+}
+function lockDigitCount(type){
+  return type === 'pin4' ? 4 : type === 'pin6' ? 6 : 0;
+}
+
+/* ---- 圆点填充与粒子特效 ---- */
+function sparkDot(dot){
+  if(!dot) return;
+  dot.classList.add('pop');
+  for(let i=0;i<6;i++){
+    const a = (Math.PI * 2 / 6) * i + Math.random() * 0.5;
+    const dist = 12 + Math.random() * 10;
+    const pt = document.createElement('span');
+    pt.className = 'pt';
+    pt.style.setProperty('--dx', Math.cos(a) * dist + 'px');
+    pt.style.setProperty('--dy', Math.sin(a) * dist + 'px');
+    dot.appendChild(pt);
+    setTimeout(()=> pt.remove(), 700);
+  }
+}
+function bindKeyPress(b){
+  const on = ()=> b.classList.add('press');
+  const off = ()=> b.classList.remove('press');
+  b.addEventListener('pointerdown', on);
+  b.addEventListener('pointerup', off);
+  b.addEventListener('pointercancel', off);
+  b.addEventListener('pointerleave', off);
+}
+
+/* ---- 解锁 ---- */
+let unlockCtx = null;
+let padValue = '';
+
+function requestUnlock(cb, title){
+  const cfg = getLock();
+  if(!cfg){ cb(); return; }
+  unlockCtx = { cb, cfg };
+  padValue = '';
+
+  $('#lockTitle').textContent = title || '验证身份';
+  $('#lockDesc').textContent = '请输入' + lockTypeName(cfg.type);
+  $('#lockPwdInput').value = '';
+
+  const isPin = cfg.type === 'pin4' || cfg.type === 'pin6';
+  $('#lockPadWrap').hidden = !isPin;
+  $('#lockSubmit').hidden = isPin;
+  $('#lockPwdInput').hidden = isPin;
+
+  if(isPin){ renderDots(); renderKeypad(); }
+  else setTimeout(()=> $('#lockPwdInput').focus(), 260);
+
+  $('#lockOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLock(){
+  $('#lockOverlay').classList.remove('open');
+  unlockCtx = null; padValue = '';
+  document.body.style.overflow = '';
+}
+function renderDots(){
+  const n = lockDigitCount(unlockCtx.cfg.type);
+  $('#lockDots').innerHTML = Array.from({ length:n }, (_,i)=>
+    `<div class="dot ${i < padValue.length ? 'f' : ''}"></div>`).join('');
+}
+function renderKeypad(){
+  const keys = ['1','2','3','4','5','6','7','8','9','','0','⌫'];
+  $('#keypad').innerHTML = keys.map(k=>{
+    if(k === '') return '<div></div>';
+    return `<button class="key ${k === '⌫' ? 'ghost' : ''}" data-k="${k}">${k === '⌫' ? ic('backspace', 20) : k}</button>`;
+  }).join('');
+  $('#keypad').querySelectorAll('.key').forEach(b=>{
+    bindKeyPress(b);
+    b.onclick = ()=>{
+      const k = b.dataset.k;
+      if(k === '⌫') padValue = padValue.slice(0, -1);
+      else if(padValue.length < lockDigitCount(unlockCtx.cfg.type)) padValue += k;
+      renderDots();
+      if(k !== '⌫') sparkDot($('#lockDots').children[padValue.length - 1]);
+      if(padValue.length === lockDigitCount(unlockCtx.cfg.type)) setTimeout(tryUnlock, 140);
+    };
+  });
+}
+async function tryUnlock(){
+  if(!unlockCtx) return;
+  const cfg = unlockCtx.cfg;
+  const pwd = (cfg.type === 'pwd') ? $('#lockPwdInput').value : padValue;
+  if(!pwd) return;
+
+  try{
+    const hash = await sha256(cfg.salt + '|' + pwd);
+    if(hash === cfg.hash){
+      const cb = unlockCtx.cb;
+      closeLock();
+      cb();
+      return;
+    }
+  }catch(e){ console.error(e); }
+
+  const card = $('#lockCard');
+  card.classList.add('shake');
+  setTimeout(()=> card.classList.remove('shake'), 420);
+  padValue = '';
+  if(cfg.type === 'pwd') $('#lockPwdInput').value = '';
+  else renderDots();
+  toast('密码不对，再试一次');
+}
+$('#lockCancel').onclick = closeLock;
+$('#lockSubmit').onclick = tryUnlock;
+$('#lockPwdInput').addEventListener('keydown', e=>{ if(e.key === 'Enter') tryUnlock(); });
+$('#lockOverlay').addEventListener('click', e=>{ if(e.target.id === 'lockOverlay') closeLock(); });
+
+/* ---- 设置密码弹窗 ---- */
+let setupType = null;
+let setupStage = 'set';
+let setupFirst = '';
+let setupPad = '';
+
+let afterSetupCb = null;
+
+function openSetupModal(cb){
+  afterSetupCb = typeof cb === 'function' ? cb : null;
+  setupType = null; setupStage = 'set'; setupFirst = ''; setupPad = '';
+  $('#setupPin').hidden = true;
+  $('#setupPwd').hidden = true;
+  $('#setupPwd1').value = '';
+  $('#setupPwd2').value = '';
+  $('#setupHint').textContent = '先选择密码类型';
+  renderSetupTypes();
+  $('#setupModal').classList.add('open');
+}
+function closeSetupModal(){
+  afterSetupCb = null;
+  $('#setupModal').classList.remove('open');
+  renderLockUI();
+}
+function renderSetupTypes(){
+  $('#setupTypeList').querySelectorAll('.cat-opt').forEach(b=>{
+    b.classList.toggle('on', b.dataset.type === setupType);
+  });
+}
+function renderSetupDots(){
+  const n = lockDigitCount(setupType);
+  $('#setupDots').innerHTML = Array.from({ length:n }, (_,i)=>
+    `<div class="dot ${i < setupPad.length ? 'f' : ''}"></div>`).join('');
+}
+function renderSetupKeypad(){
+  const keys = ['1','2','3','4','5','6','7','8','9','','0','⌫'];
+  $('#setupKeypad').innerHTML = keys.map(k=>{
+    if(k === '') return '<div></div>';
+    return `<button class="key ${k === '⌫' ? 'ghost' : ''}" data-k="${k}">${k === '⌫' ? ic('backspace', 20) : k}</button>`;
+  }).join('');
+  $('#setupKeypad').querySelectorAll('.key').forEach(b=>{
+    bindKeyPress(b);
+    b.onclick = ()=>{
+      const k = b.dataset.k;
+      const n = lockDigitCount(setupType);
+      if(k === '⌫') setupPad = setupPad.slice(0, -1);
+      else if(setupPad.length < n) setupPad += k;
+      renderSetupDots();
+      if(k !== '⌫') sparkDot($('#setupDots').children[setupPad.length - 1]);
+      if(setupPad.length === n) setTimeout(onSetupPadDone, 140);
+    };
+  });
+}
+
+$('#setupTypeList').addEventListener('click', e=>{
+  const b = e.target.closest('.cat-opt');
+  if(!b) return;
+  setupType = b.dataset.type;
+  setupStage = 'set';
+  setupFirst = '';
+  setupPad = '';
+  renderSetupTypes();
+
+  if(setupType === 'pwd'){
+    $('#setupPin').hidden = true;
+    $('#setupPwd').hidden = false;
+    $('#setupHint').textContent = '使用系统安全键盘，至少 4 位';
+    setTimeout(()=> $('#setupPwd1').focus(), 200);
+  }else{
+    $('#setupPwd').hidden = true;
+    $('#setupPin').hidden = false;
+    $('#setupHint').textContent = `输入 ${lockDigitCount(setupType)} 位数字密码`;
+    renderSetupDots();
+    renderSetupKeypad();
+  }
+});
+
+async function onSetupPadDone(){
+  const n = lockDigitCount(setupType);
+  if(setupPad.length !== n) return;
+
+  if(setupStage === 'set'){
+    setupFirst = setupPad;
+    setupPad = '';
+    setupStage = 'confirm';
+    $('#setupHint').textContent = '再输入一次确认';
+    renderSetupDots();
+    return;
+  }
+
+  if(setupPad !== setupFirst){
+    toast('两次输入不一致，请重新设置');
+    setupStage = 'set';
+    setupFirst = '';
+    setupPad = '';
+    $('#setupHint').textContent = `输入 ${n} 位数字密码`;
+    renderSetupDots();
+    return;
+  }
+
+  await commitLock(setupType, setupPad);
+}
+
+$('#setupPwdOk').onclick = async ()=>{
+  const p1 = $('#setupPwd1').value;
+  const p2 = $('#setupPwd2').value;
+  if(p1.length < 4) return toast('混合密码至少 4 位');
+  if(p1 !== p2) return toast('两次输入的密码不一致');
+  await commitLock('pwd', p1);
+};
+
+async function commitLock(type, pwd){
+  if(!cryptoOK()) return toast('当前浏览器不支持加密，请用 Chrome / Edge 打开');
+  const salt = randSalt();
+  const hash = await sha256(salt + '|' + pwd);
+  const prev = getLock();
+  if(!saveLock({
+    enabled: true, type, salt, hash,
+    all: prev ? !!prev.all : false,
+    createdAt: (prev && prev.createdAt) || Date.now()
+  })){
+    return toast('当前环境无法保存密码，请换浏览器打开');
+  }
+  $('#setupPwd1').value = '';
+  $('#setupPwd2').value = '';
+  setupPad = '';
+  const cb = afterSetupCb;
+  afterSetupCb = null;
+  $('#setupModal').classList.remove('open');
+  renderLockUI();
+  renderAll();
+  toast(prev ? '密码已更新' : '密码已设置');
+  if(cb) cb();
+}
+
+$('#setupCancel').onclick = closeSetupModal;
+$('#setupModal').addEventListener('click', e=>{
+  if(e.target.id === 'setupModal') closeSetupModal();
+});
+
+function renderLockUI(){
+  const cfg = getLock();
+  $('#lockStateDesc').textContent = cfg
+    ? '已设置 · ' + lockTypeName(cfg.type) + ' · 锁住的物品查看前要验证'
+    : '还没有设置密码 · 给物品加锁后才会生效';
+  const n = lockedCount();
+  $('#lockCount').textContent = n ? `已为 ${n} 件物品加锁` : '还没有物品加锁';
+
+  const box = $('#lockActions');
+  box.innerHTML = cfg
+    ? `<button class="btn btn-ghost" data-act="edit">修改密码</button>
+       <button class="btn btn-danger" data-act="off">关闭密码</button>`
+    : `<button class="btn btn-primary" data-act="set">设置密码</button>`;
+  box.querySelectorAll('[data-act]').forEach(b=>{
+    b.onclick = ()=>{
+      const act = b.dataset.act;
+      if(act === 'set') openSetupModal();
+      else if(act === 'edit') requestUnlock(()=> openSetupModal(), '验证后修改密码');
+      else turnOffLockPassword();
+    };
+  });
+}
+
+/* 关闭密码：确认后解除所有物品的锁 */
+async function turnOffLockPassword(){
+  const n = lockedCount();
+  const ok = await askConfirm({
+    title: '关闭密码',
+    message: `关闭后会解除所有物品的锁${n ? '（当前 ' + n + ' 件）' : ''}，之后查看物品不再需要密码。\n\n确定要关闭吗？`,
+    okText: '确认关闭',
+    danger: true
+  });
+  if(!ok) return;
+  removeLock();
+  for(const it of state.items){
+    if(it.lock === true || it.locked){
+      const d = { ...it };
+      delete d.lock; delete d.locked;
+      try{ await storePut(d); }catch(e){}
+    }
+  }
+  await reload();
+  renderLockUI();
+  toast('密码已关闭，所有物品锁已解除');
+}
+
+/* 单独给某件物品加锁 / 解锁 */
+async function toggleItemLock(item){
+  const cfg = getLock();
+  const locked = isLocked(item);
+
+  if(locked){
+    await setItemLock(item, false);
+    toast(cfg && cfg.all ? '已取消这件物品的锁（其他物品仍然加锁）' : '已取消这件物品的锁');
+    return;
+  }
+
+  if(!cfg){
+    openSetupModal(async ()=>{
+      const c = getLock();
+      if(c) saveLock({ ...c, all:false });
+      await setItemLock(item, true);
+      toast('已给这件物品加锁');
+    });
+    return;
+  }
+
+  await setItemLock(item, true);
+  toast('已给这件物品加锁');
+}
+
+async function setItemLock(item, locked){
+  try{
+    const data = { ...item, lock: !!locked, updatedAt: Date.now() };
+    delete data.locked;
+    await storePut(data);
+    await reload();
+    const fresh = state.items.find(i=> String(i.id) === String(item.id));
+    if(fresh && state.detailId && String(state.detailId) === String(item.id)) renderDetail(fresh);
+    renderLockUI();
+  }catch(e){
+    toast('操作失败：' + (e.message || '存储不可用'));
+  }
+}
+
+/* ==================================================================
+   备份密钥：同一批物品 → 同一密钥；密钥只能查看一次
+   ================================================================== */
+const MAGIC = 'ITEMLOC2';
+const KEY_CHARS = '2346789BCDFGHJKMPQRTVWXY';
+const KEY_LEN = 25;
+const KEYMAP_KEY = 'item-locator-keymap';
+const SECRET_KEY = 'item-locator-secret';
+
+let backupKey = null;
+
+function getSecret(){
+  try{
+    let s = localStorage.getItem(SECRET_KEY);
+    if(s) return s;
+    s = b64(crypto.getRandomValues(new Uint8Array(24)));
+    localStorage.setItem(SECRET_KEY, s);
+    return s;
+  }catch(e){
+    if(!getSecret._m) getSecret._m = b64(crypto.getRandomValues(new Uint8Array(24)));
+    return getSecret._m;
+  }
+}
+
+/* 指纹：物品 id 集合 + 数量，同一批物品稳定不变 */
+function fingerprint(items){
+  const ids = items.map(i=> String(i.id)).sort();
+  return ids.length + '|' + ids.join(',');
+}
+
+/* 由指纹确定性推导密钥：同一批物品无论点几次，密钥都一样 */
+async function keyForFingerprint(fp){
+  const buf = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(fp + '|' + getSecret())
+  );
+  const bytes = new Uint8Array(buf);
+  let s = '';
+  for(let i = 0; i < KEY_LEN; i++) s += KEY_CHARS[bytes[i] % KEY_CHARS.length];
+  return s.match(/.{5}/g).join('-');
+}
+
+function keyRecords(){
+  try{ return JSON.parse(localStorage.getItem(KEYMAP_KEY) || '{}') || {}; }
+  catch(e){ return {}; }
+}
+function markKeyViewed(fp){
+  const m = keyRecords();
+  m[fp] = { viewed:true, at:Date.now() };
+  try{ localStorage.setItem(KEYMAP_KEY, JSON.stringify(m)); }catch(e){}
+}
+
+async function deriveBackupKey(keyString, salt){
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(keyString), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name:'PBKDF2', salt, iterations:150000, hash:'SHA-256' },
+    base, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']
+  );
+}
+
+/* ---- 密钥弹窗 ---- */
+let revealTimer = null;
+
+async function openKeyModal(){
+  if(!cryptoOK()) return toast('当前浏览器不支持加密，请用 Chrome / Edge 打开');
+  if(!state.items.length) return toast('还没有可备份的数据');
+
+  const fp = fingerprint(state.items);
+  const rec = keyRecords()[fp];
+  backupKey = null;   // 只有点「查看密钥 / 下载」时才真正生成，取消不产生任何东西
+
+  const first = state.items[0] ? state.items[0].name : '物品';
+  const desc = `「${first}」等 ${state.items.length} 样物品的备份`;
+
+  $('#keySub').textContent = desc;
+  $('#keyWarn').hidden = true;
+  $('#keyShown').hidden = true;
+  $('#keyBlocked').hidden = true;
+  $('#keyText').textContent = '—';
+
+  if(rec && rec.viewed){
+    $('#keyBlocked').hidden = false;
+    $('#keyBlockedText').innerHTML = `这批物品（${desc}）已经生成过恢复密钥，<b>且只允许查看一次</b>，无法再次查看。<br>你仍可下载备份文件，恢复时使用首次生成的那把密钥。`;
+  }else{
+    $('#keyWarn').hidden = false;
+    const btn = $('#btnReveal');
+    let left = 5;
+    btn.disabled = true;
+    btn.textContent = `查看恢复密钥（${left}）`;
+    clearInterval(revealTimer);
+    revealTimer = setInterval(()=>{
+      left--;
+      if(left > 0){
+        btn.textContent = `查看恢复密钥（${left}）`;
+      }else{
+        clearInterval(revealTimer);
+        btn.disabled = false;
+        btn.textContent = '查看恢复密钥';
+      }
+    }, 1000);
+  }
+
+  $('#keyModal').classList.add('open');
+}
+
+$('#btnReveal').onclick = async ()=>{
+  if(!backupKey) backupKey = await keyForFingerprint(fingerprint(state.items));
+  $('#keyWarn').hidden = true;
+  $('#keyShown').hidden = false;
+  $('#keyText').textContent = backupKey;
+  markKeyViewed(fingerprint(state.items));   // 只能看一次
+};
+
+$('#btnCopyKey').onclick = async ()=>{
+  const text = backupKey || '';
+  if(!text) return;
+  try{
+    await navigator.clipboard.writeText(text);
+    toast('已复制恢复密钥');
+  }catch(e){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      toast('已复制恢复密钥');
+    }catch(_){
+      const range = document.createRange();
+      range.selectNodeContents($('#keyText'));
+      const sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+      toast('已选中，长按复制');
+    }
+  }
+};
+
+async function downloadBackup(){
+  if(!backupKey) backupKey = await keyForFingerprint(fingerprint(state.items));
+  if(!backupKey) return toast('密钥还没准备好');
+  const btn = $('#btnDownload');
+  const btn2 = $('#btnDownload2');
+  const label = btn.textContent;
+  btn.disabled = true; btn2.disabled = true;
+  btn.textContent = '正在打包…';
+
+  try{
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveBackupKey(backupKey.replace(/-/g, ''), salt);
+
+    const payload = new TextEncoder().encode(JSON.stringify({
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      count: state.items.length,
+      items: state.items
+    }));
+    const cipher = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, payload);
+    const text = [MAGIC, b64(salt), b64(iv), b64(cipher)].join('\n');
+
+    const d = new Date();
+    const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`;
+    const blob = new Blob([text], { type:'application/octet-stream' });
+
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `物品备份_${stamp}.locbackup`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=> URL.revokeObjectURL(a.href), 5000);
+
+    toast(`已导出 ${state.items.length} 件物品的加密备份`);
+  }catch(e){
+    console.error(e);
+    toast('导出失败：' + (e.message || '未知错误'));
+  }finally{
+    btn.disabled = false; btn2.disabled = false;
+    btn.textContent = label;
+  }
+}
+
+$('#btnDownload').onclick = downloadBackup;
+$('#btnDownload2').onclick = downloadBackup;
+$('#keyModalClose').onclick = ()=>{
+  clearInterval(revealTimer);
+  $('#keyModal').classList.remove('open');
+};
+$('#keyModal').addEventListener('click', e=>{
+  if(e.target.id === 'keyModal'){
+    clearInterval(revealTimer);
+    $('#keyModal').classList.remove('open');
+  }
+});
+$('#btnGenKey').onclick = openKeyModal;
+
+/* ==================================================================
+   恢复密钥输入格：一行 25 格，只有下划线
+   ================================================================== */
+const keyCells = [];
+
+function setCell(cell, ch){
+  cell.value = ch || '';
+  cell.classList.toggle('filled', !!cell.value);
+}
+
+function buildKeyRow(){
+  const row = $('#keyRow');
+  row.innerHTML = '';
+  keyCells.length = 0;
+
+  for(let i = 0; i < KEY_LEN; i++){
+    const inp = document.createElement('input');
+    inp.className = 'kcell';
+    inp.maxLength = 1;
+    inp.autocomplete = 'off';
+    inp.spellcheck = false;
+    inp.inputMode = 'text';
+    inp.dataset.idx = String(i);
+    keyCells.push(inp);
+    row.appendChild(inp);
+
+    if((i + 1) % 5 === 0 && i < KEY_LEN - 1){
+      const d = document.createElement('span');
+      d.className = 'kdash';
+      d.textContent = '-';
+      row.appendChild(d);
+    }
+  }
+
+  keyCells.forEach((cell, i)=>{
+    cell.addEventListener('input', ()=>{
+      const raw = cell.value.toUpperCase().replace(/[^0-9A-Z]/g, '');
+      const ch = raw.slice(-1);
+      const valid = KEY_CHARS.includes(ch) ? ch : '';
+      setCell(cell, valid);
+      if(valid && i < KEY_LEN - 1) keyCells[i + 1].focus();
+      updateRestoreBtn();
+    });
+
+    cell.addEventListener('keydown', e=>{
+      if(e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey){
+        const ch = e.key.toUpperCase();
+        e.preventDefault();
+        if(!KEY_CHARS.includes(ch)) return;
+        setCell(cell, ch);
+        if(i < KEY_LEN - 1) keyCells[i + 1].focus();
+        updateRestoreBtn();
+        return;
+      }
+      if(e.key === 'Backspace'){
+        e.preventDefault();
+        if(cell.value){
+          setCell(cell, '');
+          if(i > 0) keyCells[i - 1].focus();
+        }else if(i > 0){
+          setCell(keyCells[i - 1], '');
+          keyCells[i - 1].focus();
+        }
+        updateRestoreBtn();
+        return;
+      }
+      if(e.key === 'ArrowLeft' && i > 0){ e.preventDefault(); keyCells[i - 1].focus(); }
+      if(e.key === 'ArrowRight' && i < KEY_LEN - 1){ e.preventDefault(); keyCells[i + 1].focus(); }
+      if(e.key === 'Enter'){ e.preventDefault(); doRestore(); }
+    });
+
+    cell.addEventListener('paste', e=>{
+      e.preventDefault();
+      const txt = (e.clipboardData || window.clipboardData).getData('text') || '';
+      fillKey(txt, i);
+    });
+  });
+}
+
+function fillKey(text, startIdx){
+  const clean = String(text).toUpperCase().split('')
+    .filter(c=> KEY_CHARS.includes(c)).join('').slice(0, KEY_LEN);
+  if(!clean) return;
+  let idx = startIdx || 0;
+  for(const ch of clean){
+    if(idx >= KEY_LEN) break;
+    setCell(keyCells[idx], ch);
+    idx++;
+  }
+  if(idx < KEY_LEN) keyCells[idx].focus();
+  updateRestoreBtn();
+}
+
+function readKeyValue(){ return keyCells.map(c=> c.value).join(''); }
+
+function clearKey(){
+  keyCells.forEach(c=> setCell(c, ''));
+  updateRestoreBtn();
+}
+
+let pendingImportFile = null;
+
+function updateRestoreBtn(){
+  const ok = readKeyValue().length === KEY_LEN;
+  const btn = $('#btnRestore');
+  if(btn) btn.disabled = !ok;
+}
+
+/* ---- 文件选择 → 弹出密钥窗口 ---- */
+$('#btnChooseFile').onclick = ()=> $('#importFile').click();
+
+$('#importFile').addEventListener('change', e=>{
+  const f = e.target.files[0];
+  e.target.value = '';
+  if(!f) return;
+  pendingImportFile = f;
+  $('#fileName').textContent = '已选择：' + f.name;
+
+  $('#restoreFile').textContent = '已选择：' + f.name;
+  clearKey();
+  $('#restoreModal').classList.add('open');
+  setTimeout(()=>{ try{ keyCells[0].focus(); }catch(_){} }, 300);
+});
+
+$('#restoreCancel').onclick = ()=>{
+  $('#restoreModal').classList.remove('open');
+  pendingImportFile = null;
+  $('#fileName').textContent = '选择后输入密钥即可恢复';
+};
+$('#restoreModal').addEventListener('click', e=>{
+  if(e.target.id === 'restoreModal') $('#restoreCancel').click();
+});
+
+$('#btnRestore').onclick = doRestore;
+
+async function doRestore(){
+  if(!cryptoOK()) return toast('当前浏览器不支持解密，请用 Chrome / Edge 打开');
+  if(!pendingImportFile) return toast('请先选择备份文件');
+  const clean = readKeyValue();
+  if(clean.length !== KEY_LEN) return toast('恢复密钥必须是完整的 25 位');
+
+  try{
+    const text = await pendingImportFile.text();
+    const parts = text.trim().split(/\s*\n\s*/);
+    if(parts[0] !== MAGIC || parts.length !== 4) throw new Error('not valid');
+
+    const salt = unb64(parts[1]);
+    const iv = unb64(parts[2]);
+    const cipher = unb64(parts[3]);
+
+    const key = await deriveBackupKey(clean, salt);
+    const plain = await crypto.subtle.decrypt({ name:'AES-GCM', iv }, key, cipher);
+    const data = JSON.parse(new TextDecoder().decode(plain));
+    if(!data || !Array.isArray(data.items)) throw new Error('broken');
+
+    const ok = await askConfirm({
+      title: '恢复备份',
+      message: `备份里有 ${data.items.length} 件物品，导出于 ${new Date(data.exportedAt).toLocaleString()}。\n\n恢复将清空当前的 ${state.items.length} 件物品并写入备份内容，确定继续吗？`,
+      okText: '覆盖并恢复'
+    });
+    if(!ok) return;
+
+    await storeClear();
+    for(const it of data.items){
+      if(it && it.id && it.name) await storePut(it);
+    }
+    await reload();
+
+    pendingImportFile = null;
+    clearKey();
+    $('#restoreModal').classList.remove('open');
+    $('#fileName').textContent = '选择后输入密钥即可恢复';
+    closeSheets();
+    toast(`已恢复 ${data.items.length} 件物品`);
+  }catch(e){
+    console.error(e);
+    toast('恢复失败：密钥不对，或文件已损坏');
+  }
+}
+
+/* ==================================================================
+   通用确认弹窗（内置浏览器常常屏蔽 window.confirm）
+   ================================================================== */
+let cfResolver = null;
+
+function askConfirm(opt){
+  return new Promise(res=>{
+    cfResolver = res;
+    $('#cfTitle').textContent = opt.title || '确认';
+    $('#cfMsg').textContent = opt.message || '';
+    $('#cfOk').textContent = opt.okText || '确定';
+    $('#cfOk').className = 'btn ' + (opt.danger === false ? 'btn-primary' : 'btn-danger');
+    $('#confirmModal').classList.add('open');
+  });
+}
+function closeConfirm(val){
+  $('#confirmModal').classList.remove('open');
+  if(cfResolver){ const r = cfResolver; cfResolver = null; r(val); }
+}
+$('#cfOk').onclick = ()=> closeConfirm(true);
+$('#cfCancel').onclick = ()=> closeConfirm(false);
+$('#confirmModal').addEventListener('click', e=>{
+  if(e.target.id === 'confirmModal') closeConfirm(false);
+});
+
+/* ---------------- 设置入口 ---------------- */
+$('#btnBackup').onclick = ()=>{
+  const modeText = storageMode === 'idb' ? '数据库存储' : storageMode === 'local' ? '兼容存储' : '临时内存';
+  $('#storageInfo').textContent = `本地共保存 ${state.items.length} 件物品 · ${modeText} · 数据不会离开这台设备`;
+  pendingImportFile = null;
+  $('#fileName').textContent = '选择后输入密钥即可恢复';
+  clearKey();
+  renderLockUI();
+  openSheet($('#sheetSettings'));
+};
+
+$('#btnClearAll').onclick = ()=>{
+  const doClear = async ()=>{
+    if(!state.items.length) return toast('本来就没有数据');
+    const sure = await askConfirm({
+      title: '清空全部数据',
+      message: `即将删除全部 ${state.items.length} 件物品，此操作不可撤销。\n建议先导出备份，确定继续吗？`,
+      okText: '全部清空'
+    });
+    if(!sure) return;
+    try{
+      await storeClear();
+      await reload();
+      closeSheets();
+      toast('已清空');
+    }catch(e){ toast('清空失败：' + (e.message || '未知错误')); }
+  };
+  if(getLock()) requestUnlock(doClear, '验证后清空数据');
+  else doClear();
+};
+
+/* ==================================================================
+   其他事件
+   ================================================================== */
+$('#search').addEventListener('input', e=>{
+  state.keyword = e.target.value;
+  $('#btnClear').classList.toggle('show', !!state.keyword);
+  renderList();
+});
+$('#btnClear').onclick = ()=>{
+  state.keyword = '';
+  $('#search').value = '';
+  $('#btnClear').classList.remove('show');
+  renderList();
+  $('#search').focus();
+};
+$('#catChips').addEventListener('click', e=>{
+  const btn = e.target.closest('.chip');
+  if(!btn) return;
+  state.category = btn.dataset.cat;
+  renderChips(); renderList();
+});
+
+/* 点卡片：先解锁 → 进入预览页 */
+$('#list').addEventListener('click', e=>{
+  const card = e.target.closest('.card');
+  if(!card) return;
+  if(state.batch){ toggleSel(card.dataset.id); return; }
+  const item = state.items.find(i=> String(i.id) === card.dataset.id);
+  if(!item) return;
+  if(isLocked(item)) requestUnlock(()=> openDetail(item), '查看「' + item.name + '」');
+  else openDetail(item);
+});
+
+$('#btnAdd').onclick = ()=> openEdit(null);
+$('#backdrop').onclick = closeSheets;
+$('#btnSave').onclick = saveItem;
+document.querySelectorAll('.back-btn').forEach(btn=>{ btn.onclick = closeSheets; });
+
+$('#fileInput').addEventListener('change', async e=>{
+  const files = [...e.target.files].slice(0, 6);
+  if(files.length){
+    toast('正在处理图片…');
+    for(const f of files){
+      try{ state.draftPhotos.push(await compressImage(f)); }
+      catch(err){ console.error(err); }
+    }
+    renderPhotos();
+    toast('图片已添加');
+  }
+  e.target.value = '';
+});
+
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape'){
+    if($('#viewer').classList.contains('open')) closeViewer();
+    else if($('#fbModal').classList.contains('open')) $('#fbModal').classList.remove('open');
+    else if($('#keyModal').classList.contains('open')) $('#keyModal').classList.remove('open');
+    else if($('#setupModal').classList.contains('open')) closeSetupModal();
+    else if($('#lockOverlay').classList.contains('open')) closeLock();
+    else closeSheets();
+  }
+});
+
+document.querySelectorAll('img.lg-light').forEach(im=>{ im.src = LOGO_LIGHT; });
+document.querySelectorAll('img.lg-dark').forEach(im=>{ im.src = LOGO_DARK; });
+hydrateIcons();
+
+/* ==================================================================
+   大图查看：缩放 / 拖动 / 旋转 / 左右滑动
+   ================================================================== */
+const vw = { list:[], i:0, scale:1, rot:0, tx:0, ty:0 };
+
+function openViewer(list, i){
+  if(!list || !list.length) return;
+  vw.list = list.slice();
+  vw.i = Math.max(0, Math.min(i || 0, vw.list.length - 1));
+  vw.scale = 1; vw.rot = 0; vw.tx = 0; vw.ty = 0;
+  renderViewer();
+  $('#viewer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeViewer(){
+  $('#viewer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function renderViewer(){
+  const img = $('#vwImg');
+  img.style.opacity = '1';
+  img.src = vw.list[vw.i];
+  $('#vwIdx').textContent = (vw.i + 1) + ' / ' + vw.list.length;
+  vwApply();
+  setTimeout(()=> vwClamp(false), 30);
+}
+function vwApply(animate){
+  const img = $('#vwImg');
+  if(animate){
+    img.classList.add('settle');
+    setTimeout(()=> img.classList.remove('settle'), 320);
+  }
+  img.style.transform =
+    `translate(calc(-50% + ${vw.tx}px), calc(-50% + ${vw.ty}px)) scale(${vw.scale}) rotate(${vw.rot}deg)`;
+}
+
+/* 拖到图片边缘就停住，松开后回弹到可视范围内 */
+function vwClamp(animate){
+  const img = $('#vwImg');
+  const bw = img.clientWidth || 1, bh = img.clientHeight || 1;
+  const rad = vw.rot * Math.PI / 180;
+  const cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+  const rw = bw * cos + bh * sin;
+  const rh = bw * sin + bh * cos;
+  const vwW = window.innerWidth, vwH = window.innerHeight - 120;  // 给底部工具栏留位置
+  const mx = Math.max(0, (rw * vw.scale - vwW) / 2 + 2);
+  const my = Math.max(0, (rh * vw.scale - vwH) / 2 + 2);
+  const nx = Math.min(mx, Math.max(-mx, vw.tx));
+  const ny = Math.min(my, Math.max(-my, vw.ty));
+  if(animate && (nx !== vw.tx || ny !== vw.ty)) animate = true;
+  vw.tx = nx; vw.ty = ny;
+  vwApply(animate);
+}
+function vwZoom(f){
+  vw.scale = Math.min(5, Math.max(1, vw.scale * f));
+  if(vw.scale <= 1.01){ vw.scale = 1; vw.tx = 0; vw.ty = 0; }
+  vwClamp(true);
+}
+function vwGo(d){
+  const n = vw.list.length;
+  if(n < 2) return;
+  vw.i = (vw.i + d + n) % n;
+  vw.scale = 1; vw.rot = 0; vw.tx = 0; vw.ty = 0;
+  $('#vwImg').style.opacity = '0';
+  setTimeout(renderViewer, 90);
+}
+
+(function bindViewer(){
+  const el = $('#viewer');
+  const pointers = new Map();
+  let start = null, pinch = null, moved = false;
+
+  el.addEventListener('pointerdown', e=>{
+    if(e.target.closest('.vw-btn, .vw-close')) return;
+    pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
+    moved = false;
+    if(pointers.size === 1){
+      start = { x:e.clientX, y:e.clientY, tx:vw.tx, ty:vw.ty };
+      pinch = null;
+    }else if(pointers.size === 2){
+      const [a,b] = [...pointers.values()];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: vw.scale };
+      start = null;
+    }
+  });
+
+  el.addEventListener('pointermove', e=>{
+    if(!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
+
+    if(pointers.size === 2 && pinch){
+      const [a,b] = [...pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      vw.scale = Math.min(5, Math.max(1, pinch.s * (d / pinch.d)));
+      if(vw.scale <= 1.01){ vw.scale = 1; vw.tx = 0; vw.ty = 0; }
+      vwClamp(false);
+      moved = true;
+      return;
+    }
+
+    if(pointers.size === 1 && start){
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if(Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      if(vw.scale > 1){
+        vw.tx = start.tx + dx;
+        vw.ty = start.ty + dy;
+        vwClamp(false);
+      }
+    }
+  });
+
+  const endPointer = e=>{
+    if(!pointers.has(e.pointerId)) return;
+    const single = pointers.size === 1;
+    const ref = start;
+    pointers.delete(e.pointerId);
+
+    if(pointers.size === 1){
+      const [a] = [...pointers.values()];
+      start = { x:a.x, y:a.y, tx:vw.tx, ty:vw.ty };
+      pinch = null;
+      return;
+    }
+    if(pointers.size === 0){
+      vwClamp(true);
+      if(single && ref && vw.scale <= 1.01 && moved){
+        const dx = e.clientX - ref.x;
+        if(Math.abs(dx) > 60) vwGo(dx < 0 ? 1 : -1);
+      }
+      start = null; pinch = null;
+    }
+  };
+  el.addEventListener('pointerup', endPointer);
+  el.addEventListener('pointercancel', endPointer);
+
+  el.addEventListener('wheel', e=>{
+    e.preventDefault();
+    vwZoom(e.deltaY < 0 ? 1.12 : 1 / 1.12);
+  }, { passive:false });
+
+  el.addEventListener('dblclick', e=>{
+    if(e.target.closest('.vw-bar')) return;
+    if(vw.scale > 1){ vw.scale = 1; vw.tx = 0; vw.ty = 0; }
+    else vw.scale = 2.4;
+    vwClamp(true);
+  });
+
+  el.addEventListener('click', e=>{
+    if(!moved && e.target.id === 'viewer') closeViewer();
+  });
+
+  $('#vwClose').onclick = closeViewer;
+  $('#vwPrev').onclick = ()=> vwGo(-1);
+  $('#vwNext').onclick = ()=> vwGo(1);
+  $('#vwDown').onclick = ()=>{
+    const src = vw.list[vw.i];
+    if(!src) return;
+    const a = document.createElement('a');
+    a.href = src;
+    a.download = '物品照片-' + (vw.i + 1) + '.jpg';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast('已保存图片');
+  };
+  $('#vwRotL').onclick = ()=>{ vw.rot = (vw.rot + 270) % 360; vwClamp(true); };
+  $('#vwRotR').onclick = ()=>{ vw.rot = (vw.rot + 90) % 360; vwClamp(true); };
+})();
+
+/* ==================================================================
+   主题色 & 外链确认
+   ================================================================== */
+const THEME_KEY = 'item-locator-theme';
+
+const THEMES = [
+  { id:'blue',   name:'蓝色',   color:'#1a73e8' },
+  { id:'teal',   name:'青色',   color:'#00897b' },
+  { id:'green',  name:'绿色',   color:'#34a853' },
+  { id:'amber',  name:'琥珀',   color:'#f29900' },
+  { id:'red',    name:'红色',   color:'#ea4335' },
+  { id:'purple', name:'紫色',   color:'#8e24aa' },
+  { id:'pink',   name:'粉色',   color:'#d81b60' }
+];
+
+function hex2rgb(hex){
+  const n = parseInt(hex.replace('#',''), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function mixHex(hex, target, amt){
+  const c = hex2rgb(hex);
+  const out = c.map((v,i)=> Math.round(v + (target[i] - v) * amt));
+  return '#' + out.map(v=> v.toString(16).padStart(2,'0')).join('');
+}
+
+function applyTheme(id){
+  const t = THEMES.find(x=> x.id === id) || THEMES[0];
+  const root = document.documentElement;
+  const rgb = hex2rgb(t.color);
+  const dark = root.dataset.mode === 'dark';
+  root.style.setProperty('--primary', t.color);
+  root.style.setProperty('--primary-2', mixHex(t.color, [255,255,255], dark ? 0.10 : 0.16));
+  root.style.setProperty('--primary-3', mixHex(t.color, [0,0,0], dark ? 0.30 : 0.16));
+  root.style.setProperty('--primary-soft', dark ? mixHex(t.color, [15,19,26], 0.84) : mixHex(t.color, [255,255,255], 0.90));
+  root.style.setProperty('--primary-rgb', `${rgb[0]},${rgb[1]},${rgb[2]}`);
+  try{ localStorage.setItem(THEME_KEY, t.id); }catch(e){}
+  renderThemePicker();
+}
+
+function currentTheme(){
+  try{ return localStorage.getItem(THEME_KEY) || 'blue'; }catch(e){ return 'blue'; }
+}
+
+/* ---------------- 深色模式 ---------------- */
+const MODE_KEY = 'item-locator-mode';
+
+function currentMode(){
+  try{
+    const m = localStorage.getItem(MODE_KEY);
+    if(m === 'dark' || m === 'light') return m;
+  }catch(e){}
+  return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+
+function applyMode(mode){
+  const dark = mode === 'dark';
+  document.documentElement.dataset.mode = dark ? 'dark' : 'light';
+  try{ localStorage.setItem(MODE_KEY, dark ? 'dark' : 'light'); }catch(e){}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', dark ? '#0f131a' : '#eef2f8');
+  const sw = $('#darkSwitch');
+  if(sw) sw.classList.toggle('on', dark);
+  applyTheme(currentTheme());
+}
+
+$('#darkSwitch').onclick = ()=> applyMode(currentMode() === 'dark' ? 'light' : 'dark');
+
+function renderThemePicker(){
+  const cur = currentTheme();
+  $('#themeRow').innerHTML = THEMES.map(t=>
+    `<button class="swatch ${t.id === cur ? 'on' : ''}" data-id="${t.id}" style="background:${t.color}" aria-label="${t.name}">
+      ${t.id === cur ? '<span class="tick">✓</span>' : ''}
+    </button>`
+  ).join('');
+}
+
+$('#themeRow').addEventListener('click', e=>{
+  const b = e.target.closest('.swatch');
+  if(!b) return;
+  applyTheme(b.dataset.id);
+  toast('已切换主题色');
+});
+
+/* 所有外链都先确认，避免在内置浏览器里直接跳走 */
+async function openExternal(url, label){
+  const ok = await askConfirm({
+    title: '跳转到外部网站',
+    message: `即将离开本应用，打开「${label}」：\n${url}\n\n确定要继续吗？`,
+    okText: '前往',
+    danger: false
+  });
+  if(!ok) return;
+  window.open(url, '_blank', 'noopener');
+}
+
+
+/* ---------------- 反馈建议 ----------------
+   表单做好后，把链接填到下面两个引号里即可 */
+const FEEDBACK_LINKS = {
+  new: 'https://www.doubao.com/share/base/form/shrcnZeP5miZwmvu43pCjT0Csgb',
+  query: 'https://www.doubao.com/share/base/query/shrcnGSDFcuij7Bof5sGPVGJjKF'
+};
+
+$('#btnFeedback').onclick = ()=> $('#fbModal').classList.add('open');
+$('#fbCancel').onclick = ()=> $('#fbModal').classList.remove('open');
+$('#fbModal').addEventListener('click', e=>{
+  if(e.target.id === 'fbModal') $('#fbModal').classList.remove('open');
+});
+
+async function goFeedback(kind){
+  const url = FEEDBACK_LINKS[kind];
+  if(!url){
+    toast(kind === 'new' ? '反馈表单还没接入，链接稍后补上' : '进度查询还没接入，链接稍后补上');
+    return;
+  }
+  $('#fbModal').classList.remove('open');
+  await openExternal(url, kind === 'new' ? '新增反馈' : '查询进度');
+}
+$('#fbNew').onclick = ()=> goFeedback('new');
+$('#fbQuery').onclick = ()=> goFeedback('query');
+
+/* ---------------- 启动 ---------------- */
+async function reload(){
+  try{
+    state.items = await storeAll();
+  }catch(e){
+    console.error('[reload]', e);
+    state.items = [];
+    toast('读取本地数据失败');
+  }
+  renderAll();
+}
+
+(async function init(){
+  applyMode(currentMode());
+  buildKeyRow();
+  await storageInit();
+  await reload();
+  renderLockUI();
+  renderGeo();
+  syncKeyboard();
+})();
+</script>
+</body>
+</html>
