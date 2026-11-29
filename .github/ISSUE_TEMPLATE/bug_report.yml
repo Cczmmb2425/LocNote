@@ -1,0 +1,87 @@
+name: 🐛 Bug 问题反馈
+description: 报告 LocNote 的程序错误、异常或报错问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈 LocNote 的问题！请尽量完整填写下面信息，方便定位和复现。
+
+        > 没有 GitHub 账号？可以直接使用网页内置飞书表单提交：
+        > - [新增反馈](https://dcnasf5dh4ky.feishu.cn/share/base/form/shrcnZeP5miZwmvu43pCjT0Csgb)
+        > - [查询反馈进度](https://dcnasf5dh4ky.feishu.cn/share/base/query/shrcnGSDFcuij7Bof5sGPVGJjKF)
+
+  - type: textarea
+    id: brief
+    attributes:
+      label: 问题简述
+      description: 一句话概括遇到的问题
+      placeholder: 例如：新增物品后照片没有保存下来
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现操作步骤
+      description: 按顺序写出可以复现该问题的操作
+      placeholder: |
+        1. 打开网页
+        2. 点击右下角「＋」新增物品
+        3. 上传照片后点保存
+    validations:
+      required: true
+
+  - type: textarea
+    id: expect
+    attributes:
+      label: 预期行为
+      description: 你认为正常情况下应该发生什么
+      placeholder: 照片应该和物品一起被保存
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际现象 / 报错信息
+      description: 实际出现了什么异常，如有报错文字请原样粘贴
+      placeholder: 保存后返回列表，照片位置是空的；控制台无报错
+
+  - type: dropdown
+    id: reproduce_rate
+    attributes:
+      label: 复现概率
+      options:
+        - 每次操作都会出现
+        - 偶尔复现
+        - 仅偶然出现一次
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: 设备类型
+      options:
+        - 手机
+        - 电脑 PC
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器名称
+      placeholder: Chrome / Edge / Safari / 微信内置浏览器
+
+  - type: input
+    id: version
+    attributes:
+      label: LocNote 版本
+      placeholder: v1.0.0
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图、备份文件或其他补充（可选）
+      description: 可粘贴截图说明；涉及数据问题可附导出的 .locbackup 备份文件描述

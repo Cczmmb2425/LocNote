@@ -1,0 +1,41 @@
+name: ✨ 功能建议与优化
+description: 提交新功能想法、界面或体验优化建议
+title: "[Suggest] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出 LocNote 的功能想法！请描述清楚你的需求和使用场景。
+
+        > 没有 GitHub 账号？可以直接使用网页内置飞书表单提交：
+        > - [新增反馈](https://dcnasf5dh4ky.feishu.cn/share/base/form/shrcnZeP5miZwmvu43pCjT0Csgb)
+        > - [查询反馈进度](https://dcnasf5dh4ky.feishu.cn/share/base/query/shrcnGSDFcuij7Bof5sGPVGJjKF)
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: 需求 / 想法描述
+      description: 希望新增什么功能，或优化哪一部分
+      placeholder: 例如：希望物品列表支持按添加时间排序
+    validations:
+      required: true
+
+  - type: textarea
+    id: scene
+    attributes:
+      label: 使用场景
+      description: 在什么情况下、为了解决什么问题会用到这个功能
+      placeholder: 东西多了以后，想按最新记录的顺序找东西
+
+  - type: textarea
+    id: expect_result
+    attributes:
+      label: 期望实现的效果
+      description: 你心目中理想的样子
+      placeholder: 列表顶部可以切换「按时间 / 按名称」排序
+
+  - type: textarea
+    id: other
+    attributes:
+      label: 截图、参考或其他补充（可选）

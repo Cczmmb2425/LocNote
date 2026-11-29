@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📝 新增反馈（飞书表单）
+    url: https://dcnasf5dh4ky.feishu.cn/share/base/form/shrcnZeP5miZwmvu43pCjT0Csgb
+    about: 没有 GitHub 账号？直接填写飞书表单提交 Bug 或功能建议
+  - name: 🔎 查询反馈进度（飞书多维表格）
+    url: https://dcnasf5dh4ky.feishu.cn/share/base/query/shrcnGSDFcuij7Bof5sGPVGJjKF
+    about: 查看已提交反馈的处理进度与状态
