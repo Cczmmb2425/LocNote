@@ -12,7 +12,7 @@
 ## 📱 界面预览
 
 <p align="center">
-  <img src="screenshots/01-cover.webp" width="280" alt="LocNote 封面">
+  <img src="screenshots/01-cover.webp" width="210" alt="LocNote 封面">
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/06-try.webp" width="280" alt="立即尝试 LocNote">
+  <img src="screenshots/06-try.webp" width="210" alt="立即尝试 LocNote">
 </p>
 
 ## ✨ 功能
