@@ -76,6 +76,65 @@ html[data-mode="dark"] .logo .lg-dark,html[data-mode="dark"] .about-logo .lg-dar
 .env-warn.show{display:block}
 .env-warn b{font-weight:700}
 
+
+/* ===================== Beta 通道 ===================== */
+.beta-pill{
+  height:27px;padding:0 10px;margin-right:2px;border-radius:999px;flex:0 0 auto;
+  background:var(--primary-soft);color:var(--primary);font-size:11.5px;font-weight:700;
+  border:1.5px solid rgba(var(--primary-rgb),.26);letter-spacing:.2px;transition:.18s;
+}
+.beta-pill.on{background:var(--primary);color:#fff;border-color:transparent}
+.beta-banner{
+  display:none;margin:2px 0 12px;padding:13px 14px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(var(--primary-rgb),.09),rgba(var(--primary-rgb),.035));
+  border:1px solid rgba(var(--primary-rgb),.2);
+}
+.beta-banner.show{display:block;animation:betaIn .34s cubic-bezier(.22,.9,.3,1)}
+@keyframes betaIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.bb-head{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:#22304a}
+.bb-dot{width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px rgba(var(--primary-rgb),.15)}
+.bb-tag{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--primary);background:rgba(var(--primary-rgb),.12);padding:2px 7px;border-radius:7px}
+.bb-text{margin:7px 0 11px;font-size:12px;line-height:1.68;color:#5c6a80}
+.bb-acts{display:flex;align-items:center;gap:8px}
+.bb-p{height:32px;padding:0 15px;border-radius:10px;background:var(--primary);color:#fff;font-size:12.5px;font-weight:600}
+.bb-p:active{transform:scale(.97)}
+.bb-s{height:32px;padding:0 13px;border-radius:10px;background:#eef2f8;color:#5d6a7e;font-size:12.5px;font-weight:600}
+.bb-t{margin-left:auto;font-size:11.5px;color:#8d99ab;padding:7px 2px}
+.beta-risk{display:none;position:sticky;top:var(--topbar-h,64px);z-index:19;margin:0 0 12px;padding:11px 13px;border-radius:14px;background:#fff4e6;border:1px solid #ffd9ad}
+.beta-risk.show{display:block;animation:betaIn .34s cubic-bezier(.22,.9,.3,1)}
+.br-top{display:flex;gap:8px;align-items:flex-start}
+.br-tag{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.6px;color:#8a4d00;background:#ffdca8;border-radius:6px;padding:2px 6px;margin-top:1px}
+.br-txt{font-size:12px;line-height:1.62;color:#8a5a12}
+.br-acts{display:flex;gap:8px;margin-top:9px}
+.br-btn{height:29px;padding:0 11px;border-radius:9px;background:#fff;border:1px solid #f0c790;color:#8a5a12;font-size:11.5px;font-weight:600}
+.br-btn.pri{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.br-btn:active{transform:scale(.97)}
+.env-badge{
+  position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:16;
+  display:flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;
+  background:rgba(255,255,255,.86);border:1px solid rgba(20,30,50,.1);color:#7a8798;
+  font-size:10px;font-weight:700;letter-spacing:.4px;-webkit-backdrop-filter:blur(8px);
+}
+.env-badge i{width:6px;height:6px;border-radius:50%;background:#28c76f;display:block}
+body.env-beta .env-badge{color:#9a5a00;border-color:rgba(245,158,11,.35);background:rgba(255,248,236,.9)}
+body.env-beta .env-badge i{background:#f59e0b}
+body.batch-on .env-badge,
+body.nag-open .env-badge{display:none}
+.beta-box{margin-top:12px;padding:14px;border-radius:16px;background:#f6f9fe;border:1px solid #e5edf9}
+.bx-head{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:600;color:#3d4a5e}
+.bx-cur{font-size:11.5px;font-weight:700;color:var(--primary);background:rgba(var(--primary-rgb),.12);padding:3px 9px;border-radius:8px}
+.bx-cmp{margin:10px 0 2px}
+.bx-row{display:flex;gap:8px;font-size:11.5px;color:#6b788c;line-height:1.65;padding:3px 0}
+.bx-row b{flex:0 0 54px;color:#22304a;font-size:11.5px}
+.bx-note{margin:8px 0 0;font-size:11px;line-height:1.66;color:#93a0b2}
+.bx-acts{display:flex;gap:8px;margin-top:11px}
+.bx-acts .btn{height:37px;font-size:12.5px;flex:1}
+.bx-flash{animation:bxFlash 1.25s ease}
+@keyframes bxFlash{0%{box-shadow:0 0 0 0 rgba(var(--primary-rgb),0)}35%{box-shadow:0 0 0 5px rgba(var(--primary-rgb),.16)}100%{box-shadow:0 0 0 0 rgba(var(--primary-rgb),0)}}
+.bx-link{display:block;font-size:11.5px;color:var(--primary);margin-top:11px;text-align:left;font-weight:600}
+.sec-title.flash{border-radius:8px;animation:flashBg 1.7s ease}
+@keyframes flashBg{0%{background:rgba(var(--primary-rgb),.18)}70%{background:rgba(var(--primary-rgb),.10)}100%{background:transparent}}
+
 /* ===================== 搜索 ===================== */
 .search-wrap{position:relative;margin:6px 0 12px}
 .search-wrap .s-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.45;pointer-events:none}
@@ -695,6 +754,25 @@ html[data-mode="dark"] .key-text{color:#bcd4f5}
 html[data-mode="dark"] .warn-note{background:#2a2113;color:#d8ab6a}
 html[data-mode="dark"] .danger-note{background:#2c1720;color:#ec8a99}
 html[data-mode="dark"] .env-warn{background:#2a2113;border-color:#4a3a1e;color:#d8ab6a}
+
+/* Beta 通道（深色） */
+html[data-mode="dark"] .beta-banner{background:linear-gradient(180deg,rgba(var(--primary-rgb),.14),rgba(var(--primary-rgb),.05));border-color:rgba(var(--primary-rgb),.26)}
+html[data-mode="dark"] .bb-head{color:#e6edf7}
+html[data-mode="dark"] .bb-text{color:#9aa7b9}
+html[data-mode="dark"] .bb-t{color:#8b98aa}
+html[data-mode="dark"] .bb-s{background:rgba(38,48,62,.9);color:#c2cddd}
+html[data-mode="dark"] .beta-risk{background:#2a2113;border-color:#4a3a1e}
+html[data-mode="dark"] .br-tag{background:#4a3a1e;color:#f0c184}
+html[data-mode="dark"] .br-txt{color:#d8ab6a}
+html[data-mode="dark"] .br-btn{background:#332916;border-color:#4d3b1c;color:#e0b978}
+html[data-mode="dark"] .br-btn.pri{background:#f59e0b;border-color:#f59e0b;color:#2a1c00}
+html[data-mode="dark"] .env-badge{background:rgba(24,31,42,.86);border-color:rgba(255,255,255,.08);color:#8d9aad}
+html[data-mode="dark"] .beta-box{background:#182231;border-color:#26374a}
+html[data-mode="dark"] .bx-head{color:#c9d4e2}
+html[data-mode="dark"] .bx-row{color:#93a2b6}
+html[data-mode="dark"] .bx-row b{color:#dfe7f1}
+html[data-mode="dark"] .bx-note{color:#7d8b9e}
+
 html[data-mode="dark"] .back-btn,html[data-mode="dark"] .edit-btn{background:rgba(35,45,58,.92);color:#c9d4e2}
 html[data-mode="dark"] .grabber{background:#39434f}
 html[data-mode="dark"] .photo-del{background:rgba(10,14,20,.8)}
@@ -745,6 +823,7 @@ html[data-mode="dark"] .lock-btn.on{background:rgba(var(--primary-rgb),.9);color
       </div>
     </div>
     <div class="top-acts">
+      <button class="beta-pill" id="btnBeta" aria-label="Beta 版">Beta</button>
       <button class="icon-btn" id="btnBatch" aria-label="批量管理"><span data-ic="checks" data-size="21"></span></button>
       <button class="icon-btn" id="btnBackup" aria-label="设置"><span data-ic="settings" data-size="21"></span></button>
     </div>
@@ -756,6 +835,25 @@ html[data-mode="dark"] .lock-btn.on{background:rgba(var(--primary-rgb),.9);color
   </header>
 
   <div class="env-warn" id="envWarn"></div>
+
+  <div class="beta-banner" id="betaBanner">
+    <div class="bb-head"><span class="bb-dot"></span>LocNote Beta 招募<span class="bb-tag">可选</span></div>
+    <p class="bb-text">Beta 版能先体验最新功能，更新也更快，但稳定性较差，可能遇到 Bug。建议经常导出备份。</p>
+    <div class="bb-acts">
+      <button class="bb-p" id="bbJoin">加入 Beta</button>
+      <button class="bb-s" id="bbLater">关闭</button>
+      <button class="bb-t" id="bbNever">永久不再提醒</button>
+    </div>
+  </div>
+
+  <div class="beta-risk" id="betaRisk">
+    <div class="br-top"><span class="br-tag">BETA</span><span class="br-txt">测试版 · 可能有 Bug，不建议存放重要数据，请经常备份</span></div>
+    <div class="br-acts">
+      <button class="br-btn pri" id="brBackup">去备份</button>
+      <button class="br-btn" id="brStable">返回正式版</button>
+      <button class="br-btn" id="brIssue">提交反馈</button>
+    </div>
+  </div>
 
   <div class="search-wrap">
     <span class="s-icon" data-ic="search" data-size="17"></span>
@@ -783,6 +881,8 @@ html[data-mode="dark"] .lock-btn.on{background:rgba(var(--primary-rgb),.9);color
     <button class="bb-btn danger" id="bbDel"><span data-ic="trash" data-size="15"></span>删除</button>
   </div>
 </div>
+
+<div class="env-badge" id="envBadge"><i></i>Stable</div>
 
 <button class="fab" id="btnAdd" aria-label="新增物品"><span data-ic="plus" data-size="26"></span></button>
 
@@ -894,7 +994,7 @@ html[data-mode="dark"] .lock-btn.on{background:rgba(var(--primary-rgb),.9);color
     </div>
     <div class="btn-row" id="lockActions"></div>
 
-    <div class="sec-title">备份</div>
+    <div class="sec-title" id="secBackup">备份</div>
     <div class="tip">
       数据全部存在<b>这台设备本地</b>，不上传任何服务器。<br>
       备份用密钥加密，密钥与物品锁密码互相独立。
@@ -947,6 +1047,17 @@ html[data-mode="dark"] .lock-btn.on{background:rgba(var(--primary-rgb),.9);color
         <div class="about-dev">Developed By Cczmmb_2425</div>
       </div>
     </div>
+    <div class="beta-box" id="betaBox">
+      <div class="bx-head"><span>版本通道</span><span class="bx-cur" id="bxCur">Stable</span></div>
+      <div class="bx-cmp">
+        <div class="bx-row"><b>Stable</b><span>稳定优先，经过验证后才更新</span></div>
+        <div class="bx-row"><b>Beta</b><span>新功能先上，更新更快，可能不稳定</span></div>
+      </div>
+      <p class="bx-note">Beta 为测试通道：功能可能随时调整，出现问题时数据不保证能恢复，试用前请先导出备份。</p>
+      <div class="bx-acts" id="bxActs"></div>
+      <button class="bx-link" id="btnIssue">提交 Beta 反馈（GitHub）</button>
+    </div>
+
     <button class="btn btn-ghost" id="btnFeedback" style="margin-top:12px"><span data-ic="chat" data-size="17"></span> 反馈建议</button>
     <button class="btn btn-ghost" id="btnChangelog" style="margin-top:10px"><span data-ic="clock" data-size="17"></span> 更新历史</button>
 
@@ -3326,6 +3437,11 @@ const CHANGELOG = [
         { type:'新增', text:'备份提醒：超过 30 天没备份时在页面底部提示，可一键去备份或稍后再说' },
         { type:'新增', text:'「设置 › 关于 › 更新历史」，可以回看每个版本都改了什么' }
       ]},
+      { cat:'版本通道', items:[
+        { type:'新增', text:'正式版提供 Beta 招募入口，首次访问展示一次，可加入或永久关闭提示' },
+        { type:'新增', text:'Beta 版顶部常驻风险提示，说明可能出现 Bug、不建议存放重要数据，并提供「去备份」「返回正式版」「提交反馈」' },
+        { type:'新增', text:'「设置 › 关于」新增版本通道、两版对比与一键切换，右下角显示当前环境' }
+      ]},
       { cat:'设置', items:[
         { type:'新增', text:'「通知」分类，统一管理更新提醒和备份提醒' },
         { type:'新增', text:'更新提醒支持两种力度：只提醒版本号，或提醒版本号和更新内容' },
@@ -3458,6 +3574,7 @@ function finishTour(){
   $('#tour').classList.remove('open');
   lsSet(TOUR_KEY, '1');
   setTimeout(()=> maybeShowUpdate(), 320);
+  setTimeout(maybeBetaBanner, 520);
   setTimeout(backupNagCheck, 1600);
 }
 function layoutTour(){
@@ -3524,6 +3641,7 @@ $('#wlSkip').onclick = ()=>{
   $('#welcome').classList.remove('open');
   lsSet(TOUR_KEY, '1');
   setTimeout(()=> maybeShowUpdate(), 300);
+  setTimeout(maybeBetaBanner, 500);
   setTimeout(backupNagCheck, 1600);
 };
 
@@ -3563,6 +3681,153 @@ function hideNag(){ $('#backupNag').classList.remove('open'); document.body.clas
 $('#nagGo').onclick = ()=>{ hideNag(); $('#btnBackup').click(); };
 $('#nagClose').onclick = hideNag;
 
+
+/* ===================== Beta 通道 ===================== */
+const HOST = (location.hostname || '').toLowerCase();
+const IS_BETA = HOST.indexOf('devfile') >= 0 || /\.devfile\.vip$/.test(HOST);
+const STABLE_URL = 'https://cczmmb2425.github.io/LocNote/';
+const BETA_URL   = 'https://devfile.vip/preview/d3wy9rya';
+const BETA_LS    = 'item-locator-beta';
+const BETA_CK    = 'ln_beta';
+
+function cookieGet(name){
+  try{
+    const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }catch(e){ return ''; }
+}
+function cookieSet(name, val, days){
+  try{
+    const exp = new Date(Date.now() + days * 864e5).toUTCString();
+    document.cookie = name + '=' + encodeURIComponent(val) + '; expires=' + exp + '; path=/; SameSite=Lax';
+  }catch(e){}
+}
+function getBetaChoice(){
+  const c = cookieGet(BETA_CK);
+  if(c === 'join' || c === 'decline') return c;
+  const l = lsGet(BETA_LS);
+  return (l === 'join' || l === 'decline') ? l : '';
+}
+function setBetaChoice(v){
+  cookieSet(BETA_CK, v, 365);
+  lsSet(BETA_LS, v);
+  syncBetaUI();
+}
+function betaIssueUrl(){
+  const body = [
+    '### 问题描述',
+    '<!-- 简单说一下你遇到了什么 -->',
+    '',
+    '### 复现步骤',
+    '1. ',
+    '2. ',
+    '',
+    '### 环境信息（自动填充，请勿删除）',
+    '- 版本：v' + APP_VERSION,
+    '- 通道：' + (IS_BETA ? 'Beta' : 'Stable'),
+    '- 页面：' + location.href,
+    '- UA：' + navigator.userAgent,
+    '- 存储模式：' + (typeof storageMode === 'string' ? storageMode : 'unknown'),
+    '- 屏幕：' + innerWidth + 'x' + innerHeight + ' @' + (window.devicePixelRatio || 1) + 'x',
+    '- 时间：' + new Date().toISOString()
+  ].join('\n');
+  return 'https://github.com/cczmmb2425/LocNote/issues/new'
+    + '?labels=beta'
+    + '&title=' + encodeURIComponent('[Beta] ')
+    + '&body=' + encodeURIComponent(body);
+}
+function openBetaBox(){
+  $('#btnBackup').click();
+  setTimeout(()=>{
+    const el = $('#betaBox');
+    if(!el) return;
+    el.scrollIntoView({ block:'center', behavior:'smooth' });
+    el.classList.add('bx-flash');
+    setTimeout(()=> el.classList.remove('bx-flash'), 1300);
+  }, 460);
+}
+function goBackupSection(){
+  $('#btnBackup').click();
+  setTimeout(()=>{
+    const el = $('#secBackup');
+    if(!el) return;
+    el.scrollIntoView({ block:'center', behavior:'smooth' });
+    el.classList.add('flash');
+    setTimeout(()=> el.classList.remove('flash'), 1800);
+  }, 460);
+}
+function syncBetaUI(){
+  const ch = getBetaChoice();
+  const pill = $('#btnBeta');
+  if(pill){
+    pill.classList.toggle('on', IS_BETA);
+    pill.textContent = IS_BETA ? 'Beta' : (ch === 'join' ? 'Beta ·已加入' : 'Beta');
+  }
+  const cur = $('#bxCur');
+  if(cur) cur.textContent = IS_BETA ? 'Beta 通道' : (ch === 'join' ? '已加入 Beta' : 'Stable 通道');
+
+  const acts = $('#bxActs');
+  if(!acts) return;
+  if(IS_BETA){
+    acts.innerHTML = '<button class="btn btn-primary" id="bxStable">返回正式版</button>';
+    $('#bxStable').onclick = ()=> openExternal(STABLE_URL, '正式版');
+  }else if(ch === 'join'){
+    acts.innerHTML = '<button class="btn btn-primary" id="bxBeta">打开 Beta 版</button><button class="btn btn-ghost" id="bxQuit">退出 Beta</button>';
+    $('#bxBeta').onclick = ()=> openExternal(BETA_URL, 'LocNote Beta');
+    $('#bxQuit').onclick = ()=>{ setBetaChoice(''); toast('已退出 Beta 计划'); };
+  }else{
+    acts.innerHTML = '<button class="btn btn-primary" id="bxJoin">加入 Beta</button>';
+    $('#bxJoin').onclick = ()=>{
+      setBetaChoice('join');
+      $('#betaBanner').classList.remove('show');
+      openExternal(BETA_URL, 'LocNote Beta');
+    };
+  }
+}
+function maybeBetaBanner(){
+  if(IS_BETA) return;
+  if(getBetaChoice()) return;
+  if(lsGet(TOUR_KEY) !== '1') return;   // 先让新手引导走完
+  let hidden = false;
+  try{ hidden = sessionStorage.getItem('ln_beta_hide') === '1'; }catch(e){}
+  if(hidden) return;
+  $('#betaBanner').classList.add('show');
+}
+function initBetaUI(){
+  document.body.classList.toggle('env-beta', IS_BETA);
+  const syncTop = ()=>{
+    const h = document.querySelector('.topbar');
+    if(h) document.documentElement.style.setProperty('--topbar-h', h.offsetHeight + 'px');
+  };
+  syncTop();
+  window.addEventListener('resize', syncTop);
+  setTimeout(syncTop, 300);
+  $('#envBadge').innerHTML = '<i></i>' + (IS_BETA ? 'Beta' : 'Stable');
+  $('#envBadge').onclick = openBetaBox;
+  if(IS_BETA) $('#betaRisk').classList.add('show');
+  maybeBetaBanner();
+  syncBetaUI();
+}
+$('#bbJoin').onclick = ()=>{
+  setBetaChoice('join');
+  $('#betaBanner').classList.remove('show');
+  openExternal(BETA_URL, 'LocNote Beta');
+};
+$('#bbLater').onclick = ()=>{
+  try{ sessionStorage.setItem('ln_beta_hide', '1'); }catch(e){}
+  $('#betaBanner').classList.remove('show');
+};
+$('#bbNever').onclick = ()=>{
+  setBetaChoice('decline');
+  $('#betaBanner').classList.remove('show');
+  toast('已关闭 Beta 招募提示');
+};
+$('#btnBeta').onclick = openBetaBox;
+$('#brBackup').onclick = goBackupSection;
+$('#brStable').onclick = ()=> openExternal(STABLE_URL, '正式版');
+$('#brIssue').onclick = ()=> openExternal(betaIssueUrl(), '提交反馈');
+$('#btnIssue').onclick = ()=> openExternal(betaIssueUrl(), '提交反馈');
+
 /* ---------------- 启动 ---------------- */
 async function reload(){
   try{
@@ -3584,6 +3849,7 @@ async function reload(){
   renderGeo();
   renderNotifyUI();
   syncKeyboard();
+  initBetaUI();
   startupFlow();
 })();
 </script>

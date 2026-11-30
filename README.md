@@ -1,29 +1,33 @@
 # LocNote
 
-本地离线物品位置记录工具（纯前端单页应用）。当前版本 **v1.0.1**。
+本地离线物品位置记录工具（纯前端单页应用）。
 
 > 所有数据仅保存在使用者自己的浏览器本地（IndexedDB），**不会上传到任何服务器**。
 
 ## 🔗 在线体验
 
+- 稳定版（GitHub Pages）：https://cczmmb2425.github.io/LocNote/
 - 短链接：https://5ml.cn/locnote
-- GitHub Pages：https://cczmmb2425.github.io/LocNote/
+- Beta 预览版：https://devfile.vip/preview/d3wy9rya
 
 ## 📱 界面预览
 
 <p align="center">
-  <img src="screenshots/01-cover.webp" width="280" alt="LocNote 封面">
+  <img src="screenshots/01-cover.webp" width="300" alt="LocNote 封面">
 </p>
 
 <p align="center">
-  <img src="screenshots/02-add-item.webp" width="210" alt="新增物品：拍照 + 文字 + GPS 记录">
-  <img src="screenshots/03-security.webp" width="210" alt="本地加密：物品锁与备份密钥">
-  <img src="screenshots/04-manage.webp" width="210" alt="批量管理与位置历史记录">
-  <img src="screenshots/05-theme.webp" width="210" alt="深浅色模式与主题色">
+  <img src="screenshots/02-add-item.webp" width="300" alt="新增物品：拍照 + 文字 + GPS 记录">
+  <img src="screenshots/03-security.webp" width="300" alt="本地加密：物品锁与备份密钥">
 </p>
 
 <p align="center">
-  <img src="screenshots/06-try.webp" width="280" alt="立即尝试 LocNote">
+  <img src="screenshots/04-manage.webp" width="300" alt="批量管理与位置历史记录">
+  <img src="screenshots/05-theme.webp" width="300" alt="深浅色模式与主题色">
+</p>
+
+<p align="center">
+  <img src="screenshots/06-try.webp" width="300" alt="立即尝试 LocNote">
 </p>
 
 ## ✨ 功能
@@ -38,12 +42,7 @@
 - 首次打开新手引导（5 步高亮教程，可随时跳过）
 - 版本更新提醒，「设置 › 关于 › 更新历史」可回看各版本改动
 - 长期未备份提醒，通知设置统一管理更新与备份提醒
-
-## 🆕 v1.0.1 更新内容
-
-- **安全修复**：修复批量管理可不输密码解除物品锁、关闭密码无需验证即可关闭并解锁全部物品的两处漏洞；关闭密码前需先验证并二次确认。
-- **新手引导**：新增首次打开的全屏欢迎页与 5 步高亮教程。
-- **提醒通知**：新增版本更新提醒（可选择只提醒版本号或提醒更新内容）、超 30 天未备份提醒，以及更新历史回看。
+- 内置 Stable / Beta 通道入口，可切换体验预览版
 
 ## 📌 使用说明
 
