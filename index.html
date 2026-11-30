@@ -528,6 +528,105 @@ html[data-mode="dark"] .logo,html[data-mode="dark"] .about-logo{box-shadow:0 6px
 .hist-loc{font-size:13px;line-height:1.5;margin-top:2px;word-break:break-word}
 .hist-empty{font-size:12.5px;color:#a7b1c0;background:#f8fafd;border-radius:14px;padding:12px 14px}
 
+/* ===================== 欢迎页 / 教程 ===================== */
+.welcome{
+  position:fixed;inset:0;z-index:240;display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:36px 26px calc(36px + env(safe-area-inset-bottom));text-align:center;
+  background:
+    radial-gradient(120% 80% at 20% -10%, rgba(var(--primary-rgb),.28), transparent 62%),
+    radial-gradient(100% 70% at 100% 110%, rgba(var(--primary-rgb),.18), transparent 60%),
+    linear-gradient(170deg,#fbfcff,#e9eff9);
+}
+.welcome.open{display:flex}
+.wl-logo{width:76px;height:76px;border-radius:24px;overflow:hidden;margin-bottom:26px;box-shadow:0 16px 36px rgba(var(--primary-rgb),.3)}
+.wl-logo .lg{width:100%;height:100%;object-fit:cover;display:block}
+.wl-logo .lg-dark{display:none !important}
+html[data-mode="dark"] .wl-logo .lg-light{display:none !important}
+html[data-mode="dark"] .wl-logo .lg-dark{display:block !important}
+.wl-title{font-size:29px;font-weight:800;letter-spacing:.4px;line-height:1.25;margin:0}
+.wl-sub{font-size:13.5px;color:#5f6d80;line-height:1.8;margin:14px 0 38px;max-width:300px}
+.wl-btn{
+  width:100%;max-width:320px;height:52px;border-radius:18px;color:#fff;font-size:15.5px;font-weight:650;
+  background:linear-gradient(140deg,var(--primary-2),var(--primary) 55%,var(--primary-3));
+  box-shadow:0 12px 26px rgba(var(--primary-rgb),.34);
+}
+.wl-btn:active{transform:scale(.98)}
+.wl-skip{margin-top:18px;font-size:14px;color:#8b98aa;padding:8px 14px}
+
+.tour{position:fixed;inset:0;z-index:235;display:none;pointer-events:auto}
+.tour.open{display:block}
+.tour-spot{
+  pointer-events:none;position:fixed;border-radius:16px;border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 0 0 9999px rgba(9,14,22,.58);
+  transition:left .3s cubic-bezier(.3,.9,.3,1),top .3s cubic-bezier(.3,.9,.3,1),width .3s,height .3s;
+}
+.tour-tip{
+  position:fixed;width:290px;max-width:calc(100vw - 32px);background:var(--surface);
+  border-radius:16px;padding:15px 16px 12px;box-shadow:0 18px 44px rgba(10,18,30,.34);
+  pointer-events:auto;transition:left .3s cubic-bezier(.3,.9,.3,1),top .3s cubic-bezier(.3,.9,.3,1);
+}
+.tour-arrow{position:absolute;width:14px;height:14px;background:var(--surface);transform:rotate(45deg);border-radius:3px}
+.tour-step{font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--primary)}
+.tour-title{font-size:15.5px;font-weight:700;margin:5px 0 6px}
+.tour-text{font-size:13px;color:var(--muted);line-height:1.68}
+.tour-acts{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.tour-skip{font-size:13px;color:#98a4b6;padding:8px 4px}
+.tour-next{height:38px;padding:0 18px;border-radius:12px;background:var(--primary);color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 6px 16px rgba(var(--primary-rgb),.3)}
+.tour-next:active{transform:scale(.97)}
+
+/* 通知设置 */
+.notify-sub{display:flex;gap:8px;margin:-6px 0 10px}
+.n-opt{
+  flex:1;height:36px;border-radius:11px;background:#eef2f8;color:#5d6a7e;
+  font-size:11.5px;font-weight:600;border:1.5px solid transparent;transition:.2s;
+}
+.n-opt.on{background:var(--primary-soft);color:var(--primary);border-color:rgba(var(--primary-rgb),.5)}
+
+/* 更新弹窗 / 更新历史 */
+.up-list{margin:2px 0 18px;padding:0 0 0 2px;font-size:13px;line-height:1.85;color:#3d4a5e}
+.up-list .log-intro{margin:0 0 2px;font-size:13px;line-height:1.8;color:#3d4a5e}
+.up-list .log-cat{margin:14px 0 6px}
+.up-list .log-cat:first-child{margin-top:4px}
+.up-list .log-li{font-size:13px;line-height:1.8}
+.up-list .log-release{font-size:14px;font-weight:700;margin-bottom:2px}
+.up-list li{margin-bottom:3px}
+#upHint{font-size:12.5px;color:var(--muted);text-align:center;margin:0 0 18px;line-height:1.6}
+#updateModal .modal-card{max-height:86vh;display:flex;flex-direction:column}
+#updateModal .modal-card h3,#updateModal .modal-card .sub{text-align:center}
+#upList{overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain;padding-bottom:10px}
+#upOk{flex:0 0 auto}
+.log-card{max-height:78vh;display:flex;flex-direction:column;text-align:left}
+.log-card h3{text-align:center}
+.log-list{overflow:auto;margin:4px 0 14px;padding:0 2px 10px 0}
+.log-item{margin-bottom:18px}
+.log-item:last-child{margin-bottom:4px}
+.log-v{font-size:13.5px;font-weight:700}
+.log-date{font-size:11.5px;color:var(--muted);margin-left:6px;font-weight:400}
+.log-items{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#68758a;line-height:1.72}
+.log-head{display:flex;align-items:baseline}
+.log-release{font-size:15px;font-weight:700;margin-top:5px;letter-spacing:.2px}
+.log-intro{margin:6px 0 0;font-size:12.5px;color:#68758a;line-height:1.72}
+.log-cat{margin:13px 0 6px;font-size:12px;font-weight:700;color:#3d4a5e;letter-spacing:.3px}
+.log-cat:first-of-type{margin-top:10px}
+.log-li{display:flex;gap:6px;font-size:12.5px;color:#68758a;line-height:1.7;margin-bottom:4px}
+.log-li>span{flex:1;min-width:0}
+.log-tag{flex:0 0 auto;font-size:11px;font-weight:700;line-height:1.6;padding:1px 6px;border-radius:6px;background:rgba(31,122,255,.10);color:#1f7aff;height:fit-content;margin-top:1px}
+.log-tag.fix{background:rgba(255,138,0,.13);color:#c07a00}
+
+/* 备份提醒条 */
+.nag{
+  position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:55;
+  display:none;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;
+  background:rgba(255,255,255,.96);box-shadow:0 10px 30px rgba(20,30,50,.18);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+.nag.open{display:flex}
+body.nag-open .fab{bottom:calc(102px + env(safe-area-inset-bottom))}
+.nag span{flex:1;font-size:12.5px;color:var(--text);line-height:1.5}
+.nag button{height:34px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:600;flex:0 0 auto}
+#nagGo{background:var(--primary);color:#fff}
+#nagClose{background:#eef2f8;color:#6b7788}
+
 /* ===================== 深色模式 ===================== */
 html[data-mode="dark"]{
   --bg:#0f131a;--surface:#171d26;--text:#e6ecf5;--muted:#8d99ab;--line:#28313d;
@@ -535,6 +634,22 @@ html[data-mode="dark"]{
   color-scheme:dark;
 }
 html[data-mode="dark"] .topbar{background:rgba(15,19,26,.62)}
+html[data-mode="dark"] .welcome{background:
+  radial-gradient(120% 80% at 20% -10%, rgba(var(--primary-rgb),.26), transparent 62%),
+  radial-gradient(100% 70% at 100% 110%, rgba(var(--primary-rgb),.16), transparent 60%),
+  linear-gradient(170deg,#111722,#0b0f16)}
+html[data-mode="dark"] .wl-sub{color:#98a4b6}
+html[data-mode="dark"] .n-opt{background:#1e2632;color:#a8b4c6}
+html[data-mode="dark"] .n-opt.on{background:var(--primary-soft);color:var(--primary-2);border-color:rgba(var(--primary-rgb),.5)}
+html[data-mode="dark"] .up-list{color:#c3cddb}
+html[data-mode="dark"] .log-items,
+html[data-mode="dark"] .log-intro,
+html[data-mode="dark"] .log-li{color:#9aa7b9}
+html[data-mode="dark"] .log-cat{color:#c3cddb}
+html[data-mode="dark"] .log-tag{background:rgba(96,165,250,.16);color:#7fb0ff}
+html[data-mode="dark"] .log-tag.fix{background:rgba(251,191,36,.15);color:#f0bb5c}
+html[data-mode="dark"] .nag{background:rgba(23,29,38,.96)}
+html[data-mode="dark"] #nagClose{background:#1e2632;color:#a8b4c6}
 html[data-mode="dark"] .batch-bar{background:rgba(23,29,38,.94)}
 html[data-mode="dark"] .bb-btn{background:#1e2632;color:#a8b4c6}
 html[data-mode="dark"] .bb-btn.danger{background:#3a1c22;color:#ff8f9a}
@@ -803,16 +918,37 @@ html[data-mode="dark"] .lock-btn.on{background:rgba(var(--primary-rgb),.9);color
     <div class="theme-label">主题色</div>
     <div class="theme-row" id="themeRow"></div>
 
+    <div class="sec-title">通知</div>
+    <div class="switch-row">
+      <div>
+        <div class="t">更新提醒</div>
+        <div class="d">有新版本时提示你一次</div>
+      </div>
+      <div class="switch" id="nUpdate"></div>
+    </div>
+    <div class="notify-sub" id="nUpdateMode" hidden>
+      <button class="n-opt" data-mode="version">只提醒版本号</button>
+      <button class="n-opt" data-mode="full">提醒版本和更新内容</button>
+    </div>
+    <div class="switch-row">
+      <div>
+        <div class="t">备份提醒</div>
+        <div class="d">太久没备份时提醒导出加密备份</div>
+      </div>
+      <div class="switch" id="nBackup"></div>
+    </div>
+
     <div class="sec-title">关于</div>
     <div class="about">
       <div class="about-logo"><img class="lg lg-light" alt="Location Note"><img class="lg lg-dark" alt="Location Note"></div>
       <div class="about-main">
         <div class="about-name">Location Note</div>
-        <div class="about-ver">版本 1.0.0 · 本地离线存储</div>
+        <div class="about-ver">版本 <span id="verNum">1.0.1</span> · 本地离线存储</div>
         <div class="about-dev">Developed By Cczmmb_2425</div>
       </div>
     </div>
     <button class="btn btn-ghost" id="btnFeedback" style="margin-top:12px"><span data-ic="chat" data-size="17"></span> 反馈建议</button>
+    <button class="btn btn-ghost" id="btnChangelog" style="margin-top:10px"><span data-ic="clock" data-size="17"></span> 更新历史</button>
 
     <div class="btn-row" style="margin-top:26px">
       <button class="btn btn-danger" id="btnClearAll">清空全部数据</button>
@@ -993,6 +1129,57 @@ html[data-mode="dark"] .lock-btn.on{background:rgba(var(--primary-rgb),.9);color
       <button class="btn btn-primary" id="bcOk">应用到已选</button>
     </div>
   </div>
+</div>
+
+<!-- ============ 欢迎页 ============ -->
+<div class="welcome" id="welcome">
+  <div class="wl-logo"><img class="lg lg-light" alt="LocNote"><img class="lg lg-dark" alt="LocNote"></div>
+  <h1 class="wl-title">欢迎使用 LocNote</h1>
+  <p class="wl-sub">把每件东西放在哪里都记下来。数据只存在这台设备里，不上传、不联网。</p>
+  <button class="wl-btn" id="wlStart">看看怎么用</button>
+  <button class="wl-skip" id="wlSkip">跳过，直接开始</button>
+</div>
+
+<!-- ============ 新手教程 ============ -->
+<div class="tour" id="tour">
+  <div class="tour-spot" id="tourSpot"></div>
+  <div class="tour-tip" id="tourTip">
+    <div class="tour-arrow" id="tourArrow"></div>
+    <div class="tour-step" id="tourStep">1 / 5</div>
+    <div class="tour-title" id="tourTitle"></div>
+    <div class="tour-text" id="tourText"></div>
+    <div class="tour-acts">
+      <button class="tour-skip" id="tourSkip">跳过</button>
+      <button class="tour-next" id="tourNext">下一步</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 更新提醒 ============ -->
+<div class="modal" id="updateModal">
+  <div class="modal-card">
+    <h3 id="upTitle">LocNote 已更新</h3>
+    <p class="sub" id="upSub">本次更新</p>
+    <div class="up-list" id="upList"></div>
+    <p id="upHint" hidden>详细更新内容可在「设置 › 关于 › 更新历史」查看。</p>
+    <button class="btn btn-primary" id="upOk">知道了</button>
+  </div>
+</div>
+
+<!-- ============ 更新历史 ============ -->
+<div class="modal" id="logModal">
+  <div class="modal-card log-card">
+    <h3>更新历史</h3>
+    <div class="log-list" id="logList"></div>
+    <button class="lock-cancel" id="logClose">关闭</button>
+  </div>
+</div>
+
+<!-- ============ 备份提醒条 ============ -->
+<div class="nag" id="backupNag">
+  <span id="nagText">很久没有备份了</span>
+  <button id="nagGo">去备份</button>
+  <button id="nagClose">稍后</button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1858,13 +2045,17 @@ $('#bbLock').onclick = async ()=>{
   const list = batchList();
   if(!list.length) return;
   const allLocked = list.every(i=> isLocked(i));
-  if(!allLocked && !getLock()){
+  if(allLocked){
+    requestUnlock(()=> applyBatchLock(list, false), '验证后解除物品锁');
+    return;
+  }
+  if(!getLock()){
     openSetupModal(async ()=>{
       await applyBatchLock(list, true);
     });
     return;
   }
-  await applyBatchLock(list, !allLocked);
+  await applyBatchLock(list, true);
 };
 async function applyBatchLock(list, lock){
   try{
@@ -2247,7 +2438,7 @@ function renderLockUI(){
       const act = b.dataset.act;
       if(act === 'set') openSetupModal();
       else if(act === 'edit') requestUnlock(()=> openSetupModal(), '验证后修改密码');
-      else turnOffLockPassword();
+      else requestUnlock(()=> turnOffLockPassword(), '验证后关闭密码');
     };
   });
 }
@@ -2490,6 +2681,8 @@ async function downloadBackup(){
     a.remove();
     setTimeout(()=> URL.revokeObjectURL(a.href), 5000);
 
+    try{ localStorage.setItem(LASTBK_KEY, String(Date.now())); }catch(e){}
+    hideNag();
     toast(`已导出 ${state.items.length} 件物品的加密备份`);
   }catch(e){
     console.error(e);
@@ -2727,6 +2920,7 @@ $('#btnBackup').onclick = ()=>{
   $('#fileName').textContent = '选择后输入密钥即可恢复';
   clearKey();
   renderLockUI();
+  renderNotifyUI();
   openSheet($('#sheetSettings'));
 };
 
@@ -3085,8 +3279,8 @@ async function openExternal(url, label){
 /* ---------------- 反馈建议 ----------------
    表单做好后，把链接填到下面两个引号里即可 */
 const FEEDBACK_LINKS = {
-  new: 'https://www.doubao.com/share/base/form/shrcnZeP5miZwmvu43pCjT0Csgb',
-  query: 'https://www.doubao.com/share/base/query/shrcnGSDFcuij7Bof5sGPVGJjKF'
+  new: 'https://dcnasf5dh4ky.feishu.cn/share/base/form/shrcnZeP5miZwmvu43pCjT0Csgb',
+  query: 'https://dcnasf5dh4ky.feishu.cn/share/base/query/shrcnGSDFcuij7Bof5sGPVGJjKF'
 };
 
 $('#btnFeedback').onclick = ()=> $('#fbModal').classList.add('open');
@@ -3107,6 +3301,268 @@ async function goFeedback(kind){
 $('#fbNew').onclick = ()=> goFeedback('new');
 $('#fbQuery').onclick = ()=> goFeedback('query');
 
+/* ==================================================================
+   版本 / 更新提醒 / 首次引导 / 通知
+   ================================================================== */
+const APP_VERSION = '1.0.1';
+/* 第一个版本只写 release（显示「LocNote 正式发布」）；之后的版本写 intro 简介 +
+   groups 分类分点，每条 type 为「新增」或「修复」，渲染成「新增 xxx」「修复 xxx」。 */
+const CHANGELOG = [
+  {
+    v:'1.0.1', date:'2026-11-30',
+    intro:'这次更新以安全修复为主，补上了两处能绕过密码的漏洞，同时加入了新手引导和两类提醒。',
+    groups:[
+      { cat:'安全', items:[
+        { type:'修复', text:'批量管理可以在不输入密码的情况下，直接解除已锁物品的锁' },
+        { type:'修复', text:'设置里关闭密码无需验证即可关闭，并顺带解除所有物品锁' },
+        { type:'新增', text:'关闭密码前必须先验证，验证通过后再二次确认并说明会解除全部物品锁' }
+      ]},
+      { cat:'引导', items:[
+        { type:'新增', text:'首次打开网页时的全屏欢迎页，可以直接进入教程或跳过' },
+        { type:'新增', text:'5 步高亮新手教程，依次介绍搜索、分类、批量管理、添加物品和设置，随时可跳过' }
+      ]},
+      { cat:'提醒', items:[
+        { type:'新增', text:'版本更新提醒：更新后首次打开会弹出本次更新内容，同一版本只提示一次' },
+        { type:'新增', text:'备份提醒：超过 30 天没备份时在页面底部提示，可一键去备份或稍后再说' },
+        { type:'新增', text:'「设置 › 关于 › 更新历史」，可以回看每个版本都改了什么' }
+      ]},
+      { cat:'设置', items:[
+        { type:'新增', text:'「通知」分类，统一管理更新提醒和备份提醒' },
+        { type:'新增', text:'更新提醒支持两种力度：只提醒版本号，或提醒版本号和更新内容' },
+        { type:'新增', text:'关闭备份提醒前会再次确认，说明数据丢失的风险需自行承担' }
+      ]}
+    ]
+  },
+  { v:'1.0.0', date:'2026-11-29', release:'LocNote 正式发布', intro:'', groups:[] }
+];
+const SEEN_KEY   = 'item-locator-seen-version';
+const TOUR_KEY   = 'item-locator-tour-done';
+const NOTIFY_KEY = 'item-locator-notify';
+const LASTBK_KEY = 'item-locator-last-backup';
+const FIRST_KEY  = 'item-locator-first-open';
+const NAG_KEY    = 'item-locator-nag-at';
+
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+function getNotify(){
+  let c = null;
+  try{ c = JSON.parse(lsGet(NOTIFY_KEY) || 'null'); }catch(e){ c = null; }
+  return Object.assign({ update:true, updateMode:'full', backup:true }, c || {});
+}
+function setNotify(n){ lsSet(NOTIFY_KEY, JSON.stringify(n)); }
+
+function renderNotifyUI(){
+  const n = getNotify();
+  $('#nUpdate').classList.toggle('on', !!n.update);
+  $('#nBackup').classList.toggle('on', !!n.backup);
+  $('#nUpdateMode').hidden = !n.update;
+  document.querySelectorAll('#nUpdateMode .n-opt').forEach(b=>{
+    b.classList.toggle('on', b.dataset.mode === (n.updateMode === 'version' ? 'version' : 'full'));
+  });
+}
+$('#nUpdate').onclick = ()=>{
+  const n = getNotify(); n.update = !n.update; setNotify(n); renderNotifyUI();
+};
+$('#nBackup').onclick = async ()=>{
+  const n = getNotify();
+  if(n.backup){
+    const ok = await askConfirm({
+      title: '关闭备份提醒',
+      message: '关闭后不会再提醒你备份。\n如果设备丢失、浏览器数据被清理，物品数据将无法恢复，这个风险需要你自己承担。\n\n确定要关闭吗？',
+      okText: '仍然关闭'
+    });
+    if(!ok) return;
+    n.backup = false;
+  }else{
+    n.backup = true;
+  }
+  setNotify(n);
+  renderNotifyUI();
+  toast(n.backup ? '已开启备份提醒' : '已关闭备份提醒');
+};
+$('#nUpdateMode').addEventListener('click', e=>{
+  const b = e.target.closest('.n-opt');
+  if(!b) return;
+  const n = getNotify(); n.updateMode = b.dataset.mode; setNotify(n); renderNotifyUI();
+});
+
+/* ---------------- 更新弹窗 ---------------- */
+function logGroupsHTML(cur){
+  return (cur.groups || []).map(g=> `
+    <div class="log-cat">${esc(g.cat)}</div>
+    ${g.items.map(it=> `<div class="log-li"><b class="log-tag${it.type === '修复' ? ' fix' : ''}">${esc(it.type)}</b><span>${esc(it.text)}</span></div>`).join('')}
+  `).join('');
+}
+function renderUpdateModal(){
+  const n = getNotify();
+  const cur = CHANGELOG.find(c=> c.v === APP_VERSION) || { v:APP_VERSION, date:'', intro:'', groups:[] };
+  const full = n.updateMode !== 'version';
+  $('#upTitle').textContent = `LocNote 已更新至 v${APP_VERSION}`;
+  $('#upSub').textContent = full ? `本次更新（${cur.date}）` : '本次更新包含若干改进';
+  $('#upList').innerHTML = full
+    ? (cur.release
+        ? `<div class="log-release">${esc(cur.release)}</div>`
+        : (cur.intro ? `<p class="log-intro">${esc(cur.intro)}</p>` : '') + logGroupsHTML(cur))
+    : '';
+  $('#upList').hidden = !full;
+  $('#upHint').hidden = full;
+  $('#updateModal').classList.add('open');
+}
+let IS_FIRST_RUN = false;
+function maybeShowUpdate(){
+  if(IS_FIRST_RUN){ lsSet(SEEN_KEY, APP_VERSION); return false; }
+  if(lsGet(SEEN_KEY) === APP_VERSION) return false;
+  const cur = CHANGELOG.find(c=> c.v === APP_VERSION);
+  if(cur && cur.release){ lsSet(SEEN_KEY, APP_VERSION); return false; }
+  if(getNotify().update){
+    renderUpdateModal();
+    return true;
+  }
+  lsSet(SEEN_KEY, APP_VERSION);
+  return false;
+}
+$('#upOk').onclick = ()=>{
+  lsSet(SEEN_KEY, APP_VERSION);
+  $('#updateModal').classList.remove('open');
+};
+$('#updateModal').addEventListener('click', e=>{
+  if(e.target.id === 'updateModal'){ lsSet(SEEN_KEY, APP_VERSION); $('#updateModal').classList.remove('open'); }
+});
+
+/* ---------------- 更新历史 ---------------- */
+function renderChangelog(){
+  $('#logList').innerHTML = CHANGELOG.map(c=> `
+    <div class="log-item">
+      <div class="log-head"><span class="log-v">v${c.v}</span><span class="log-date">${c.date}</span></div>
+      ${c.release
+        ? `<div class="log-release">${esc(c.release)}</div>`
+        : (c.intro ? `<p class="log-intro">${esc(c.intro)}</p>` : '') + logGroupsHTML(c)}
+    </div>`).join('');
+}
+$('#btnChangelog').onclick = ()=>{ renderChangelog(); $('#logModal').classList.add('open'); };
+$('#logClose').onclick = ()=> $('#logModal').classList.remove('open');
+$('#logModal').addEventListener('click', e=>{ if(e.target.id === 'logModal') $('#logModal').classList.remove('open'); });
+
+/* ---------------- 首次引导 ---------------- */
+const TOUR_STEPS = [
+  { sel:'#search', title:'搜索物品', text:'输入名称、位置或备注都能搜；也支持拼音和首字母，比如输入 qcys 就能找到「汽车钥匙」。' },
+  { sel:'#catChips', title:'分类筛选', text:'点分类快速过滤物品。分类可以在新增物品时自定义，比如「厨房」「露营」。' },
+  { sel:'#btnBatch', title:'批量管理', text:'点这个清单图标进入多选模式，一次给多件物品加锁、改分类或删除。' },
+  { sel:'#btnAdd', title:'添加物品', text:'点右下角「＋」记下名称、位置和照片；户外装备还能顺手记录 GPS 坐标。' },
+  { sel:'#btnBackup', title:'设置', text:'密码、加密备份、主题色、深色模式都在这里。数据不离开这台设备。' }
+];
+let tourIdx = 0;
+
+function finishTour(){
+  $('#tour').classList.remove('open');
+  lsSet(TOUR_KEY, '1');
+  setTimeout(()=> maybeShowUpdate(), 320);
+  setTimeout(backupNagCheck, 1600);
+}
+function layoutTour(){
+  const st = TOUR_STEPS[tourIdx];
+  const el = document.querySelector(st.sel);
+  const tip = $('#tourTip');
+  if(!el){ nextTour(); return; }
+  const pre = el.getBoundingClientRect();
+  if(!pre.width && !pre.height){ nextTour(); return; }
+  const r = el.getBoundingClientRect();
+  const pad = 8;
+  const spot = $('#tourSpot');
+  spot.style.left = (r.left - pad) + 'px';
+  spot.style.top = (r.top - pad) + 'px';
+  spot.style.width = (r.width + pad * 2) + 'px';
+  spot.style.height = (r.height + pad * 2) + 'px';
+
+  $('#tourStep').textContent = (tourIdx + 1) + ' / ' + TOUR_STEPS.length;
+  $('#tourTitle').textContent = st.title;
+  $('#tourText').textContent = st.text;
+  $('#tourNext').textContent = tourIdx === TOUR_STEPS.length - 1 ? '开始使用' : '下一步';
+
+  tip.style.visibility = 'hidden';
+  tip.style.left = '0px'; tip.style.top = '0px';
+  const tw = Math.min(290, window.innerWidth - 32);
+  const th = tip.offsetHeight || 150;
+  let left = Math.min(Math.max(12, r.left + r.width / 2 - tw / 2), window.innerWidth - tw - 12);
+  const below = r.bottom + 18;
+  let top, arrowSide;
+  if(below + th + 12 <= window.innerHeight){
+    top = below; arrowSide = 'top';
+  }else{
+    top = Math.max(12, r.top - th - 18); arrowSide = 'bottom';
+  }
+  tip.style.left = left + 'px';
+  tip.style.top = top + 'px';
+  tip.style.visibility = '';
+
+  const arrow = $('#tourArrow');
+  const ar = Math.max(18, Math.min(tw - 30, r.left + r.width / 2 - left - 7));
+  arrow.style.left = ar + 'px';
+  if(arrowSide === 'top'){ arrow.style.top = '-6px'; arrow.style.bottom = 'auto'; }
+  else{ arrow.style.bottom = '-6px'; arrow.style.top = 'auto'; }
+}
+function showTourStep(i){
+  tourIdx = Math.max(0, Math.min(i, TOUR_STEPS.length - 1));
+  const el = document.querySelector(TOUR_STEPS[tourIdx].sel);
+  if(el) el.scrollIntoView({ block:'center', behavior:'smooth' });
+  setTimeout(layoutTour, 260);
+}
+function nextTour(){
+  if(tourIdx >= TOUR_STEPS.length - 1){ finishTour(); return; }
+  showTourStep(tourIdx + 1);
+}
+$('#tourNext').onclick = nextTour;
+$('#tourSkip').onclick = finishTour;
+
+$('#wlStart').onclick = ()=>{
+  $('#welcome').classList.remove('open');
+  $('#tour').classList.add('open');
+  showTourStep(0);
+};
+$('#wlSkip').onclick = ()=>{
+  $('#welcome').classList.remove('open');
+  lsSet(TOUR_KEY, '1');
+  setTimeout(()=> maybeShowUpdate(), 300);
+  setTimeout(backupNagCheck, 1600);
+};
+
+function startupFlow(){
+  lsSet('item-locator-version', APP_VERSION);
+  IS_FIRST_RUN = !lsGet(FIRST_KEY);
+  if(IS_FIRST_RUN) lsSet(FIRST_KEY, String(Date.now()));
+  if(lsGet(TOUR_KEY) === '1'){
+    maybeShowUpdate();
+  }else{
+    $('#welcome').classList.add('open');
+  }
+  setTimeout(backupNagCheck, 1200);
+}
+
+/* ---------------- 备份提醒 ---------------- */
+function backupNagCheck(){
+  if(!getNotify().backup) return;
+  if(!state.items.length) return;
+  if($('#welcome').classList.contains('open') || $('#tour').classList.contains('open')) return;
+  const DAY = 86400000;
+  const now = Date.now();
+  const first = Number(lsGet(FIRST_KEY)) || now;
+  const last = Number(lsGet(LASTBK_KEY)) || 0;
+  const nagAt = Number(lsGet(NAG_KEY)) || 0;
+  const base = last || first;
+  if(now - base < 30 * DAY) return;
+  if(now - nagAt < 3 * DAY) return;
+  $('#nagText').textContent = last
+    ? `距上次备份已经 ${Math.floor((now - last) / DAY)} 天，建议导出一份`
+    : '还没有导出过备份，换机或误清数据就找不回来了';
+  $('#backupNag').classList.add('open');
+  document.body.classList.add('nag-open');
+  lsSet(NAG_KEY, String(now));
+}
+function hideNag(){ $('#backupNag').classList.remove('open'); document.body.classList.remove('nag-open'); }
+$('#nagGo').onclick = ()=>{ hideNag(); $('#btnBackup').click(); };
+$('#nagClose').onclick = hideNag;
+
 /* ---------------- 启动 ---------------- */
 async function reload(){
   try{
@@ -3126,7 +3582,9 @@ async function reload(){
   await reload();
   renderLockUI();
   renderGeo();
+  renderNotifyUI();
   syncKeyboard();
+  startupFlow();
 })();
 </script>
 </body>
