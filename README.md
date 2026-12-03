@@ -6,7 +6,7 @@
 
 ## 🔗 在线体验
 
-- 稳定版短链：http://locnote.35n.me
+- 短链（推荐）：http://locnote.35n.me
 - 稳定版（GitHub Pages）：https://cczmmb2425.github.io/LocNote/
 - Beta 预览版：https://devfile.vip/preview/d3wy9rya
 
