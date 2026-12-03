@@ -6,8 +6,8 @@
 
 ## 🔗 在线体验
 
+- 稳定版短链：http://locnote.35n.me
 - 稳定版（GitHub Pages）：https://cczmmb2425.github.io/LocNote/
-- 短链接：https://5ml.cn/locnote
 - Beta 预览版：https://devfile.vip/preview/d3wy9rya
 
 ## 📱 界面预览
