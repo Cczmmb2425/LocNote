@@ -1196,6 +1196,11 @@ body.perf #settingsBody .set-page.active{animation:none}
 #fontRow .n-opt{height:38px;background:var(--bg);border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--text)}
 #fontRow .n-opt.on{background:rgba(var(--primary-rgb),.14);border-color:rgba(var(--primary-rgb),.45);color:var(--primary);font-weight:700}
 #fontRow .n-opt:last-child:nth-child(odd){grid-column:1 / -1}
+#fontRow{row-gap:17px}
+#fontRow .n-opt{position:relative;overflow:visible}
+.fp-bar{position:absolute;left:7px;right:7px;bottom:-7px;height:3px;border-radius:3px;background:rgba(var(--primary-rgb),.16);display:none}
+.fp-bar.on{display:block}
+.fp-bar>b{display:block;height:100%;width:0;border-radius:3px;background:var(--primary);transition:width .18s linear}
 .font-name{font-size:11.5px;color:var(--muted);margin:8px 2px 0}
 .fs-wrap{margin-top:10px}
 #fontSizeRange{
@@ -1539,7 +1544,7 @@ html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal
         <button class="btn btn-ghost" id="btnFontUpload" style="margin-top:10px">上传自定义字体</button>
         <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" hidden>
         <p class="font-name" id="fontName">当前：跟随系统</p>
-        <p class="x-hint">默认跟随系统字体，打开最快、页面也最轻。选其他字体时按钮上会显示下载进度，下好之后存在本机；离线又没下载过会提示检查网络。</p>
+        <p class="x-hint">默认跟随系统字体，打开最快、页面也最轻。选其他字体时，按钮下方会出现主题色进度条，下好之后存在本机；离线又没下载过会提示检查网络。</p>
       </div>
       <div class="set-item" data-key="字体大小 ziti daxiao zihao zh 字号 wenzi 显示大小">
         <div class="theme-label">字体大小</div>
@@ -1728,7 +1733,7 @@ html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal
       </div>
       <div class="set-item" data-key="分享 fenxiang fx 给朋友 geipengyou 推荐 tuijian">
         <button class="btn btn-ghost" id="btnShare"><span data-ic="share" data-size="17"></span> 分享给朋友</button>
-        <p class="x-hint">通过系统分享把 LocNote 发给朋友</p>
+        <p class="x-hint">把一段带链接的推荐文案复制到剪贴板，粘贴给朋友即可</p>
       </div>
       <div class="set-item" data-key="新手引导 xinshou yindao xsyd 教程 jiaocheng 重新查看 chongxin chakan 使用说明 shiyong">
         <button class="btn btn-ghost" id="btnTour"><span data-ic="map" data-size="17"></span> 重新查看新手引导</button>
@@ -4779,13 +4784,24 @@ function fontBtn(id){ return document.querySelector('#fontRow [data-font="' + id
 function setFontProgress(id, pct){
   const b = fontBtn(id);
   if(!b) return;
+  let bar = b.querySelector('.fp-bar');
+  if(!bar){
+    bar = document.createElement('i');
+    bar.className = 'fp-bar';
+    bar.innerHTML = '<b></b>';
+    b.appendChild(bar);
+  }
+  const fill = bar.firstChild;
   if(pct >= 100){
     b.removeAttribute('data-busy');
-    b.textContent = FONT_LABELS[id] || id;
+    bar.classList.remove('on');
+    fill.style.width = '0%';
     return;
   }
   b.dataset.busy = '1';
-  b.textContent = '下载中 ' + Math.max(1, Math.min(99, Math.round(pct))) + '%';
+  const v = Math.max(2, Math.min(99, Math.round(pct)));
+  bar.classList.add('on');
+  fill.style.width = v + '%';
 }
 
 $('#fontRow').addEventListener('click', async e=>{
@@ -4943,19 +4959,31 @@ async function initFonts(){
 
 /* ---------------- 关于：开源仓库 / 分享 / 隐私跳转 ---------------- */
 $('#btnRepo').addEventListener('click', ()=> openExternal('https://github.com/Cczmmb2425/LocNote', '开源仓库'));
-const SHARE_TEXT = 'LocNote —— 一个只存在你自己手机里的「物品定位」小工具。\n记下东西放在哪，找不到时搜一下就知道；数据全部本地保存，不上传、不需要账号。\n下载：https://cczmmb2425.github.io/LocNote/';
+const SHARE_TEXT = [
+  '📍 LocNote · 位置记录',
+  '「东西放哪了？」不用再翻箱倒柜 🔍',
+  '📦 拍照 + 记位置，找东西搜一下就知道',
+  '🔐 单件可加锁，数据只留本机，不上传、不要账号',
+  '立即体验👉 https://cczmmb2425.github.io/LocNote/'
+].join('\n');
 $('#btnShare').addEventListener('click', async ()=>{
-  const data = { title:'LocNote · 位置记录', text: SHARE_TEXT, url:'https://cczmmb2425.github.io/LocNote/' };
-  try{
-    if(navigator.share){ await navigator.share(data); return; }
-  }catch(e){
-    if(e && (e.name === 'AbortError')) return;
-  }
   try{
     await navigator.clipboard.writeText(SHARE_TEXT);
     toast('分享文案已复制，粘贴给朋友就行');
   }catch(e){
-    toast('当前环境不支持系统分享');
+    /* 老浏览器/非安全上下文兜底 */
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = SHARE_TEXT;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      toast(ok ? '分享文案已复制，粘贴给朋友就行' : '复制失败，请手动长按复制');
+    }catch(err){
+      toast('复制失败，请手动长按复制');
+    }
   }
 });
 $('#btnToAISettings').addEventListener('click', ()=> setNav('ai'));
@@ -5099,17 +5127,21 @@ const APP_VERSION = '1.0.7';
 const CHANGELOG = [
   {
     v:'1.0.7', date:'2026-12-05', beta:false,
-    intro:'这一版把设置也做成能备份的文件，启动和字体加载更快更稳；同时 Beta 通道正式下线，以后只有正式版一条线。',
+    intro:'这一版优化了启动与字体加载，补齐设置备份和分享细节，并下线 Beta 通道。',
     groups:[
       { cat:'备份与设置', items:[
-        { type:'新增', text:'导出设置备份：设置 › 安全与数据 里可以导出主题、字体、字号、轻快模式、悬浮按钮位置、小N助手开关这些个性化配置，存成一个 JSON 文件，换机或重装后照着调；物品数据、备份密钥和物品锁密码不在里面，不会跟着文件走' },
-        { type:'优化', text:'导入备份时，输入恢复密钥原来只能一位一位敲 25 格，现在弹窗里加了「从剪贴板粘贴密钥」，复制过来点一下就自动填好，位数不完整的还会提示' }
+        { type:'新增', text:'导出设置备份：设置-安全与数据可导出主题、字体、字号、开关等个性化配置，不含物品与密码' },
+        { type:'优化', text:'导入备份：输入恢复密钥时支持从剪贴板粘贴' }
       ]},
       { cat:'启动与字体', items:[
-        { type:'优化', text:'启动时会先把选中的字体真正加载完才允许操作，加载页写明正在准备哪一步、字体下到百分之几；字体样式表会缓存到本机，第二次打开从两秒多降到零点几秒，断网时先用系统字体打开并提示检查网络' }
+        { type:'优化', text:'启动速度与字体加载逻辑：字体下载时在选项下方显示主题色进度条' }
+      ]},
+      { cat:'分享与二维码', items:[
+        { type:'优化', text:'分享给朋友：改为直接复制文案到剪贴板，文案更简洁并加入 emoji' },
+        { type:'优化', text:'物品二维码：按当前打开的网址生成，扫码回到同一个站点' }
       ]},
       { cat:'版本机制', items:[
-        { type:'删除', text:'删掉了 Beta 通道机制：不再有 Stable / Beta 双通道、加入 Beta 的提示与版本切换、顶部测试版风险条和左下角版本角标；设置里与 Beta 相关的入口一并移除，二维码统一指向正式版地址' }
+        { type:'删除', text:'Beta 版机制' }
       ]}
     ]
   },
@@ -6304,7 +6336,14 @@ function x5openTrash(){ x5renderTrash(); openSheet($('#sheetTrash')); }
 
 /* ---------------- 二维码 ---------------- */
 function qrBaseUrl(){
-  /* 二维码里写的是「分发地址」，不写当前打开位置，统一指向 GitHub Pages */
+  /* 同一个 HTML 可能挂在多个站点：按当前打开的网址生成，扫码回到同一个网站 */
+  try{
+    const u = new URL(location.href);
+    if(u.protocol === 'file:') return HOME_URL;
+    u.hash = '';
+    u.search = '';
+    return u.href;
+  }catch(e){}
   return HOME_URL;
 }
 function x5qrText(it){
