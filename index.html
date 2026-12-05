@@ -77,63 +77,8 @@ html[data-mode="dark"] .logo .lg-dark,html[data-mode="dark"] .about-logo .lg-dar
 .env-warn b{font-weight:700}
 
 
-/* ===================== Beta 通道 ===================== */
-.beta-pill{
-  height:27px;padding:0 10px;margin-right:2px;border-radius:999px;flex:0 0 auto;
-  background:var(--primary-soft);color:var(--primary);font-size:11.5px;font-weight:700;
-  border:1.5px solid rgba(var(--primary-rgb),.26);letter-spacing:.2px;transition:.18s;
-}
-.beta-pill.on{background:var(--primary);color:#fff;border-color:transparent}
-.beta-banner{
-  display:none;margin:2px 0 12px;padding:13px 14px;border-radius:16px;
-  background:linear-gradient(180deg,rgba(var(--primary-rgb),.09),rgba(var(--primary-rgb),.035));
-  border:1px solid rgba(var(--primary-rgb),.2);
-}
-.beta-banner.show{display:block;animation:betaIn .34s cubic-bezier(.22,.9,.3,1)}
-@keyframes betaIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.bb-head{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:#22304a}
-.bb-dot{width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px rgba(var(--primary-rgb),.15)}
-.bb-tag{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--primary);background:rgba(var(--primary-rgb),.12);padding:2px 7px;border-radius:7px}
-.bb-text{margin:7px 0 11px;font-size:12px;line-height:1.68;color:#5c6a80}
+
 .bb-acts{display:flex;align-items:center;gap:8px}
-.bb-p{height:32px;padding:0 15px;border-radius:10px;background:var(--primary);color:#fff;font-size:12.5px;font-weight:600}
-.bb-p:active{transform:scale(.97)}
-.bb-s{height:32px;padding:0 13px;border-radius:10px;background:#eef2f8;color:#5d6a7e;font-size:12.5px;font-weight:600}
-.bb-t{margin-left:auto;font-size:11.5px;color:#8d99ab;padding:7px 2px}
-.beta-risk{display:none;position:sticky;top:var(--topbar-h,64px);z-index:19;margin:0 0 12px;padding:11px 13px;border-radius:14px;background:#fff4e6;border:1px solid #ffd9ad}
-.beta-risk.show{display:block;animation:betaIn .34s cubic-bezier(.22,.9,.3,1)}
-.br-top{display:flex;gap:8px;align-items:flex-start}
-.br-tag{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.6px;color:#8a4d00;background:#ffdca8;border-radius:6px;padding:2px 6px;margin-top:1px}
-.br-txt{font-size:12px;line-height:1.62;color:#8a5a12}
-.br-acts{display:flex;gap:8px;margin-top:9px}
-.br-btn{height:29px;padding:0 11px;border-radius:9px;background:#fff;border:1px solid #f0c790;color:#8a5a12;font-size:11.5px;font-weight:600}
-.br-btn.pri{background:#f59e0b;border-color:#f59e0b;color:#fff}
-.br-btn:active{transform:scale(.97)}
-.env-badge{
-  position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:16;
-  display:flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;
-  background:rgba(255,255,255,.86);border:1px solid rgba(20,30,50,.1);color:#7a8798;
-  font-size:10px;font-weight:700;letter-spacing:.4px;-webkit-backdrop-filter:blur(8px);
-}
-.env-badge i{width:6px;height:6px;border-radius:50%;background:#28c76f;display:block}
-body.env-beta .env-badge{color:#9a5a00;border-color:rgba(245,158,11,.35);background:rgba(255,248,236,.9)}
-body.env-beta .env-badge i{background:#f59e0b}
-body.batch-on .env-badge,
-body.nag-open .env-badge{display:none}
-body.hide-beta-note .beta-risk,
-body.hide-beta-note .env-badge{display:none!important}
-.beta-box{margin-top:12px;padding:14px;border-radius:16px;background:#f6f9fe;border:1px solid #e5edf9}
-.bx-head{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:600;color:#3d4a5e}
-.bx-cur{font-size:11.5px;font-weight:700;color:var(--primary);background:rgba(var(--primary-rgb),.12);padding:3px 9px;border-radius:8px}
-.bx-cmp{margin:10px 0 2px}
-.bx-row{display:flex;gap:8px;font-size:11.5px;color:#6b788c;line-height:1.65;padding:3px 0}
-.bx-row b{flex:0 0 54px;color:#22304a;font-size:11.5px}
-.bx-note{margin:8px 0 0;font-size:11px;line-height:1.66;color:#93a0b2}
-.bx-acts{display:flex;gap:8px;margin-top:11px}
-.bx-acts .btn{height:37px;font-size:12.5px;flex:1}
-.bx-flash{animation:bxFlash 1.25s ease}
-@keyframes bxFlash{0%{box-shadow:0 0 0 0 rgba(var(--primary-rgb),0)}35%{box-shadow:0 0 0 5px rgba(var(--primary-rgb),.16)}100%{box-shadow:0 0 0 0 rgba(var(--primary-rgb),0)}}
-.bx-link{display:block;font-size:11.5px;color:var(--primary);margin-top:11px;text-align:left;font-weight:600}
 .sec-title.flash{border-radius:8px;animation:flashBg 1.7s ease}
 @keyframes flashBg{0%{background:rgba(var(--primary-rgb),.18)}70%{background:rgba(var(--primary-rgb),.10)}100%{background:transparent}}
 
@@ -634,7 +579,7 @@ html[data-mode="dark"] .logo,html[data-mode="dark"] .about-logo{box-shadow:0 6px
 .lock-panel-d{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
 .lock-panel-n{font-size:11.5px;color:var(--primary);margin-top:7px;font-weight:500}
 .mini-btn.ghost{height:36px;padding:0 14px;border-radius:11px;background:#f3f6fb;color:#4a5668;font-size:13px;font-weight:500}
-.lock-btn{right:60px;font-size:15px}
+.lock-btn{right:62px;font-size:15px}
 .lock-btn.on{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(var(--primary-rgb),.3)}
 .lock-btn.on:active{background:var(--primary-3)}
 .tag.locktag{background:#eef4ff;color:#3b62a8}
@@ -814,6 +759,8 @@ html[data-mode="dark"] .log-beta{background:#3a2a13;color:#f0bb5c}
 .log-tag{flex:0 0 auto;font-size:11px;font-weight:700;line-height:1.6;padding:1px 6px;border-radius:6px;background:rgba(31,122,255,.10);color:#1f7aff;height:fit-content;margin-top:1px}
 .log-tag.fix{background:rgba(255,138,0,.13);color:#c07a00}
 .log-tag.adj{background:rgba(90,110,140,.13);color:#5a6e8c}
+.log-tag.opt{background:rgba(90,110,140,.13);color:#5a6e8c}
+.log-tag.del{background:rgba(220,80,90,.12);color:#c0454f}
 
 /* 备份提醒条 */
 .nag{
@@ -851,6 +798,8 @@ html[data-mode="dark"] .log-cat{color:#c3cddb}
 html[data-mode="dark"] .log-tag{background:rgba(96,165,250,.16);color:#7fb0ff}
 html[data-mode="dark"] .log-tag.fix{background:rgba(251,191,36,.15);color:#f0bb5c}
 html[data-mode="dark"] .log-tag.adj{background:rgba(148,163,184,.16);color:#b6c3d6}
+html[data-mode="dark"] .log-tag.opt{background:rgba(148,163,184,.16);color:#b6c3d6}
+html[data-mode="dark"] .log-tag.del{background:rgba(230,120,130,.16);color:#e88f97}
 html[data-mode="dark"] .nag{background:rgba(23,29,38,.96)}
 html[data-mode="dark"] #nagClose{background:#1e2632;color:#a8b4c6}
 html[data-mode="dark"] .batch-bar{background:rgba(23,29,38,.94)}
@@ -899,8 +848,6 @@ html[data-mode="dark"] .warn-note{background:#2a2113;color:#d8ab6a}
 html[data-mode="dark"] .danger-note{background:#2c1720;color:#ec8a99}
 html[data-mode="dark"] .env-warn{background:#2a2113;border-color:#4a3a1e;color:#d8ab6a}
 
-/* Beta 通道（深色） */
-
 /* 智能 / 图标（深色） */
 html[data-mode="dark"] .ai-banner-in{background:#1b2432}
 html[data-mode="dark"] .ai-banner-h{color:#e6edf7}
@@ -920,22 +867,10 @@ html[data-mode="dark"] .dr-cat{background:rgba(38,48,62,.9);color:#c2cddd}
 html[data-mode="dark"] .ai-quick button{background:rgba(38,48,62,.9);color:#c2cddd}
 html[data-mode="dark"] .ai-input{background:#1a2432;border-color:#26374a;color:#e6edf7}
 html[data-mode="dark"] .ai-input-row{border-top-color:rgba(255,255,255,.07)}
-html[data-mode="dark"] .beta-banner{background:linear-gradient(180deg,rgba(var(--primary-rgb),.14),rgba(var(--primary-rgb),.05));border-color:rgba(var(--primary-rgb),.26)}
 html[data-mode="dark"] .bb-head{color:#e6edf7}
 html[data-mode="dark"] .bb-text{color:#9aa7b9}
 html[data-mode="dark"] .bb-t{color:#8b98aa}
 html[data-mode="dark"] .bb-s{background:rgba(38,48,62,.9);color:#c2cddd}
-html[data-mode="dark"] .beta-risk{background:#2a2113;border-color:#4a3a1e}
-html[data-mode="dark"] .br-tag{background:#4a3a1e;color:#f0c184}
-html[data-mode="dark"] .br-txt{color:#d8ab6a}
-html[data-mode="dark"] .br-btn{background:#332916;border-color:#4d3b1c;color:#e0b978}
-html[data-mode="dark"] .br-btn.pri{background:#f59e0b;border-color:#f59e0b;color:#2a1c00}
-html[data-mode="dark"] .env-badge{background:rgba(24,31,42,.86);border-color:rgba(255,255,255,.08);color:#8d9aad}
-html[data-mode="dark"] .beta-box{background:#182231;border-color:#26374a}
-html[data-mode="dark"] .bx-head{color:#c9d4e2}
-html[data-mode="dark"] .bx-row{color:#93a2b6}
-html[data-mode="dark"] .bx-row b{color:#dfe7f1}
-html[data-mode="dark"] .bx-note{color:#7d8b9e}
 
 html[data-mode="dark"] .back-btn,html[data-mode="dark"] .edit-btn{background:rgba(35,45,58,.92);color:#c9d4e2}
 html[data-mode="dark"] .grabber{background:#39434f}
@@ -1003,7 +938,6 @@ body.kb-focus .modal .modal-card{
 .chip,
 .bb-p,
 .bb-s,
-.br-btn,
 .bb-btn,
 .d-move,
 .geo-btn,
@@ -1245,13 +1179,12 @@ html[data-mode="dark"] .lrow .lt{background:linear-gradient(140deg,#1a2230,#141b
 .fm-row .fm-s{font-size:11.5px;color:var(--muted)}
 .site-sign{margin-top:auto;padding:26px 0 96px;text-align:center;font-size:11.5px;color:var(--muted);opacity:.6;letter-spacing:.4px}
 /* 1) 全局药丸：按钮、输入框统一大圆角；纯图标按钮为正圆 */
-.btn,.mini-btn,.geo-btn,.cat-chip,.n-opt,.ai-tab,.ai-quick button,.x-mini,.x-btn,.x-chip,.dr-cat,.dr-create,.af-create,.ai-del,.lock-btn,.bx-link,.seg button,.bb-p,.bb-s,.br-btn,.notify-sub .n-opt,.emoji-tab,.icon-btn,.beta-pill{border-radius:999px}
+.btn,.mini-btn,.geo-btn,.cat-chip,.n-opt,.ai-tab,.ai-quick button,.x-mini,.x-btn,.x-chip,.dr-cat,.dr-create,.af-create,.ai-del,.lock-btn,.seg button,.bb-p,.bb-s,.notify-sub .n-opt,.emoji-tab,.icon-btn{border-radius:999px}
 .input,.textarea,select.input,input[type="date"].input{border-radius:999px}
 textarea.input,.textarea{border-radius:22px}
 .icon-btn,.back-btn,.edit-btn,.ai-send,.more-btn,.clear-btn,.s-clr{width:42px;height:42px;padding:0;border-radius:50%}
 .back-btn,.edit-btn{width:38px;height:38px;border-radius:50%}
 .ai-send{width:40px;height:40px;border-radius:50%}
-.lock-btn{width:56px;height:56px;border-radius:50%}
 .cat-chip{border-radius:999px}
 /* 2) 设置子页过渡 */
 #settingsBody .set-page{display:none}
@@ -1286,11 +1219,14 @@ body.perf #settingsBody .set-page.active{animation:none}
 .link-row .lr-t{flex:1;font-size:14px}
 .link-row .lr-ar{color:#a9b4c4}
 /* 5) 启动加载遮罩 */
-#bootMask{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);transition:opacity .3s}
+#bootMask{position:fixed;inset:0;z-index:9999;display:flex;touch-action:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);transition:opacity .3s}
 #bootMask.gone{opacity:0;pointer-events:none}
 .boot-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(var(--primary-rgb),.18);border-top-color:var(--primary);animation:bootSpin .8s linear infinite}
 @keyframes bootSpin{to{transform:rotate(360deg)}}
 .boot-t{font-size:13.5px;color:var(--muted);letter-spacing:.4px}
+.boot-sub{font-size:12px;color:var(--muted);opacity:.72;margin-top:-6px;letter-spacing:.3px;max-width:80vw;text-align:center}
+.boot-bar{width:132px;height:3px;border-radius:2px;background:rgba(var(--primary-rgb),.14);overflow:hidden}
+.boot-bar>i{display:block;height:100%;width:0%;border-radius:2px;background:var(--primary);transition:width .25s}
 body.perf .boot-spin{animation-duration:1.4s}
 /* 6) 字号四档 */
 html[data-fs="s"] .app,html[data-fs="s"] .sheet-body,html[data-fs="s"] .modal-card{zoom:.94}
@@ -1298,7 +1234,7 @@ html[data-fs="m"] .app,html[data-fs="m"] .sheet-body,html[data-fs="m"] .modal-ca
 html[data-fs="l"] .app,html[data-fs="l"] .sheet-body,html[data-fs="l"] .modal-card{zoom:1.08}
 html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal-card{zoom:1.16}
 
-@media(max-width:365px){ .top-acts{gap:6px}.icon-btn{width:34px;height:34px}.beta-pill{padding:0 10px;font-size:11.5px} .badge{font-size:9.5px;padding:2px 6px} }
+@media(max-width:365px){ .top-acts{gap:6px}.icon-btn{width:34px;height:34px}.badge{font-size:9.5px;padding:2px 6px} }
 </style>
 <script>
 /* 首屏先定深色，避免闪白 */
@@ -1315,7 +1251,9 @@ html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal
 
 <div id="bootMask">
   <div class="boot-spin"></div>
-  <div class="boot-t">加载中，请坐和放宽</div>
+  <div class="boot-t" id="bootTitle">加载中，请坐和放宽</div>
+  <div class="boot-sub" id="bootSub">正在启动 LocNote…</div>
+  <div class="boot-bar"><i id="bootBar"></i></div>
 </div>
 
 <div class="app">
@@ -1342,15 +1280,6 @@ html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal
   <div class="env-warn" id="envWarn"></div>
 
   
-  <div class="beta-risk" id="betaRisk">
-    <div class="br-top"><span class="br-tag">BETA</span><span class="br-txt">测试版 · 可能有 Bug，不建议存放重要数据，请经常备份</span></div>
-    <div class="br-acts">
-      <button class="br-btn pri" id="brBackup">去备份</button>
-      <button class="br-btn" id="brStable">返回正式版</button>
-      <button class="br-btn" id="brIssue">提交反馈</button>
-    </div>
-  </div>
-
   <div class="ai-banner" id="aiBanner" hidden>
     <div class="ai-banner-in">
       <div class="ai-banner-h"><span class="sp">✨</span>小N助手<span class="tagx">智能</span></div>
@@ -1390,8 +1319,6 @@ html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal
     <button class="bb-btn danger" id="bbDel"><span data-ic="trash" data-size="15"></span>删除</button>
   </div>
 </div>
-
-<div class="env-badge" id="envBadge"><i></i>Stable</div>
 
 <button class="fab ai-fab" id="btnAI" aria-label="小N助手">✨</button>
 <button class="fab" id="btnAdd" aria-label="新增物品"><span data-ic="plus" data-size="26"></span></button>
@@ -1552,7 +1479,7 @@ html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal
         </button>
         <button class="sn-row" data-goto="about">
           <span class="sn-ic"><span data-ic="box" data-size="17"></span></span>
-          <span class="sn-b"><b>关于与更新</b><i>版本 · 通道 · 引导 · 更新历史</i></span>
+          <span class="sn-b"><b>关于与更新</b><i>版本 · 引导 · 更新历史</i></span>
           <span class="sn-ar">›</span>
         </button>
       </div>
@@ -1647,6 +1574,8 @@ html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal
         <button class="btn btn-ghost" style="margin-top:10px" id="btnChooseFile">选择备份文件恢复</button>
         <p id="fileName" style="font-size:12px;color:#9aa6b8;text-align:center;margin:8px 0 0">选择后输入密钥即可恢复</p>
         <input type="file" id="importFile" accept=".locbackup,text/plain,application/octet-stream" hidden>
+        <button class="btn btn-ghost" style="margin-top:10px" id="btnExportCfg">导出设置备份</button>
+        <p class="x-hint">只导出主题、字体、字号、开关这些偏好，不含物品和密码，换机后对照着调一遍</p>
       </div>
       <div class="set-item" data-key="备份模式 beifen moshi bfms 增量 zengliang zl 全量 quanliang ql 合并 hebing hb">
         <div class="switch-row">
@@ -1730,12 +1659,6 @@ html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal
           <div class="switch" id="aiHintSwitch"></div>
         </div>
       </div>
-      <div class="set-item" data-key="Beta 常驻提示 yincang changzhu tishi ycbeta btsh 顶部风险 fengxian 角标 jiaobiao">
-        <div class="switch-row">
-          <div><div class="t">隐藏版本角标</div><div class="d">隐藏左下角的版本环境角标（Stable / Beta）</div></div>
-          <div class="switch" id="betaNoteSwitch"></div>
-        </div>
-      </div>
     </div>
 
     <!-- 功能 -->
@@ -1792,7 +1715,7 @@ html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal
           <div class="about-logo"><img class="lg lg-light" alt="Location Note"><img class="lg lg-dark" alt="Location Note"></div>
           <div class="about-main">
             <div class="about-name">Location Note</div>
-            <div class="about-ver">版本 <span id="verNum">1.0.6</span> · 本地离线存储</div>
+            <div class="about-ver">版本 <span id="verNum">1.0.7</span> · 本地离线存储</div>
             <div class="about-dev">Developed By Cczmmb_2425</div>
           </div>
         </div>
@@ -1806,18 +1729,6 @@ html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal
       <div class="set-item" data-key="分享 fenxiang fx 给朋友 geipengyou 推荐 tuijian">
         <button class="btn btn-ghost" id="btnShare"><span data-ic="share" data-size="17"></span> 分享给朋友</button>
         <p class="x-hint">通过系统分享把 LocNote 发给朋友</p>
-      </div>
-      <div class="set-item" data-key="版本通道 banben tongdao bbtd Beta 正式版 zhengshiban 切换 qiehuan">
-        <div class="beta-box" id="betaBox">
-          <div class="bx-head"><span>版本通道</span><span class="bx-cur" id="bxCur">Stable</span></div>
-          <div class="bx-cmp">
-            <div class="bx-row"><b>Stable</b><span>稳定优先，经过验证后才更新</span></div>
-            <div class="bx-row"><b>Beta</b><span>新功能先上，更新更快，可能不稳定</span></div>
-          </div>
-          <p class="bx-note">Beta 为测试通道：功能可能随时调整，出现问题时数据不保证能恢复，试用前请先导出备份。</p>
-          <div class="bx-acts" id="bxActs"></div>
-          <button class="bx-link" id="btnIssue">提交反馈（GitHub）</button>
-        </div>
       </div>
       <div class="set-item" data-key="新手引导 xinshou yindao xsyd 教程 jiaocheng 重新查看 chongxin chakan 使用说明 shiyong">
         <button class="btn btn-ghost" id="btnTour"><span data-ic="map" data-size="17"></span> 重新查看新手引导</button>
@@ -2140,7 +2051,8 @@ html[data-fs="xl"] .app,html[data-fs="xl"] .sheet-body,html[data-fs="xl"] .modal
     <p class="sub" id="restoreFile">—</p>
 
     <div class="krow" id="keyRow"></div>
-    <p style="font-size:11px;color:#aab3c2;text-align:center;margin:4px 0 16px">共 25 位，只使用 2-9 与部分字母</p>
+    <p style="font-size:11px;color:#aab3c2;text-align:center;margin:4px 0 10px">共 25 位，只使用 2-9 与部分字母</p>
+    <button class="btn btn-ghost" id="btnPasteKey" style="margin-bottom:14px"><span data-ic="checks" data-size="16"></span> 从剪贴板粘贴密钥</button>
 
     <button class="btn btn-primary" id="btnRestore" disabled>恢复备份</button>
     <button class="lock-cancel" id="restoreCancel">取消</button>
@@ -3945,6 +3857,56 @@ $('#keyModal').addEventListener('click', e=>{
 });
 $('#btnGenKey').onclick = openKeyModal;
 
+/* ---- 导出设置备份：只带偏好，不带物品和密码 ---- */
+const CFG_KEYS = [
+  'item-locator-theme','item-locator-mode','item-locator-layout','item-locator-font','item-locator-fontsize',
+  'item-locator-perf','item-locator-fab-side','item-locator-lab','item-locator-ai','item-locator-ai-hint',
+  'item-locator-notify','item-locator-bkmode'
+];
+$('#btnExportCfg').onclick = ()=>{
+  try{
+    const settings = {};
+    CFG_KEYS.forEach(k=>{ if(!k) return; const v = lsGet(k); if(v !== '' && v != null) settings[k] = v; });
+    const d = new Date();
+    const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}`;
+    const pack = { app:'LocNote', kind:'settings', version:APP_VERSION, exportedAt:d.toISOString(), settings };
+    const blob = new Blob([JSON.stringify(pack, null, 2)], { type:'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `LocNote设置备份_${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=> URL.revokeObjectURL(a.href), 5000);
+    toast(`已导出 ${Object.keys(settings).length} 项设置`);
+  }catch(e){
+    toast('导出失败：' + (e && e.message ? e.message : '未知错误'));
+  }
+};
+
+/* ---- 密钥输入：从剪贴板粘贴 ---- */
+$('#btnPasteKey').onclick = async ()=>{
+  let txt = '';
+  try{
+    if(navigator.clipboard && navigator.clipboard.readText){
+      txt = await navigator.clipboard.readText();
+    }else{
+      throw new Error('no api');
+    }
+  }catch(e){
+    toast('读不到剪贴板，请长按输入格手动粘贴');
+    return;
+  }
+  const clean = String(txt || '').toUpperCase().split('').filter(c=> KEY_CHARS.includes(c)).join('');
+  if(!clean){
+    toast('剪贴板里没有可用的密钥');
+    return;
+  }
+  clearKey();
+  fillKey(clean, 0);
+  toast(clean.length >= KEY_LEN ? '已粘贴密钥' : '已粘贴，位数还不完整');
+};
+
 /* ==================================================================
    恢复密钥输入格：一行 25 格，只有下划线
    ================================================================== */
@@ -4508,10 +4470,9 @@ if(tcInp){
   tcInp.addEventListener('change', ()=> toast('已应用自定义颜色'));
 }
 
-/* ---------------- 外观与交互：流畅度 / 悬浮按钮 / Beta 提示 ---------------- */
+/* ---------------- 外观与交互：流畅度 / 悬浮按钮 ---------------- */
 const PERF_KEY      = 'item-locator-perf';
 const FAB_SIDE_KEY  = 'item-locator-fab-side';
-const BETA_NOTE_KEY = 'item-locator-beta-note';
 
 function currentPerf(){ return lsGet(PERF_KEY) === 'perf' ? 'perf' : 'anim'; }
 function renderPerfUI(){
@@ -4543,18 +4504,6 @@ $('#fabSideRow').addEventListener('click', e=>{
   toast(b.dataset.side === 'left' ? '加号已靠左' : '加号已靠右');
 });
 
-function betaNoteHidden(){ return lsGet(BETA_NOTE_KEY) === '0'; }
-function applyBetaNote(){
-  document.body.classList.toggle('hide-beta-note', betaNoteHidden());
-  const sw = $('#betaNoteSwitch');
-  if(sw) sw.classList.toggle('on', betaNoteHidden());
-}
-$('#betaNoteSwitch').onclick = ()=>{
-  const next = !betaNoteHidden();
-  lsSet(BETA_NOTE_KEY, next ? '0' : '1');
-  applyBetaNote();
-  toast(next ? '已隐藏版本角标' : '已显示版本角标');
-};
 
 /* ---------------- 字体与字号 ---------------- */
 const FONT_KEY = 'item-locator-font';
@@ -4699,10 +4648,35 @@ function fontsSettled(ms){
     tick();
   });
 }
-function loadCssFont(id, def, onP){
+function absCssUrls(css, base){
+  return String(css).replace(/url\(\s*(['"]?)([^)'"]+)\1\s*\)/g, (m, q, u)=>{
+    if(/^(https?:|data:|blob:)/i.test(u)) return m;
+    try{ return 'url("' + new URL(u, base).href + '")'; }catch(e){ return m; }
+  });
+}
+function loadCssFont(id, def, onP, opt){
   return (async ()=>{
+    const ck = 'css4:' + id;
+    let cached = null;
+    try{ cached = await kvGet(ck); }catch(e){}
+    if(cached && cached.byteLength){
+      /* 第二次打开直接用缓存里的样式表，不再等网络 */
+      onP && onP(55);
+      const st = document.createElement('style');
+      st.dataset.fontcss = id;
+      st.textContent = new TextDecoder().decode(cached);
+      document.head.appendChild(st);
+      (fontLinks[id] = fontLinks[id] || []).push(st);
+      fontState[id] = true;
+      onP && onP(85);
+      await fontsSettled(opt && opt.fast ? 400 : 1800);
+      onP && onP(100);
+      return true;
+    }
     const hit = await fetchTextProgress(def.css, ()=> onP && onP(45));
     onP && onP(60);
+    const fixed = absCssUrls(hit.text, hit.url);
+    try{ await kvSet(ck, new TextEncoder().encode(fixed).buffer); }catch(e){}
     await new Promise(res=>{
       const l = document.createElement('link');
       l.rel = 'stylesheet';
@@ -4714,18 +4688,18 @@ function loadCssFont(id, def, onP){
     });
     fontState[id] = true;
     onP && onP(80);
-    await fontsSettled(2600);
+    await fontsSettled(opt && opt.fast ? 900 : 2600);
     onP && onP(100);
     return true;
   })();
 }
-async function ensureWebFont(id, onP){
+async function ensureWebFont(id, onP, opt){
   if(fontState[id]){ onP && onP(100); return true; }
   if(fontPending[id]) return fontPending[id];
   const def = FONT_WEB[id];
   if(!def) return false;
   const job = (async ()=>{
-    if(def.css) return loadCssFont(id, def, onP);
+    if(def.css) return loadCssFont(id, def, onP, opt);
     const files = def.files;
     let done = 0;
     let anyDownloaded = false;
@@ -4767,6 +4741,7 @@ async function deleteFont(id){
     if(def.files){
       for(const f of def.files){ try{ await kvDel(def.cache + ':' + f.weight); }catch(e){} }
     }
+    try{ await kvDel('css4:' + id); }catch(e){}
     fontState[id] = false;
     delete fontPending[id];
     if(currentFont() === id) applyFont('system');
@@ -5118,10 +5093,26 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
 /* ==================================================================
    版本 / 更新提醒 / 首次引导 / 通知
    ================================================================== */
-const APP_VERSION = '1.0.6';
+const APP_VERSION = '1.0.7';
 /* 第一个版本只写 release（显示「LocNote 正式发布」）；之后的版本写 intro 简介 +
    groups 分类分点，每条 type 为「新增」「调整」或「修复」：新增写加了什么，调整写原样+为什么改，修复写原来错在哪。 */
 const CHANGELOG = [
+  {
+    v:'1.0.7', date:'2026-12-05', beta:false,
+    intro:'这一版把设置也做成能备份的文件，启动和字体加载更快更稳；同时 Beta 通道正式下线，以后只有正式版一条线。',
+    groups:[
+      { cat:'备份与设置', items:[
+        { type:'新增', text:'导出设置备份：设置 › 安全与数据 里可以导出主题、字体、字号、轻快模式、悬浮按钮位置、小N助手开关这些个性化配置，存成一个 JSON 文件，换机或重装后照着调；物品数据、备份密钥和物品锁密码不在里面，不会跟着文件走' },
+        { type:'优化', text:'导入备份时，输入恢复密钥原来只能一位一位敲 25 格，现在弹窗里加了「从剪贴板粘贴密钥」，复制过来点一下就自动填好，位数不完整的还会提示' }
+      ]},
+      { cat:'启动与字体', items:[
+        { type:'优化', text:'启动时会先把选中的字体真正加载完才允许操作，加载页写明正在准备哪一步、字体下到百分之几；字体样式表会缓存到本机，第二次打开从两秒多降到零点几秒，断网时先用系统字体打开并提示检查网络' }
+      ]},
+      { cat:'版本机制', items:[
+        { type:'删除', text:'删掉了 Beta 通道机制：不再有 Stable / Beta 双通道、加入 Beta 的提示与版本切换、顶部测试版风险条和左下角版本角标；设置里与 Beta 相关的入口一并移除，二维码统一指向正式版地址' }
+      ]}
+    ]
+  },
   {
     v:'1.0.6', date:'2026-12-03', beta:false,
     intro:'久等了！\nLocNote v1.0.6 正式版 今日正式推出🥳！',
@@ -5143,7 +5134,9 @@ const CHANGELOG = [
       ]},
       { cat:'安全与隐私', items:[
         { type:'新增', text:'设置里新增「安全与隐私」页：说明数据全部留在本机，底部「相关设置」可以直接跳到小N助手' },
-        { type:'修复', text:'物品锁存在绕过路径：手势解锁、详情里的锁按钮、批量删除、回收站彻底删除、到期提醒打开详情，原来都能跳过密码，现在全部强制验证；加锁物品在盘点、回收站和卡片备注里也不再显示位置与备注' }
+        { type:'修复', text:'物品锁存在绕过路径：手势解锁、详情里的锁按钮、批量删除、回收站彻底删除、到期提醒打开详情，原来都能跳过密码，现在全部强制验证；加锁物品在盘点、回收站和卡片备注里也不再显示位置与备注' },
+        { type:'修复', text:'详情页右上角的锁按钮被写成了 56px，比旁边的编辑按钮大一圈，改回和编辑按钮一样的 38px' },
+        { type:'修复', text:'详情里点套装关联的另一件物品会直接切过去，加锁的那件也不验证密码，现在会先要求验证' }
       ]},
       { cat:'关于与分享', items:[
         { type:'新增', text:'关于页加上开源仓库地址和开源协议（MIT），代码公开可查' },
@@ -5156,7 +5149,8 @@ const CHANGELOG = [
         { type:'调整', text:'物品二维码原来写的是当前打开地址，换个入口打开就变了；改成按通道固定，正式版写 GitHub Pages 地址，Beta 写预览地址' }
       ]},
       { cat:'启动', items:[
-        { type:'新增', text:'打开时如果还在加载资源，会显示「加载中，请坐和放宽」，加载完自动消失' }
+        { type:'新增', text:'打开时如果还在加载资源，会显示「加载中，请坐和放宽」，加载完自动消失' },
+        { type:'调整', text:'打开时会把选中的字体真正加载完才放人进来，加载期间页面不可操作，下面会写明正在准备哪一步、字体下到百分之几；字体加载失败会提示检查网络并先用系统字体打开' }
       ]}
     ]
   },
@@ -5331,7 +5325,7 @@ $('#nUpdateMode').addEventListener('click', e=>{
 function logGroupsHTML(cur){
   return (cur.groups || []).map(g=> `
     <div class="log-cat">${esc(g.cat)}</div>
-    ${g.items.map(it=> `<div class="log-li"><b class="log-tag${it.type === '修复' ? ' fix' : (it.type === '调整' ? ' adj' : '')}">${esc(it.type)}</b><span>${esc(it.text)}</span></div>`).join('')}
+    ${g.items.map(it=> `<div class="log-li"><b class="log-tag${it.type === '修复' ? ' fix' : (it.type === '调整' ? ' adj' : (it.type === '优化' ? ' opt' : (it.type === '删除' ? ' del' : '')))}">${esc(it.type)}</b><span>${esc(it.text)}</span></div>`).join('')}
   `).join('');
 }
 function renderUpdateModal(){
@@ -5409,7 +5403,6 @@ function finishTour(){
   $('#tour').classList.remove('open');
   lsSet(TOUR_KEY, '1');
   setTimeout(()=> maybeShowUpdate(), 320);
-  setTimeout(maybeBetaBanner, 520);
   setTimeout(backupNagCheck, 1600);
 }
 function layoutTour(){
@@ -5476,7 +5469,6 @@ $('#wlSkip').onclick = ()=>{
   $('#welcome').classList.remove('open');
   lsSet(TOUR_KEY, '1');
   setTimeout(()=> maybeShowUpdate(), 300);
-  setTimeout(maybeBetaBanner, 500);
   setTimeout(backupNagCheck, 1600);
 };
 
@@ -5517,112 +5509,11 @@ $('#nagGo').onclick = ()=>{ hideNag(); $('#btnBackup').click(); };
 $('#nagClose').onclick = hideNag;
 
 
-/* ===================== Beta 通道 ===================== */
-const HOST = (location.hostname || '').toLowerCase();
-/* Beta 专用构建：不论部署在哪个域名，都按 Beta 通道运行 */
-const IS_BETA = false;
-const STABLE_URL = 'https://cczmmb2425.github.io/LocNote/';
-const BETA_URL   = 'https://devfile.vip/preview/d3wy9rya';
-const BETA_LS    = 'item-locator-beta';
-const BETA_CK    = 'ln_beta';
+/* 分发地址：二维码里固定写这个，不随打开入口变化 */
+const HOME_URL = 'https://cczmmb2425.github.io/LocNote/';
 
-function cookieGet(name){
-  try{
-    const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-    return m ? decodeURIComponent(m[1]) : '';
-  }catch(e){ return ''; }
-}
-function cookieSet(name, val, days){
-  try{
-    const exp = new Date(Date.now() + days * 864e5).toUTCString();
-    document.cookie = name + '=' + encodeURIComponent(val) + '; expires=' + exp + '; path=/; SameSite=Lax';
-  }catch(e){}
-}
-function getBetaChoice(){
-  const c = cookieGet(BETA_CK);
-  if(c === 'join' || c === 'decline') return c;
-  const l = lsGet(BETA_LS);
-  return (l === 'join' || l === 'decline') ? l : '';
-}
-function setBetaChoice(v){
-  cookieSet(BETA_CK, v, 365);
-  lsSet(BETA_LS, v);
-  syncBetaUI();
-}
-function betaIssueUrl(){
-  const body = [
-    '### 问题描述',
-    '<!-- 简单说一下你遇到了什么 -->',
-    '',
-    '### 复现步骤',
-    '1. ',
-    '2. ',
-    '',
-    '### 环境信息（自动填充，请勿删除）',
-    '- 版本：v' + APP_VERSION,
-    '- 通道：' + (IS_BETA ? 'Beta' : 'Stable'),
-    '- 页面：' + location.href,
-    '- UA：' + navigator.userAgent,
-    '- 存储模式：' + (typeof storageMode === 'string' ? storageMode : 'unknown'),
-    '- 屏幕：' + innerWidth + 'x' + innerHeight + ' @' + (window.devicePixelRatio || 1) + 'x',
-    '- 时间：' + new Date().toISOString()
-  ].join('\n');
-  return 'https://github.com/cczmmb2425/LocNote/issues/new'
-    + '?title=' + encodeURIComponent('[v' + APP_VERSION + '] ')
-    + '&body=' + encodeURIComponent(body);
-}
-function openBetaBox(){
-  $('#btnBackup').click();
-  setTimeout(()=>{
-    const el = $('#betaBox');
-    if(!el) return;
-    el.scrollIntoView({ block:'center', behavior:'smooth' });
-    el.classList.add('bx-flash');
-    setTimeout(()=> el.classList.remove('bx-flash'), 1300);
-  }, 460);
-}
-function goBackupSection(){
-  $('#btnBackup').click();
-  setTimeout(()=>{
-    const el = $('#secBackup');
-    if(!el) return;
-    el.scrollIntoView({ block:'center', behavior:'smooth' });
-    el.classList.add('flash');
-    setTimeout(()=> el.classList.remove('flash'), 1800);
-  }, 460);
-}
-function syncBetaUI(){
-  const ch = getBetaChoice();
-  const cur = $('#bxCur');
-  if(cur) cur.textContent = IS_BETA ? 'Beta 通道' : (ch === 'join' ? '已加入 Beta' : 'Stable 通道');
-
-  const acts = $('#bxActs');
-  if(!acts) return;
-  if(IS_BETA){
-    acts.innerHTML = '<button class="btn btn-primary" id="bxStable">返回正式版</button>';
-    $('#bxStable').onclick = ()=> openExternal(STABLE_URL, '正式版');
-  }else if(ch === 'join'){
-    acts.innerHTML = '<button class="btn btn-primary" id="bxBeta">打开 Beta 版</button><button class="btn btn-ghost" id="bxQuit">退出 Beta</button>';
-    $('#bxBeta').onclick = ()=> openExternal(BETA_URL, 'LocNote Beta');
-    $('#bxQuit').onclick = ()=>{ setBetaChoice(''); toast('已退出 Beta 计划'); };
-  }else{
-    acts.innerHTML = '<button class="btn btn-primary" id="bxJoin">加入 Beta</button>';
-    $('#bxJoin').onclick = async ()=>{
-      const ok = await askConfirm({
-        title:'加入 Beta 测试',
-        message:'Beta 是新功能先上的测试通道：更新更快，但可能不稳定，出现问题时数据不保证能恢复。建议先导出备份再试用。',
-        okText:'已知晓，继续',
-        danger:false
-      });
-      if(!ok) return;
-      setBetaChoice('join');
-      openExternal(BETA_URL, 'LocNote Beta');
-    };
-  }
-}
-function maybeBetaBanner(){}
-function initBetaUI(){
-  document.body.classList.toggle('env-beta', IS_BETA);
+/* 顶栏是 sticky 的，把实际高度写进 CSS 变量，供吸顶元素使用 */
+function initTopbarHeight(){
   const syncTop = ()=>{
     const h = document.querySelector('.topbar');
     if(h) document.documentElement.style.setProperty('--topbar-h', h.offsetHeight + 'px');
@@ -5630,15 +5521,7 @@ function initBetaUI(){
   syncTop();
   window.addEventListener('resize', syncTop);
   setTimeout(syncTop, 300);
-  const badge = $('#envBadge');
-  if(badge){ badge.innerHTML = '<i></i>' + (IS_BETA ? 'Beta' : 'Stable'); badge.onclick = openBetaBox; }
-  if(IS_BETA) $('#betaRisk').classList.add('show');
-  syncBetaUI();
 }
-$('#brBackup').onclick = goBackupSection;
-$('#brStable').onclick = ()=> openExternal(STABLE_URL, '正式版');
-$('#brIssue').onclick = ()=> openExternal(betaIssueUrl(), '提交反馈');
-$('#btnIssue').onclick = ()=> openExternal(betaIssueUrl(), '提交反馈');
 
 
 /* ===================== 自定义图标 ===================== */
@@ -5687,7 +5570,7 @@ $('#emojiGrid').addEventListener('click', e=>{
 });
 $('#emojiAuto').onclick = ()=>{ state.draftIcon = ''; renderIconBtn(); closeIconSheet(); };
 
-/* ===================== 小N助手（Beta，本地运行） ===================== */
+/* ===================== 小N助手（本地运行） ===================== */
 const AI_KEY = 'item-locator-ai';
 const AI_HINT_KEY = 'item-locator-ai-hint';
 let aiMsgs = [];
@@ -5708,7 +5591,7 @@ function syncAIUI(){
   syncAISetUI();
   const banner = $('#aiBanner');
   if(banner){
-    const show = !on && aiHintWanted() && IS_BETA;
+    const show = !on && aiHintWanted();
     banner.hidden = !show;
   }
 }
@@ -6421,9 +6304,8 @@ function x5openTrash(){ x5renderTrash(); openSheet($('#sheetTrash')); }
 
 /* ---------------- 二维码 ---------------- */
 function qrBaseUrl(){
-  /* 二维码里写的是「分发地址」，不写当前打开位置：正式版指向 GitHub Pages，Beta 指向预览地址 */
-  const host = (location.hostname || '').toLowerCase();
-  return host.indexOf('devfile.vip') >= 0 ? 'https://devfile.vip/preview/d3wy9rya' : 'https://cczmmb2425.github.io/LocNote/';
+  /* 二维码里写的是「分发地址」，不写当前打开位置，统一指向 GitHub Pages */
+  return HOME_URL;
 }
 function x5qrText(it){
   const base = qrBaseUrl();
@@ -6722,7 +6604,13 @@ function x5bindDetail(item){
     const mate = e.target.closest('[data-mate]');
     if(mate){
       const it = x5live().find(i=> String(i.id) === String(mate.dataset.mate));
-      if(it){ renderDetail(it); state.detailId = it.id; }
+      if(!it) return;
+      if(isLocked(it)){
+        requestUnlock(()=>{ state.detailId = it.id; renderDetail(it); }, '查看「' + it.name + '」');
+      }else{
+        state.detailId = it.id;
+        renderDetail(it);
+      }
       return;
     }
     const b = e.target.closest('[data-x5]');
@@ -7158,27 +7046,77 @@ async function reload(){
   renderAll();
 }
 
+/* 启动时把选中的字体真正加载完再放人进来 */
+async function bootFonts(){
+  const id = currentFont();
+  const label = FONT_LABELS[id] || '字体';
+  if(id === 'system' || !FONT_STACKS[id]) return true;
+  if(id === 'custom'){
+    bootStep('正在载入自定义字体…', 35);
+    await loadCustomFont().catch(()=>{});
+    paintFont(customFontReady ? 'custom' : 'system');
+    bootStep(customFontReady ? '正在应用自定义字体…' : '自定义字体不可用，改用系统字体', customFontReady ? 85 : 100);
+    return true;
+  }
+  const def = FONT_WEB[id];
+  if(!def) return true;
+  bootStep('正在准备字体：' + label, 12);
+  await ensureWebFont(id, p=> bootStep('正在准备字体：' + label + ' ' + Math.round(p) + '%', 12 + p * 0.7), { fast:true });
+  try{
+    await Promise.race([
+      document.fonts.load('400 16px "' + def.fam + '"', '物品位置设置关于更新安全隐私小助手'),
+      new Promise(r=> setTimeout(r, 2500))
+    ]);
+  }catch(e){}
+  await Promise.race([document.fonts.ready, new Promise(r=> setTimeout(r, 1200))]);
+  bootStep('正在应用字体：' + label, 92);
+  paintFont(id);
+  return true;
+}
+
 (async function init(){
+  bootStep('正在读取本地数据…', 6);
   applyMode(currentMode());
   buildKeyRow();
   await storageInit();
   await reload();
+  bootStep('正在准备界面…', 18);
   renderLockUI();
   renderGeo();
   renderNotifyUI();
   applyPerf(currentPerf());
   applyFabSide(currentFabSide());
-  applyBetaNote();
   applyFontSize(currentFontSize());
-  await Promise.race([initFonts().catch(()=>{}), new Promise(r=> setTimeout(r, 1200))]);
+  bootStep('正在准备字体…', 24);
+  let fontBootFailed = false;
+  try{
+    await Promise.race([
+      bootFonts(),
+      new Promise((_, rej)=> setTimeout(()=> rej(new Error('font-timeout')), 7000))
+    ]);
+  }catch(e){
+    fontBootFailed = true;
+    try{ paintFont('system'); }catch(err){}
+    bootStep('字体还在下载，先用系统字体打开', 100);
+    /* 后台继续下，好了再换过来，不阻塞使用 */
+    ensureWebFont(currentFont(), null, { fast:true })
+      .then(f=>{ if(f) paintFont(currentFont()); })
+      .catch(()=>{ try{ toast('无法加载所选字体，请检查网络设置'); }catch(err){} });
+  }
   syncKeyboard();
-  initBetaUI();
+  initTopbarHeight();
   syncAIUI();
   startupFlow();
   try{ x5init(); }catch(e){ console.warn('[x5init]', e); }
+  bootStep('准备就绪', 100);
   hidBootMask();
 })();
 let bootGone = false;
+function bootStep(text, pct){
+  const s = document.getElementById('bootSub'), b = document.getElementById('bootBar');
+  if(s && text) s.textContent = text;
+  if(b && typeof pct === 'number') b.style.width = Math.max(2, Math.min(100, pct)) + '%';
+}
 function hidBootMask(){
   if(bootGone) return;
   bootGone = true;
@@ -7187,8 +7125,8 @@ function hidBootMask(){
   m.classList.add('gone');
   setTimeout(()=>{ if(m.parentNode) m.parentNode.removeChild(m); }, 360);
 }
-/* 兜底：万一初始化异常卡住，最多 4 秒也要放人进来 */
-setTimeout(hidBootMask, 4000);
+/* 兜底：万一初始化异常卡住，最多 15 秒也要放人进来，并退回系统字体 */
+setTimeout(()=>{ if(!bootGone){ try{ paintFont('system'); }catch(e){} hidBootMask(); } }, 15000);
 </script>
 </body>
 </html>
