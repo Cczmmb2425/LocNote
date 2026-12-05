@@ -8,7 +8,6 @@
 
 - 短链（推荐）：http://locnote.35n.me
 - 稳定版（GitHub Pages）：https://cczmmb2425.github.io/LocNote/
-- Beta 预览版：https://devfile.vip/preview/d3wy9rya
 
 ## 📱 界面预览
 
@@ -35,14 +34,15 @@
 - 物品录入、照片上传、GPS 位置记录
 - 多分类：家居 / 工具 / 证件 / 数码 / 衣物 / 药品 / 其他，支持自定义分类
 - 单件物品独立密码锁 + 全局密码锁
-- 加密备份、密钥导入恢复
+- 加密备份、密钥导入恢复，导入时可从剪贴板粘贴密钥
+- 导出设置备份：主题、字体、字号、各类开关打包成 JSON 带走，不含物品与密码
 - 批量加锁 / 改分类 / 删除，位置历史记录可追踪物品移动轨迹
 - 拼音搜索快速检索
 - 浅色 / 深色双模式、7 种主题色自由切换
+- 字体与字号个性化：跟随系统 / Inter + 苹方 / 思源黑体 / OPPO Sans / MiSans / HarmonyOS Sans，可按需下载后本地缓存
 - 首次打开新手引导（5 步高亮教程，可随时跳过）
 - 版本更新提醒，「设置 › 关于 › 更新历史」可回看各版本改动
 - 长期未备份提醒，通知设置统一管理更新与备份提醒
-- 内置 Stable / Beta 通道入口，可切换体验预览版
 
 ## 📌 使用说明
 
@@ -53,11 +53,7 @@
 
 ## 💬 反馈与建议
 
-遇到 Bug 或有功能想法，欢迎通过以下任一渠道提交：
-
-- 📝 [新增反馈（飞书表单）](https://dcnasf5dh4ky.feishu.cn/share/base/form/shrcnZeP5miZwmvu43pCjT0Csgb)
-- 🔎 [查询反馈进度（飞书多维表格）](https://dcnasf5dh4ky.feishu.cn/share/base/query/shrcnGSDFcuij7Bof5sGPVGJjKF)
-- 也可以在本仓库 [Issues](https://github.com/Cczmmb2425/LocNote/issues) 中选择对应模板提交。
+遇到 Bug 或有功能想法，欢迎在 [Issues](https://github.com/Cczmmb2425/LocNote/issues) 里提一条。
 
 ## ⚠️ 说明
 
