@@ -5186,7 +5186,7 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
 const APP_VERSION = '1.0.9';
 /* 安装包下载地址（网页版关于页 + 更新提醒里的入口都走这里） */
 const APK_DOWNLOAD_URL = 'https://pan.quark.cn/s/2002764d8599';
-const APK_RELEASE_URL = APK_DOWNLOAD_URL;
+const APK_RELEASE_URL = 'https://github.com/Cczmmb2425/LocNote/releases/tag/v1.0.9';
 /* 当前设备端：安卓壳里带 LocNoteNative 桥就是 Android，其余算 Web */
 const IS_ANDROID = (function(){
   try{ return !!(window.LocNoteNative && window.LocNoteNative.platform && window.LocNoteNative.platform() === 'android'); }
@@ -5472,7 +5472,7 @@ function logGroupsHTML(cur){
 }
 function apkEntryHTML(){
   if(IS_ANDROID) return '';
-  return `<a class="up-apk" href="${APK_DOWNLOAD_URL}" target="_blank" rel="noopener">
+  return `<a class="up-apk" href="${APK_RELEASE_URL}" target="_blank" rel="noopener">
     <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3.2c0-.6.6-1 1.1-.7l12.3 8.5c.5.3.5 1.1 0 1.4L7.1 20.9c-.5.3-1.1 0-1.1-.7V3.2Z"/></svg></span>
     <span class="tx"><b>Android 可安装版已发布</b><em>点击前往下载最新安装包</em></span>
     <span class="ar">›</span>
