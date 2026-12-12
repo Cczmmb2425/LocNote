@@ -46,10 +46,11 @@ img{display:block}
 /* ===================== 顶部 ===================== */
 .topbar{
   position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-  padding:calc(6px + env(safe-area-inset-top)) 12px 8px;margin:0 -16px;
-  background:rgba(238,242,248,.96);
-  -webkit-backdrop-filter:saturate(180%) blur(18px);
-  backdrop-filter:saturate(180%) blur(18px);
+  padding:calc(4px + var(--sa-top,env(safe-area-inset-top))) 12px 8px;margin:0 -16px;
+  background:rgba(240,244,249,.62);
+  -webkit-backdrop-filter:saturate(200%) blur(22px);
+  backdrop-filter:saturate(200%) blur(22px);
+  box-shadow:0 1px 0 rgba(120,140,170,.10);
 }
 .brand{display:flex;align-items:center;gap:11px}
 .logo{
@@ -789,7 +790,7 @@ html[data-mode="dark"]{
   --shadow:0 8px 28px rgba(0,0,0,.5);--shadow-s:0 3px 12px rgba(0,0,0,.4);
   color-scheme:dark;
 }
-html[data-mode="dark"] .topbar{background:rgba(15,19,26,.94)}
+html[data-mode="dark"] .topbar{background:rgba(13,17,24,.58);box-shadow:0 1px 0 rgba(255,255,255,.05)}
 html[data-mode="dark"] .welcome{background:
   radial-gradient(120% 80% at 20% -10%, rgba(var(--primary-rgb),.26), transparent 62%),
   radial-gradient(100% 70% at 100% 110%, rgba(var(--primary-rgb),.16), transparent 60%),
@@ -1270,6 +1271,9 @@ html[data-mode="dark"] .log-hl{background:rgba(var(--primary-rgb),.14);color:#c3
 </style>
 <script>
 /* 首屏先定深色，避免闪白 */
+try{
+  if(/MicroMessenger/i.test(navigator.userAgent)) document.documentElement.style.setProperty('--sa-top','0px');
+}catch(e){}
 (function(){
   try{
     var m = localStorage.getItem('item-locator-mode');
