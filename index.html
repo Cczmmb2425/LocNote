@@ -46,7 +46,7 @@ img{display:block}
 /* ===================== 顶部 ===================== */
 .topbar{
   position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-  padding:calc(4px + var(--sa-top,env(safe-area-inset-top))) 12px 8px;margin:0 -16px;
+  padding:4px 12px 8px;margin:0 -16px;
   background:rgba(240,244,249,.62);
   -webkit-backdrop-filter:saturate(200%) blur(22px);
   backdrop-filter:saturate(200%) blur(22px);
@@ -1271,9 +1271,6 @@ html[data-mode="dark"] .log-hl{background:rgba(var(--primary-rgb),.14);color:#c3
 </style>
 <script>
 /* 首屏先定深色，避免闪白 */
-try{
-  if(/MicroMessenger/i.test(navigator.userAgent)) document.documentElement.style.setProperty('--sa-top','0px');
-}catch(e){}
 (function(){
   try{
     var m = localStorage.getItem('item-locator-mode');
@@ -5210,6 +5207,8 @@ const CHANGELOG = [
       { type:'优化', text:'调整设置分类，安全与隐私并入关于与更新' },
       { type:'优化', text:'优化扫一扫界面：取景框改为圆角，新增手电筒开关，去掉来回移动的扫描线' },
       { type:'优化', text:'提升安卓端输入体验：高处的输入框不再整页上移，只有会被键盘挡住的才抬升' },
+      { type:'优化', text:'调整顶部标题栏为半透明磨砂，滚动时内容从下方透出' },
+      { type:'修复', text:'修复浏览器与微信内打开时顶栏上方多出一条空白的问题' },
       { type:'修复', text:'修复恢复密钥无法粘贴的问题，在第一个输入格用输入法粘贴即可自动填满' },
       { type:'其他', text:'下线密钥窗口自带的粘贴按钮，改为输入格下方的小字提示' }
     ]
