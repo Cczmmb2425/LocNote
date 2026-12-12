@@ -5209,6 +5209,7 @@ const CHANGELOG = [
       { type:'优化', text:'提升安卓端输入体验：高处的输入框不再整页上移，只有会被键盘挡住的才抬升' },
       { type:'优化', text:'调整顶部标题栏为半透明磨砂，滚动时内容从下方透出' },
       { type:'修复', text:'修复浏览器与微信内打开时顶栏上方多出一条空白的问题' },
+      { type:'修复', text:'修复扫描 LocNote 物品码时识别不灵敏、有时没有反应的问题' },
       { type:'修复', text:'修复恢复密钥无法粘贴的问题，在第一个输入格用输入法粘贴即可自动填满' },
       { type:'其他', text:'下线密钥窗口自带的粘贴按钮，改为输入格下方的小字提示' }
     ]
@@ -5564,6 +5565,7 @@ async function startScan(){
   }
   scanPaused = false;
   scanBadUntil = 0;
+  scanStart = 0;
   $('#scanModal').classList.add('open');
   scanTipText('正在打开摄像头…');
   try{
@@ -5617,24 +5619,45 @@ function stopScan(){
   if(v) v.srcObject = null;
   $('#scanModal').classList.remove('open');
 }
+let scanStart = 0;
 function scanFrame(ts){
   scanRaf = requestAnimationFrame(scanFrame);
   if(scanPaused || !scanStream) return;
-  if(ts - scanLast < 180) return;
+  if(!scanStart) scanStart = ts;
+  if(ts - scanLast < 120) return;
   scanLast = ts;
   const v = $('#scanVideo');
   if(!v || v.readyState < 2 || !v.videoWidth) return;
+  let hit = null;
   try{
-    const w = 420;
-    const h = Math.max(1, Math.round(w * v.videoHeight / v.videoWidth));
+    /* 取画面中间的正方形原始区域，不整帧缩小，二维码像素更实 */
+    const vw = v.videoWidth, vh = v.videoHeight;
+    const crop = Math.round(Math.min(vw, vh) * 0.92);
+    const sx = Math.round((vw - crop) / 2), sy = Math.round((vh - crop) / 2);
+    const size = Math.min(720, Math.max(360, crop));
     if(!scanCanvas) scanCanvas = document.createElement('canvas');
-    if(scanCanvas.width !== w || scanCanvas.height !== h){ scanCanvas.width = w; scanCanvas.height = h; }
+    if(scanCanvas.width !== size || scanCanvas.height !== size){
+      scanCanvas.width = size; scanCanvas.height = size;
+    }
     const ctx = scanCanvas.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(v, 0, 0, w, h);
-    const img = ctx.getImageData(0, 0, w, h);
-    const res = window.jsQR(img.data, w, h, { inversionAttempts: 'dontInvert' });
-    if(res && res.data) handleScanText(res.data);
+    ctx.drawImage(v, sx, sy, crop, crop, 0, 0, size, size);
+    const img = ctx.getImageData(0, 0, size, size);
+    let res = window.jsQR(img.data, size, size, { inversionAttempts: 'dontInvert' });
+    if(!res || !res.data){
+      /* 反面（浅色码）与再缩一档兜底 */
+      res = window.jsQR(img.data, size, size, { inversionAttempts: 'onlyInvert' });
+    }
+    if(res && res.data) hit = res.data;
   }catch(e){}
+  if(hit){
+    try{ handleScanText(hit); }
+    catch(e){
+      scanBadUntil = Date.now() + 1200;
+      scanTipText('识别到了二维码，但打开物品出错，请重试', true);
+    }
+  }else if(ts - scanStart > 7000 && !scanPaused){
+    scanTipText('没识别到？把二维码放近一点，让码占据取景框大部分');
+  }
 }
 function handleScanText(text){
   if(Date.now() < scanBadUntil) return;
@@ -6624,7 +6647,7 @@ function x5openQR(it){
   let html = '';
   try{
     const qr = X5QR.build(text);
-    const n = qr.size, cell = Math.max(2, Math.floor(240 / n));
+    const n = qr.size, cell = Math.max(3, Math.floor(288 / n));
     let rects = '';
     for(let y = 0; y < n; y++) for(let x = 0; x < n; x++) if(qr.modules[y][x]) rects += `M${x} ${y}h1v1h-1z`;
     html = `<svg class="qr-svg" viewBox="0 0 ${n} ${n}" width="${n * cell}" height="${n * cell}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${rects}" fill="#000"/></svg>`;
