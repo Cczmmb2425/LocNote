@@ -919,25 +919,13 @@ html[data-mode="dark"] .lock-btn.on{background:rgba(var(--primary-rgb),.9);color
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* 键盘：面板本身不再整体上顶（上顶会把标题栏顶出屏幕），
-   改成给内容区留出键盘高度的空位，再把输入框滚到键盘上沿之上 */
-body.kb-focus .sheet.open:not(#sheetAI) .sheet-body{
-  /* --kbpad 是键盘实际高度（或拿不到时的估计值）；面板底部已按 --kb 抬到键盘上方，
-     所以这里只补「估计值 - 实际值」的差额，再留 26px 呼吸位，避免重复留白 */
-  padding-bottom:calc(max(0px, var(--kbpad,0px) - var(--kb,0px)) + 26px + env(safe-area-inset-bottom));
-}
+/* 键盘：只有小N助手的输入框在面板底部，需要贴键盘上移；
+   其他页面的输入框都在上方，弹出键盘时页面保持不动，由用户自己滚动 */
 /* 小N助手是全高面板，抬升不会顶出标题，保留贴键盘行为 */
 /* 小N助手：只用真实键盘高度贴边，不用估计值，避免输入框被抬得过高 */
 body.kb-focus #sheetAI{
   bottom:var(--kb,0px);
   max-height:calc(100dvh - var(--kb,0px) - 8px);
-}
-/* 弹窗卡片是小卡，抬升后仍完整可见，同时限制高度避免溢出 */
-body.kb-focus .modal{bottom:var(--kbpad,0px)}
-body.kb-focus .modal .modal-card{
-  max-height:calc(100dvh - var(--kbpad,0px) - 36px);
-  overflow-y:auto;
-  -webkit-overflow-scrolling:touch;
 }
 
 /* ============ v1.0.4：按钮统一为胶囊（两侧全圆） ============ */
@@ -1741,10 +1729,16 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
         </div>
         <button class="btn btn-ghost" id="btnDue" style="margin-top:10px">查看到期清单</button>
       </div>
-      <div class="set-item" data-key="更新软件 gengxin ruanjian gxrj 新版本 xinbanben 检查更新 jiancha gengxin jcgx">
+      <div class="set-item" data-key="大版本更新 da banben gengxin dabbanben 主版本 zhubanben 新功能 xingongneng">
         <div class="switch-row">
-          <div><div class="t">更新软件</div><div class="d">检测到新版本后提醒您进行更新</div></div>
-          <div class="switch on" id="nSoft"></div>
+          <div><div class="t">大版本更新提醒</div><div class="d">版本号前三位变化时，提醒您进行更新</div></div>
+          <div class="switch on" id="nMajor"></div>
+        </div>
+      </div>
+      <div class="set-item" data-key="小版本更新 xiao banben gengxin xiaobanben 修复 xiufu 补丁 buding">
+        <div class="switch-row">
+          <div><div class="t">小版本更新提醒</div><div class="d">仅末位修复号变化时，提醒您进行更新</div></div>
+          <div class="switch on" id="nMinor"></div>
         </div>
       </div>
       <div class="set-item" data-key="更新内容提醒 gengxin neirong tixing gxnrtx 版本 banben bb 更新日志 rizhi">
@@ -2952,6 +2946,9 @@ document.addEventListener('focusin', e=>{
   const itype = (el.getAttribute('type') || 'text').toLowerCase();
   // 文件、日期、时间、颜色等系统控件：交给系统弹层，不抬升页面
   if(['file','date','time','month','week','datetime-local','color','checkbox','radio','range','button','submit','reset'].includes(itype)) return;
+
+  // 只有小N助手的输入框位于面板底部，需要跟着键盘抬升；其余页面的输入框都在上方，页面不动
+  if(!el.closest || !el.closest('#sheetAI')) return;
 
   // 位于屏幕上半部分、本来就在键盘上方的输入框，直接把页面留白恢复，不再整体抬升
   const padNow = kbPadPx();
@@ -5412,7 +5409,7 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.0-1 表示 1.1.0 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.1.0';
-const BUILD_REV = 3;
+const BUILD_REV = 4;
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '-' + BUILD_REV : '');
 const baseVer = v => String(v || '').split('-')[0];
 const revOf = v => { const m = String(v || '').match(/-(\d+)$/); return m ? parseInt(m[1], 10) || 0 : 0; };
@@ -5441,6 +5438,8 @@ const CHANGELOG = [
       { type:'修复', text:'修复深色模式下协议与政策按钮的文字与背景几乎同色、难以辨认的问题，并完善各界面深色适配。' },
       { type:'优化', text:'同意协议页、暂不同意页与首页之间加入过渡动画。' },
       { type:'优化', text:'「＋」按钮位置选项改为左侧靠左、右侧靠右，默认靠右。' },
+      { type:'修复', text:'输入框弹出键盘时页面不再整体抬高，只有小N助手保留贴键盘上移，其余页面不再被顶出屏幕。' },
+      { type:'新增', text:'提醒中新增大版本更新与小版本更新两个开关，可分别控制是否接收新功能版本和修复版本的提醒。' },
       { type:'其他', text:'Android 安装包包名变更为 com.github.cczmmb2425.locnote。' }
     ]
   },
@@ -5648,14 +5647,17 @@ function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
 function getNotify(){
   let c = null;
   try{ c = JSON.parse(lsGet(NOTIFY_KEY) || 'null'); }catch(e){ c = null; }
-  return Object.assign({ update:true, updateMode:'full', backup:true, soft:true }, c || {});
+  return Object.assign({ update:true, updateMode:'full', backup:true, soft:true, major:true, minor:true }, c || {});
 }
 function setNotify(n){ lsSet(NOTIFY_KEY, JSON.stringify(n)); }
 
 function renderNotifyUI(){
   const n = getNotify();
   $('#nUpdate').classList.toggle('on', !!n.update);
-  if($('#nSoft')) $('#nSoft').classList.toggle('on', n.soft !== false && lsGet(MUTE_KEY) !== '1');
+  const muted = lsGet(MUTE_KEY) === '1';
+  const legacyOff = n.soft === false && n.major !== false && n.minor !== false ? false : true;
+  if($('#nMajor')) $('#nMajor').classList.toggle('on', n.major !== false && legacyOff && !muted);
+  if($('#nMinor')) $('#nMinor').classList.toggle('on', n.minor !== false && legacyOff && !muted);
   $('#nBackup').classList.toggle('on', !!n.backup);
   $('#nUpdateMode').hidden = !n.update;
   document.querySelectorAll('#nUpdateMode .n-opt').forEach(b=>{
@@ -7748,6 +7750,11 @@ function openNewVer(v){
   $('#nvSub').textContent = '当前版本 v' + APP_VERSION + ' · 最新版本 v' + v;
   $('#newVerModal').classList.add('open');
 }
+/* 版本级别：主版本号（x.x.x）不同算大版本，只有末位修复号不同算小版本 */
+function verLevel(v){
+  const a = String(v || '').split('-')[0], b = String(APP_VERSION || '').split('-')[0];
+  return a === b ? 'minor' : 'major';
+}
 async function checkUpdate(manual){
   if(manual) toast('正在检查更新…');
   const v = await fetchLatestVer();
@@ -7758,6 +7765,14 @@ async function checkUpdate(manual){
   if(verCmp(v, APP_VERSION) <= 0){
     if(manual) toast('🎉 当前使用的是最新版本！');
     return;
+  }
+  // 自动检查遵循提醒设置；手动点「检查更新」时用户主动发起，直接提示
+  if(!manual){
+    const n = getNotify();
+    const lv = verLevel(v);
+    if(lsGet(MUTE_KEY) === '1') return;
+    if(lv === 'major' && n.major === false) return;
+    if(lv === 'minor' && n.minor === false) return;
   }
   openNewVer(v);
 }
@@ -7771,12 +7786,12 @@ if($('#nvMute')) $('#nvMute').onclick = async ()=>{
   $('#newVerModal').classList.remove('open');
   const ok = await askConfirm({
     title: '确定要关闭提醒吗？',
-    message: '关闭后将不再接收最新的功能和安全更新。后续您可以在设置-提醒-更新软件中更改此设置。',
+    message: '关闭后将不再接收最新的功能和安全更新。后续您可以在设置-提醒-大版本更新提醒 / 小版本更新提醒中更改此设置。',
     okText: '确定关闭'
   });
   if(!ok){ $('#newVerModal').classList.add('open'); return; }
   lsSet(MUTE_KEY, '1');
-  const n = getNotify(); n.soft = false; setNotify(n);
+  const n = getNotify(); n.soft = false; n.major = false; n.minor = false; setNotify(n);
   renderNotifyUI();
   toast('已关闭更新提醒');
 };
@@ -7791,27 +7806,36 @@ if($('#dlQuark')) $('#dlQuark').onclick = ()=>{
 if($('#dlCancel')) $('#dlCancel').onclick = ()=> $('#dlModal').classList.remove('open');
 if($('#dlModal')) $('#dlModal').addEventListener('click', e=>{ if(e.target.id === 'dlModal') $('#dlModal').classList.remove('open'); });
 if($('#newVerModal')) $('#newVerModal').addEventListener('click', e=>{ if(e.target.id === 'newVerModal') $('#newVerModal').classList.remove('open'); });
-if($('#nSoft')) $('#nSoft').onclick = async ()=>{
+if($('#nMajor')) $('#nMajor').onclick = async ()=>{
   const n = getNotify();
-  if(n.soft !== false){ 
-    const ok = await askConfirm({
-      title: '确定要关闭提醒吗？',
-      message: '关闭后将不再接收最新的功能和安全更新。后续您可以在设置-提醒-更新软件中更改此设置。',
-      okText: '确定关闭'
-    });
-    if(!ok) return;
-    n.soft = false; lsSet(MUTE_KEY, '1');
-  }else{
-    n.soft = true; lsSet(MUTE_KEY, '0');
+  if(n.major === false){
+    n.major = true; lsSet(MUTE_KEY, '0');
+    setNotify(n); renderNotifyUI();
+    toast('已开启大版本更新提醒');
+    return;
   }
+  const ok = await askConfirm({
+    title: '确定要关闭大版本提醒吗？',
+    message: '关闭后将收不到新功能与大版本的更新通知，可能错过重要改动。您随时可以在设置-提醒中重新开启。',
+    okText: '确定关闭'
+  });
+  if(!ok) return;
+  n.major = false; setNotify(n); renderNotifyUI();
+  toast('已关闭大版本更新提醒');
+};
+if($('#nMinor')) $('#nMinor').onclick = ()=>{
+  const n = getNotify();
+  n.minor = n.minor === false;
+  if(n.minor) lsSet(MUTE_KEY, '0');
   setNotify(n); renderNotifyUI();
-  toast(n.soft ? '已开启更新软件提醒' : '已关闭更新提醒');
+  toast(n.minor ? '已开启小版本更新提醒' : '已关闭小版本更新提醒');
 };
 /* 安卓端每次启动静默检查一次；网页版打开的永远是最新版本，无需检查 */
 setTimeout(()=>{
   if(!IS_ANDROID) return;
   if(lsGet(MUTE_KEY) === '1') return;
-  if(getNotify().soft === false) return;
+  const n0 = getNotify();
+  if(n0.major === false && n0.minor === false) return;
   const g = $('#gate');
   if(g && g.classList.contains('open')) return;
   checkUpdate(false);
