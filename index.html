@@ -47,14 +47,13 @@ img{display:block}
 .topbar{
   position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
   padding:4px 12px 8px;margin:0 -16px;
-}
-html.is-android .topbar{padding-top:max(28px, calc(env(safe-area-inset-top, 0px) + 6px));}
-html.is-android .gate-wrap{padding-top:max(28px, calc(env(safe-area-inset-top, 0px) + 26px));}
   background:rgba(240,244,249,.62);
   -webkit-backdrop-filter:saturate(200%) blur(22px);
   backdrop-filter:saturate(200%) blur(22px);
   box-shadow:0 1px 0 rgba(120,140,170,.10);
 }
+html.is-android .topbar{padding-top:max(30px, env(safe-area-inset-top, 0px));}
+html.is-android .gate-wrap{padding-top:max(30px, env(safe-area-inset-top, 0px));}
 .brand{display:flex;align-items:center;gap:11px}
 .logo{
   width:42px;height:42px;border-radius:14px;overflow:hidden;
@@ -5429,7 +5428,7 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.0-1 表示 1.1.0 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.1.0';
-const BUILD_REV = 7;
+const BUILD_REV = 8;
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '-' + BUILD_REV : '');
 const baseVer = v => String(v || '').split('-')[0];
 const revOf = v => { const m = String(v || '').match(/-(\d+)$/); return m ? parseInt(m[1], 10) || 0 : 0; };
