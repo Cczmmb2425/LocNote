@@ -4749,6 +4749,12 @@ function applyMode(mode){
   const sw = $('#darkSwitch');
   if(sw) sw.classList.toggle('on', dark);
   applyTheme(currentTheme());
+  /* 安卓端：让原生状态栏、导航栏跟随页面深浅色，网页端不执行 */
+  try{
+    if(window.LocNoteNative && window.LocNoteNative.setBars){
+      window.LocNoteNative.setBars(dark ? 1 : 0);
+    }
+  }catch(e){}
 }
 
 $('#darkSwitch').onclick = ()=> applyMode(currentMode() === 'dark' ? 'light' : 'dark');
@@ -5428,7 +5434,7 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.0-1 表示 1.1.0 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.1.0';
-const BUILD_REV = 8;
+const BUILD_REV = 9;
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '-' + BUILD_REV : '');
 const baseVer = v => String(v || '').split('-')[0];
 const revOf = v => { const m = String(v || '').match(/-(\d+)$/); return m ? parseInt(m[1], 10) || 0 : 0; };
