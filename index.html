@@ -212,8 +212,12 @@ html[data-mode="dark"] .dr-create[disabled]{background:#26313f;color:#7f8da1}
 
 /* ===================== 筛选 ===================== */
 .filters{margin-bottom:14px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 0 10px;scrollbar-width:none;
+  overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none;width:0;height:0}
+.chips.fade-l{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 26px);mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 26px)}
+.chips.fade-r{-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,0),#000 26px);mask-image:linear-gradient(to left,rgba(0,0,0,0),#000 26px)}
+.chips.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 26px,#000 calc(100% - 26px),rgba(0,0,0,0));mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 26px,#000 calc(100% - 26px),rgba(0,0,0,0))}
 .chip{
   flex:0 0 auto;height:34px;padding:0 15px;border-radius:11px;
   background:var(--surface);color:#5d6a7e;font-size:13.5px;
@@ -326,12 +330,12 @@ body.perf .toast{transition:none}
 .backdrop.open{opacity:1;pointer-events:auto}
 
 .sheet{
-  position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:60;
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
   max-width:760px;margin:0 auto;background:var(--surface);
   border-radius:var(--r-xl) var(--r-xl) 0 0;transform:translateY(105%);
   visibility:hidden;
   transition:transform .34s cubic-bezier(.32,.72,0,1),visibility 0s linear .34s;
-  max-height:calc(100dvh - var(--kb,0px) - 24px);
+  max-height:calc(100dvh - 24px);
   height:auto;
   display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(15,22,35,.14);
 }
@@ -588,12 +592,12 @@ html[data-mode="dark"] .logo,html[data-mode="dark"] .about-logo{box-shadow:0 6px
 /* ===================== 通用弹窗 ===================== */
 .modal{
   position:fixed;inset:0;z-index:85;display:none;align-items:center;justify-content:center;
-  padding:18px;bottom:var(--kb,0px);
+  padding:18px;
   background:rgba(15,22,35,.5);backdrop-filter:blur(6px);
 }
 .modal.open{display:flex}
 .modal-card{
-  width:100%;max-width:380px;max-height:calc(100dvh - var(--kb,0px) - 40px);overflow-y:auto;background:#fff;
+  width:100%;max-width:380px;max-height:calc(100dvh - 40px);overflow-y:auto;background:#fff;
   border-radius:24px;padding:22px 18px 18px;box-shadow:0 20px 50px rgba(10,20,40,.25);
   animation:pin .26s ease both;
 }
@@ -1107,7 +1111,7 @@ html[data-mode="dark"] .sw-tip{background:rgba(52,64,82,.94)}
 .set-n{flex:1}
 .set-c{font-size:11.5px;color:var(--muted)}
 .due-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--warn);color:#fff;font-size:11px;font-weight:700;margin-left:6px}
-.modal{padding-bottom:var(--kb,0px)}
+.modal{padding-bottom:18px}
 #sheetTrash,#sheetChecklist,#invSheet{z-index:70}
 .modal-card textarea.input{min-height:70px;resize:vertical}
 html[data-mode="dark"] .card .c-set,
@@ -2718,6 +2722,19 @@ function renderChips(){
     const emo = c === '全部' ? '🗂️' : catEmoji(c);
     return `<button class="chip ${c === state.category ? 'on' : ''}" data-cat="${esc(c)}"><span class="chip-emo">${emo}</span>${esc(c)}</button>`;
   }).join('');
+  syncChipsFade();
+}
+function syncChipsFade(){
+  const el = $('#catChips');
+  if(!el) return;
+  const max = el.scrollWidth - el.clientWidth;
+  el.classList.toggle('fade-l', el.scrollLeft > 2);
+  el.classList.toggle('fade-r', max > 2 && el.scrollLeft < max - 2);
+}
+if($('#catChips')){
+  $('#catChips').addEventListener('scroll', syncChipsFade, { passive:true });
+  window.addEventListener('resize', syncChipsFade);
+  window.addEventListener('orientationchange', ()=> setTimeout(syncChipsFade, 260));
 }
 function matchKeyword(it, k){
   const text = [it.name, it.location, it.remark, it.category].filter(Boolean).join(' ');
@@ -5409,7 +5426,7 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.0-1 表示 1.1.0 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.1.0';
-const BUILD_REV = 4;
+const BUILD_REV = 5;
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '-' + BUILD_REV : '');
 const baseVer = v => String(v || '').split('-')[0];
 const revOf = v => { const m = String(v || '').match(/-(\d+)$/); return m ? parseInt(m[1], 10) || 0 : 0; };
@@ -5427,7 +5444,7 @@ const PLATFORM_LABEL = IS_ANDROID ? 'Android' : 'Web';
 const CHANGELOG = [
   {
     v:'1.1.0', date:'2026-12-13', beta:false,
-    highlight:'新增版本检查与更新提醒，安卓端每次启动自动检测新版本。',
+    highlight:'新增版本检查与更新提醒，并修复了一些已知问题。',
     items:[
       { type:'新增', text:'新增《用户服务协议》与《隐私政策》，首次启动须同意后方可使用，可在「关于与更新」中查阅或撤回同意。' },
       { type:'新增', text:'新增「定制工具栏」，可查看按钮用途、调整顺序与隐藏入口，并支持恢复默认布局。' },
@@ -5435,10 +5452,9 @@ const CHANGELOG = [
       { type:'优化', text:'精简设置项说明文字，去除口语化表述。' },
       { type:'优化', text:'工具栏排序改为上移、下移按钮，修复手机端无法拖动排序的问题。' },
       { type:'优化', text:'提醒项拆分为「更新软件」与「更新内容提醒」，分别控制新版本提醒与更新后内容提示。' },
-      { type:'修复', text:'修复深色模式下协议与政策按钮的文字与背景几乎同色、难以辨认的问题，并完善各界面深色适配。' },
       { type:'优化', text:'同意协议页、暂不同意页与首页之间加入过渡动画。' },
       { type:'优化', text:'「＋」按钮位置选项改为左侧靠左、右侧靠右，默认靠右。' },
-      { type:'修复', text:'输入框弹出键盘时页面不再整体抬高，只有小N助手保留贴键盘上移，其余页面不再被顶出屏幕。' },
+      { type:'修复', text:'修复了一些已知问题。' },
       { type:'新增', text:'提醒中新增大版本更新与小版本更新两个开关，可分别控制是否接收新功能版本和修复版本的提醒。' },
       { type:'其他', text:'Android 安装包包名变更为 com.github.cczmmb2425.locnote。' }
     ]
