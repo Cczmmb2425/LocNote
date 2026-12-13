@@ -1314,13 +1314,13 @@ html[data-mode="dark"] .agree-body h3,html[data-mode="dark"] .agree-body h4{colo
 
 /* ===================== 工具栏管理 ===================== */
 .tb-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-.tb-row{display:flex;align-items:center;gap:11px;background:#f7f9fc;border-radius:17px;padding:13px 13px;
-  touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tb-row{display:flex;align-items:center;gap:11px;background:#f7f9fc;border-radius:17px;padding:11px 13px}
 html[data-mode="dark"] .tb-row{background:#1d2530}
-.tb-handle{flex:0 0 auto;width:30px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-  color:#98a4b8;cursor:grab}
-.tb-handle:active{cursor:grabbing}
-.tb-handle svg{width:19px;height:19px}
+.tb-move{flex:0 0 auto;display:flex;flex-direction:column;gap:4px}
+.tb-mv{width:28px;height:20px;border-radius:7px;background:var(--surface);border:1px solid var(--line);
+  color:var(--primary);display:flex;align-items:center;justify-content:center;padding:0}
+.tb-mv:active{transform:scale(.94)}
+.tb-mv[disabled]{opacity:.28;color:var(--muted)}
 .tb-ic{flex:0 0 auto;width:38px;height:38px;border-radius:13px;background:var(--primary-soft);color:var(--primary);
   display:flex;align-items:center;justify-content:center}
 .tb-main{flex:1 1 auto;min-width:0}
@@ -1333,7 +1333,6 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
   color:var(--primary);display:flex;align-items:center;justify-content:center}
 .tb-sec-title{font-size:12px;color:var(--muted);font-weight:600;margin:18px 2px 8px}
 .tb-empty{font-size:12.5px;color:var(--muted);text-align:center;padding:18px 10px}
-.tb-row.dragging{opacity:.55}
 .tb-hint{font-size:11.5px;color:var(--muted);line-height:1.7;margin:6px 2px 14px}
 
 </style>
@@ -1601,18 +1600,18 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
       </div>
       <div class="set-item" data-key="首页布局 shouye buju sybj 列表 liebiao 卡片 kapian 大卡片 小卡片">
         <div class="switch-row">
-          <div><div class="t">首页布局</div><div class="d">首页右上角的小按钮也能随时切换</div></div>
+          <div><div class="t">首页布局</div><div class="d">首页工具栏亦可切换</div></div>
         </div>
         <div class="seg" id="layoutRow">
           <button class="n-opt" data-layout="list">列表</button>
           <button class="n-opt" data-layout="grid2">小卡片</button>
           <button class="n-opt" data-layout="grid1">大卡片</button>
         </div>
-        <p class="x-hint">列表每一行一件物品，最省地方；小卡片一屏两列；大卡片一行一件，图片更大。列表和大卡片支持左右滑动管理。</p>
+        <p class="x-hint">列表一行一件，小卡片一屏两列，大卡片图片更大；列表与大卡片支持左右滑动。</p>
       </div>
       <div class="set-item" data-key="性能 xingneng xn 动画 donghua dh 流畅 liuchang lc 卡顿 kadun">
         <div class="switch-row">
-          <div><div class="t">流畅度</div><div class="d">动画优先更好看，性能优先更省电、低配机更顺</div></div>
+          <div><div class="t">流畅度</div><div class="d">动画优先更顺滑，性能优先更省电</div></div>
         </div>
         <div class="seg" id="perfRow">
           <button class="n-opt" data-perf="anim">动画优先</button>
@@ -1621,7 +1620,7 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
       </div>
       <div class="set-item" data-key="字体 ziti zt zixing 字型 Inter 苹方 pingfang 思源黑体 noto OPPO MiSans 系统 xitong 上传 shangchuan 自定义 zidingyi">
         <div class="switch-row">
-          <div><div class="t">字体</div><div class="d">默认跟随系统；选中其他字体时才会下载，下载完存在本机</div></div>
+          <div><div class="t">字体</div><div class="d">可选联网字体或本地字体文件</div></div>
           <button class="mini-btn" id="btnFontMgr" style="height:34px;padding:0 14px;font-size:12.5px;background:var(--bg);color:var(--text);border:1px solid var(--line)">管理</button>
         </div>
         <div class="seg font-row" id="fontRow">
@@ -1636,7 +1635,7 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
         <button class="btn btn-ghost" id="btnFontUpload" style="margin-top:10px">上传自定义字体</button>
         <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" hidden>
         <p class="font-name" id="fontName">当前：跟随系统</p>
-        <p class="x-hint">默认跟随系统字体，打开最快、页面也最轻。选其他字体时，按钮下方会出现主题色进度条，下好之后存在本机；离线又没下载过会提示检查网络。</p>
+        <p class="x-hint">跟随系统时加载最快；选择其他字体需联网下载，下载后保存在本机。</p>
       </div>
       <div class="set-item" data-key="字体大小 ziti daxiao zihao zh 字号 wenzi 显示大小">
         <div class="theme-label">字体大小</div>
@@ -1672,11 +1671,11 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
         <p id="fileName" style="font-size:12px;color:#9aa6b8;text-align:center;margin:8px 0 0">选择后输入密钥即可恢复</p>
         <input type="file" id="importFile" accept=".locbackup,text/plain,application/octet-stream" hidden>
         <button class="btn btn-ghost" style="margin-top:10px" id="btnExportCfg">导出设置备份</button>
-        <p class="x-hint">只导出主题、字体、字号、开关这些偏好，不含物品和密码，换机后对照着调一遍</p>
+        <p class="x-hint">仅包含主题、字体、字号等偏好，不含物品与密码。</p>
       </div>
       <div class="set-item" data-key="备份模式 beifen moshi bfms 增量 zengliang zl 全量 quanliang ql 合并 hebing hb">
         <div class="switch-row">
-          <div><div class="t">备份模式</div><div class="d">增量只导出新增和改动，恢复时合并；全量导出一整份</div></div>
+          <div><div class="t">备份模式</div><div class="d">增量仅含新增与改动，恢复时合并；全量为完整导出</div></div>
         </div>
         <div class="seg" id="bkModeRow">
           <button class="n-opt" data-bkmode="full">全量备份</button>
@@ -1738,25 +1737,25 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
       <div class="set-page-title">功能</div>
       <div class="set-item" data-key="手势 shoushi ss 滑动 huadong 左滑 zuohua 右滑 youhua 加锁 jiasuo 编辑 bianji">
         <div class="switch-row">
-          <div><div class="t">列表滑动手势</div><div class="d">左滑加锁 / 解锁，右滑直接编辑（列表和大卡片布局）</div></div>
+          <div><div class="t">列表滑动手势</div><div class="d">左滑加锁或解锁，右滑编辑（列表与大卡片）</div></div>
           <div class="switch on" id="labSwipe"></div>
         </div>
       </div>
       <div class="set-item" data-key="二维码 erweima qr 离线 lixian 扫码 saoma">
         <div class="switch-row">
-          <div><div class="t">物品二维码</div><div class="d">详情页可以生成离线二维码，打印贴箱子上扫码即开</div></div>
+          <div><div class="t">物品二维码</div><div class="d">详情页可生成离线二维码，打印后扫码直达</div></div>
           <div class="switch on" id="labQR"></div>
         </div>
       </div>
-      <div class="set-item" data-key="首页工具栏 shouye gongju lan 按钮 anniu 排序 paixu 隐藏 yincang 自定义 zidingyi">
+      <div class="set-item" data-key="定制工具栏 dingzhi gongjulan 首页工具栏 shouye gongju lan 按钮 anniu 排序 paixu 隐藏 yincang 自定义 zidingyi">
         <div class="switch-row">
-          <div><div class="t">首页顶部工具栏</div><div class="d">调整按钮排列顺序，或隐藏不常用的入口</div></div>
+          <div><div class="t">定制工具栏</div><div class="d">调整按钮顺序或隐藏入口</div></div>
           <button class="mini-btn" id="btnToolbarMgr" style="height:34px;padding:0 14px;font-size:12.5px;background:var(--bg);color:var(--text);border:1px solid var(--line)">管理</button>
         </div>
       </div>
       <div class="set-item" data-key="悬浮按钮 xuanfu anniu xfan 位置 weizhi wz 靠左 kaozuo kz 靠右 kaoyou ky">
         <div class="switch-row">
-          <div><div class="t">「＋」按钮位置</div><div class="d">小N助手会自动待在屏幕内侧，不会挡住加号</div></div>
+          <div><div class="t">「＋」按钮位置</div><div class="d">小N助手自动避让「＋」按钮</div></div>
         </div>
         <div class="seg" id="fabSideRow">
           <button class="n-opt" data-side="right">靠右</button>
@@ -1770,13 +1769,13 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
       <div class="set-page-title">小N助手</div>
       <div class="set-item" data-key="小N助手 xiaon zhushou xnzs 智能 zhineng zn AI 开启 kaiqi">
         <div class="switch-row">
-          <div><div class="t">小N助手</div><div class="d">用一句话记录物品，本地运行，不上传数据。关闭后首页的 ✨ 入口一起隐藏，要用在这里打开</div></div>
+          <div><div class="t">小N助手</div><div class="d">用一句话记录物品，本地运行；关闭后首页 ✨ 入口一并隐藏</div></div>
           <div class="switch" id="aiSwitch"></div>
         </div>
       </div>
       <div class="set-item" data-key="盘点 pandian pd 智能盘点 zhineng 在不在 清点 qingdian">
         <div class="switch-row">
-          <div><div class="t">智能盘点</div><div class="d">一件件确认在不在，最后给出盘点小结</div></div>
+          <div><div class="t">智能盘点</div><div class="d">逐件确认是否在位，结束后给出小结</div></div>
           <div class="switch on" id="labInv"></div>
         </div>
       </div>
@@ -1800,7 +1799,7 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
       </div>
       <div class="set-item" id="apkItem" data-key="下载 xiazai xz 安卓 anzhuo 安装包 anzhuangbao android apk">
         <button class="btn btn-ghost" id="btnDownloadApk"><span data-ic="download" data-size="17"></span> 下载 Android 版</button>
-        <p class="x-hint">安装包已放到夸克网盘，打开后可保存到自己的网盘再下载</p>
+        <p class="x-hint">安装包存于夸克网盘。</p>
       </div>
       <div class="set-item" data-key="协议 xieyi 用户服务 yonghufuwu 隐私政策 yinsizhengce 同意 tongyi 撤回 chehui">
         <div class="theme-label" style="margin-bottom:4px">协议与隐私政策</div>
@@ -1825,11 +1824,10 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
       </div>
       <div class="set-item" data-key="分享 fenxiang fx 给朋友 geipengyou 推荐 tuijian">
         <button class="btn btn-ghost" id="btnShare"><span data-ic="share" data-size="17"></span> 分享给朋友</button>
-        <p class="x-hint">把一段带链接的推荐文案复制到剪贴板，粘贴给朋友即可</p>
       </div>
       <div class="set-item" data-key="新手引导 xinshou yindao xsyd 教程 jiaocheng 重新查看 chongxin chakan 使用说明 shiyong">
         <button class="btn btn-ghost" id="btnTour"><span data-ic="map" data-size="17"></span> 重新查看新手引导</button>
-        <p class="x-hint">只会重新播放教程，物品、设置和密码都保留</p>
+        <p class="x-hint">仅重新播放教程，不影响已有数据。</p>
       </div>
       <div class="set-item" data-key="更新历史 gengxin lishi gxls 更新内容 neirong 日志 rizhi">
         <button class="btn btn-ghost" id="btnChangelog"><span data-ic="clock" data-size="17"></span> 更新历史</button>
@@ -1871,7 +1869,7 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
     <h2>回收站</h2>
   </div>
   <div class="sheet-body">
-    <p class="x-hint" style="text-align:center">删除的物品保留 7 天，到期自动清掉</p>
+    <p class="x-hint" style="text-align:center">删除的物品保留 7 天，到期自动清除。</p>
     <div id="trashList" style="margin-top:10px"></div>
   </div>
 </div>
@@ -1929,7 +1927,7 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
     <p class="sub" style="text-align:center" id="qrName">物品</p>
     <div id="qrBox" style="margin-top:14px;text-align:center"></div>
     <p class="qr-raw" id="qrRaw"></p>
-    <p class="x-hint" style="text-align:center">打印贴到箱子上，用手机扫码就能打开这件物品</p>
+    <p class="x-hint" style="text-align:center">打印后贴在箱子上，用手机扫码即可打开该物品。</p>
     <button class="btn btn-ghost" id="qrCopy" style="margin-top:12px">复制二维码内容</button>
     <button class="btn btn-ghost" data-xclose style="margin-top:10px">关闭</button>
   </div>
@@ -1995,11 +1993,11 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
     <h3 style="text-align:center">小N助手设置</h3>
     <p class="sub" style="text-align:center;margin-bottom:6px">本地运行 · 不上传数据</p>
     <div class="switch-row" style="margin-top:14px">
-      <div><div class="t">开启小N助手</div><div class="d">关闭后首页入口仍保留，点击会先询问是否开启</div></div>
+      <div><div class="t">开启小N助手</div><div class="d">关闭后首页入口保留，点击时询问是否开启</div></div>
       <div class="switch" id="aiSetSwitch"></div>
     </div>
     <div class="switch-row" style="margin-top:10px">
-      <div><div class="t">首页提醒</div><div class="d">首页提示启用小N助手，关闭后不再出现</div></div>
+      <div><div class="t">首页提醒</div><div class="d">关闭后首页不再提示启用小N助手</div></div>
       <div class="switch" id="aiSetHint"></div>
     </div>
     <div style="margin-top:16px"><div class="t" style="font-size:14px;font-weight:600">快捷指令</div>
@@ -2317,10 +2315,10 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
   <div class="sheet-head">
     <div class="grabber"></div>
     <button class="back-btn" aria-label="返回"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
-    <h2>首页顶部工具栏</h2>
+    <h2>定制工具栏</h2>
   </div>
   <div class="sheet-body">
-    <p class="tb-hint">拖动左侧手柄调整按钮排列顺序；点击右侧红色按钮可将该按钮从工具栏隐藏，隐藏后可在下方重新添加。</p>
+    <p class="tb-hint">点击 ↑ ↓ 调整顺序，点击右侧红色按钮隐藏；隐藏后可在下方重新添加。</p>
     <div class="tb-list" id="tbList"></div>
     <div class="tb-sec-title" id="tbHiddenTitle" hidden>已隐藏</div>
     <div class="tb-list" id="tbHidden"></div>
@@ -5342,7 +5340,7 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.0-1 表示 1.1.0 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.1.0';
-const BUILD_REV = 0;
+const BUILD_REV = 1;
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '-' + BUILD_REV : '');
 const baseVer = v => String(v || '').split('-')[0];
 const revOf = v => { const m = String(v || '').match(/-(\d+)$/); return m ? parseInt(m[1], 10) || 0 : 0; };
@@ -5360,13 +5358,13 @@ const PLATFORM_LABEL = IS_ANDROID ? 'Android' : 'Web';
 const CHANGELOG = [
   {
     v:'1.1.0', date:'2026-12-13', beta:false,
-    highlight:'启用前需阅读并同意《用户服务协议》与《隐私政策》；首页顶部工具栏支持自定义排序与隐藏。',
+    highlight:'新增《用户服务协议》与《隐私政策》同意流程；设置中可定制首页工具栏。',
     items:[
-      { type:'新增', text:'首次启动时提供《用户服务协议》与《隐私政策》阅读入口，用户同意后方可进入应用；未同意时进入产品说明页，可再次发起同意流程。' },
-      { type:'新增', text:'在「设置 › 功能 › 首页顶部工具栏」中，可查看各按钮用途，通过拖动手柄调整顺序，并隐藏不需要的入口，支持恢复默认布局。' },
-      { type:'新增', text:'在「关于与更新」中可随时查阅两份协议，并可撤回同意；撤回后需重新同意方可继续使用。' },
-      { type:'优化', text:'更新历史文案调整为正式书面表述。' },
-      { type:'其他', text:'网页版与 Android 版同步发布。' }
+      { type:'新增', text:'新增《用户服务协议》与《隐私政策》，首次启动须同意后方可使用，可在「关于与更新」中查阅或撤回同意。' },
+      { type:'新增', text:'新增「定制工具栏」，可查看按钮用途、调整顺序与隐藏入口，并支持恢复默认布局。' },
+      { type:'优化', text:'精简设置项说明文字，去除口语化表述。' },
+      { type:'优化', text:'工具栏排序改为上移、下移按钮，修复手机端无法拖动排序的问题。' },
+      { type:'其他', text:'Android 安装包包名变更为 com.github.cczmmb2425.locnote。' }
     ]
   },
   {
@@ -7844,13 +7842,21 @@ setTimeout(()=>{ if(!bootGone){ try{ paintFont('system'); }catch(e){} hidBootMas
     TOOLS.forEach(t=>{ if(!visible.includes(t.id) && el[t.id]) el[t.id].hidden = true; });
   }
 
-  function tbRow(id, isHidden){
+  function tbRow(id, isHidden, idx, total){
     const t = TOOLS.find(x=>x.id === id);
     const row = document.createElement('div');
     row.className = 'tb-row';
     row.dataset.id = id;
-    row.innerHTML =
-      '<div class="tb-handle">' + ic('grip', 19) + '</div>' +
+    const moves = isHidden ? '' :
+      '<div class="tb-move">' +
+        '<button class="tb-mv" data-dir="-1" aria-label="上移"' + (idx === 0 ? ' disabled' : '') + '>' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>' +
+        '</button>' +
+        '<button class="tb-mv" data-dir="1" aria-label="下移"' + (idx === total - 1 ? ' disabled' : '') + '>' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
+        '</button>' +
+      '</div>';
+    row.innerHTML = moves +
       '<div class="tb-ic">' + ic(t.icon, 18) + '</div>' +
       '<div class="tb-main"><div class="tb-name"></div><div class="tb-desc"></div></div>' +
       (isHidden
@@ -7870,51 +7876,30 @@ setTimeout(()=>{ if(!bootGone){ try{ paintFont('system'); }catch(e){} hidBootMas
         tbSave(cur.visible.filter(v=> v !== id), cur.hidden.concat(id));
         tbRender(); applyToolbar();
       };
-      attachDrag(row);
+      row.querySelectorAll('.tb-mv').forEach(btn=>{
+        btn.onclick = ()=>{
+          const dir = parseInt(btn.dataset.dir, 10);
+          const cur = tbLoad();
+          const list = cur.visible.slice();
+          const at = list.indexOf(id), to = at + dir;
+          if(at < 0 || to < 0 || to >= list.length) return;
+          list.splice(at, 1);
+          list.splice(to, 0, id);
+          tbSave(list, cur.hidden);
+          tbRender(); applyToolbar();
+        };
+      });
     }
     return row;
-  }
-  function attachDrag(row){
-    const handle = row.querySelector('.tb-handle');
-    const list = $('#tbList');
-    let dragging = false;
-    handle.addEventListener('pointerdown', e=>{
-      dragging = true;
-      row.classList.add('dragging');
-      try{ handle.setPointerCapture(e.pointerId); }catch(err){}
-    });
-    handle.addEventListener('pointermove', ()=>{
-      if(!dragging) return;
-      const rows = [...list.querySelectorAll('.tb-row')];
-      const mid = r=> r.getBoundingClientRect().top + r.getBoundingClientRect().height / 2;
-      const y = row.getBoundingClientRect().top + row.getBoundingClientRect().height / 2;
-      let placed = false;
-      for(const r of rows){
-        if(r === row) continue;
-        if(y < mid(r)){ list.insertBefore(row, r); placed = true; break; }
-      }
-      if(!placed) list.appendChild(row);
-    });
-    const end = ()=>{
-      if(!dragging) return;
-      dragging = false;
-      row.classList.remove('dragging');
-      const visible = [...list.querySelectorAll('.tb-row')].map(r=> r.dataset.id);
-      const cur = tbLoad();
-      tbSave(visible, cur.hidden);
-      applyToolbar();
-    };
-    handle.addEventListener('pointerup', end);
-    handle.addEventListener('pointercancel', end);
   }
   function tbRender(){
     const cur = tbLoad();
     const list = $('#tbList'), hiddenBox = $('#tbHidden');
     list.innerHTML = ''; hiddenBox.innerHTML = '';
-    cur.visible.forEach(id=> list.appendChild(tbRow(id, false)));
+    cur.visible.forEach((id, i)=> list.appendChild(tbRow(id, false, i, cur.visible.length)));
     $('#tbHiddenTitle').hidden = !cur.hidden.length;
     if(cur.hidden.length){
-      cur.hidden.forEach(id=> hiddenBox.appendChild(tbRow(id, true)));
+      cur.hidden.forEach((id, i)=> hiddenBox.appendChild(tbRow(id, true, i, cur.hidden.length)));
     }else{
       hiddenBox.innerHTML = '<div class="tb-empty">没有已隐藏的按钮</div>';
     }
