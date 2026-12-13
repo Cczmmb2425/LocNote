@@ -47,6 +47,9 @@ img{display:block}
 .topbar{
   position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
   padding:4px 12px 8px;margin:0 -16px;
+}
+html.is-android .topbar{padding-top:max(28px, calc(env(safe-area-inset-top, 0px) + 6px));}
+html.is-android .gate-wrap{padding-top:max(28px, calc(env(safe-area-inset-top, 0px) + 26px));}
   background:rgba(240,244,249,.62);
   -webkit-backdrop-filter:saturate(200%) blur(22px);
   backdrop-filter:saturate(200%) blur(22px);
@@ -5426,7 +5429,7 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.0-1 表示 1.1.0 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.1.0';
-const BUILD_REV = 6;
+const BUILD_REV = 7;
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '-' + BUILD_REV : '');
 const baseVer = v => String(v || '').split('-')[0];
 const revOf = v => { const m = String(v || '').match(/-(\d+)$/); return m ? parseInt(m[1], 10) || 0 : 0; };
@@ -5439,6 +5442,7 @@ const IS_ANDROID = (function(){
   catch(e){ return false; }
 })();
 const PLATFORM_LABEL = IS_ANDROID ? 'Android' : 'Web';
+if(IS_ANDROID) document.documentElement.classList.add('is-android');
 /* 第一个版本只写 release（显示「LocNote 正式发布」）；之后的版本写 intro 简介 +
    groups 分类分点，每条 type 为「新增」「调整」或「修复」：新增写加了什么，调整写原样+为什么改，修复写原来错在哪。 */
 const CHANGELOG = [
