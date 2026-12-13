@@ -1268,6 +1268,74 @@ html[data-mode="dark"] .log-hl{background:rgba(var(--primary-rgb),.14);color:#c3
 .log-li.plain:last-child{margin-bottom:2px}
 .k-hint{margin:2px 0 12px;font-size:11px;color:#aab3c2;text-align:center;line-height:1.7}
 
+/* ===================== 协议门禁 ===================== */
+.gate{position:fixed;inset:0;z-index:10000;overflow-y:auto;background:var(--bg);display:none;
+  -webkit-overflow-scrolling:touch}
+.gate.open{display:block}
+.gate-wrap{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
+  padding:34px 22px calc(30px + env(safe-area-inset-bottom))}
+.gate-logo{width:74px;height:74px;border-radius:24px;overflow:hidden;margin:0 auto 22px;
+  box-shadow:0 16px 36px rgba(var(--primary-rgb),.3)}
+.gate-logo .lg{width:100%;height:100%;object-fit:cover;display:block}
+.gate-logo .lg-dark{display:none !important}
+html[data-mode="dark"] .gate-logo .lg-light{display:none !important}
+html[data-mode="dark"] .gate-logo .lg-dark{display:block !important}
+.gate-title{font-size:27px;font-weight:800;letter-spacing:.4px;text-align:center;margin:0;line-height:1.25}
+.gate-sub{font-size:13.5px;color:var(--muted);line-height:1.8;text-align:center;margin:13px 0 0}
+.gate-card{margin-top:24px;background:var(--surface);border-radius:22px;padding:20px 18px;box-shadow:var(--shadow)}
+.gate-points{margin:0 0 14px;padding:0;list-style:none}
+.gate-points li{display:flex;gap:10px;font-size:13px;line-height:1.65;color:#33415a;padding:7px 0}
+.gate-points li b{flex:0 0 auto;color:var(--primary);font-weight:700}
+.gate-docs{display:flex;flex-direction:column;gap:9px;margin:4px 0 18px}
+.gate-doc{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#f6f8fc;
+  font-size:13.5px;font-weight:600;color:var(--text)}
+.gate-doc svg{color:var(--primary)}
+.gate-doc .gd-ar{margin-left:auto;color:var(--muted)}
+.gate-acts{display:flex;flex-direction:column;gap:10px}
+.gate-note{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7;margin:14px 0 0}
+.gate-land-hero{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.gate-land-feats{margin:26px 0;display:grid;gap:12px}
+.gate-land-feat{background:var(--surface);border-radius:18px;padding:16px 16px;text-align:left;box-shadow:var(--shadow-s)}
+.gate-land-feat b{display:block;font-size:14px;margin-bottom:4px}
+.gate-land-feat span{font-size:12.5px;color:var(--muted);line-height:1.6}
+.gate-land-cta{margin-top:6px}
+.gate-land-cta .wl-btn{max-width:320px}
+
+/* 协议正文 */
+.agree-body{overflow-y:auto;flex:1 1 auto;min-height:0;font-size:13px;line-height:1.85;color:#46536b;padding:2px 2px 14px}
+.agree-body h3{margin:16px 0 6px;font-size:14.5px;color:var(--text)}
+.agree-body h4{margin:12px 0 4px;font-size:13px;color:var(--text)}
+.agree-body p{margin:0 0 7px}
+.agree-body ul{margin:0 0 7px;padding-left:18px}
+.agree-body li{margin:3px 0}
+.agree-body .sec-end{font-size:11.5px;color:var(--muted);margin-top:10px}
+html[data-mode="dark"] .agree-body{color:#9aa7b9}
+html[data-mode="dark"] .agree-body h3,html[data-mode="dark"] .agree-body h4{color:#e6edf7}
+
+/* ===================== 工具栏管理 ===================== */
+.tb-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.tb-row{display:flex;align-items:center;gap:11px;background:#f7f9fc;border-radius:17px;padding:13px 13px;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none}
+html[data-mode="dark"] .tb-row{background:#1d2530}
+.tb-handle{flex:0 0 auto;width:30px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  color:#98a4b8;cursor:grab}
+.tb-handle:active{cursor:grabbing}
+.tb-handle svg{width:19px;height:19px}
+.tb-ic{flex:0 0 auto;width:38px;height:38px;border-radius:13px;background:var(--primary-soft);color:var(--primary);
+  display:flex;align-items:center;justify-content:center}
+.tb-main{flex:1 1 auto;min-width:0}
+.tb-name{font-size:14px;font-weight:600}
+.tb-desc{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+.tb-del{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--danger);color:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(239,75,92,.28)}
+.tb-del:active{transform:scale(.9)}
+.tb-restore{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--surface);border:1px solid var(--line);
+  color:var(--primary);display:flex;align-items:center;justify-content:center}
+.tb-sec-title{font-size:12px;color:var(--muted);font-weight:600;margin:18px 2px 8px}
+.tb-empty{font-size:12.5px;color:var(--muted);text-align:center;padding:18px 10px}
+.tb-row.dragging{opacity:.55}
+.tb-hint{font-size:11.5px;color:var(--muted);line-height:1.7;margin:6px 2px 14px}
+
 </style>
 <script>
 /* 首屏先定深色，避免闪白 */
@@ -1680,6 +1748,12 @@ html[data-mode="dark"] .log-hl{background:rgba(var(--primary-rgb),.14);color:#c3
           <div class="switch on" id="labQR"></div>
         </div>
       </div>
+      <div class="set-item" data-key="首页工具栏 shouye gongju lan 按钮 anniu 排序 paixu 隐藏 yincang 自定义 zidingyi">
+        <div class="switch-row">
+          <div><div class="t">首页顶部工具栏</div><div class="d">调整按钮排列顺序，或隐藏不常用的入口</div></div>
+          <button class="mini-btn" id="btnToolbarMgr" style="height:34px;padding:0 14px;font-size:12.5px;background:var(--bg);color:var(--text);border:1px solid var(--line)">管理</button>
+        </div>
+      </div>
       <div class="set-item" data-key="悬浮按钮 xuanfu anniu xfan 位置 weizhi wz 靠左 kaozuo kz 靠右 kaoyou ky">
         <div class="switch-row">
           <div><div class="t">「＋」按钮位置</div><div class="d">小N助手会自动待在屏幕内侧，不会挡住加号</div></div>
@@ -1727,6 +1801,21 @@ html[data-mode="dark"] .log-hl{background:rgba(var(--primary-rgb),.14);color:#c3
       <div class="set-item" id="apkItem" data-key="下载 xiazai xz 安卓 anzhuo 安装包 anzhuangbao android apk">
         <button class="btn btn-ghost" id="btnDownloadApk"><span data-ic="download" data-size="17"></span> 下载 Android 版</button>
         <p class="x-hint">安装包已放到夸克网盘，打开后可保存到自己的网盘再下载</p>
+      </div>
+      <div class="set-item" data-key="协议 xieyi 用户服务 yonghufuwu 隐私政策 yinsizhengce 同意 tongyi 撤回 chehui">
+        <div class="theme-label" style="margin-bottom:4px">协议与隐私政策</div>
+        <button class="link-row" id="btnViewTos">
+          <span data-ic="shield" data-size="17"></span>
+          <span class="lr-t">《用户服务协议》</span>
+          <span class="lr-ar">›</span>
+        </button>
+        <button class="link-row" id="btnViewPriv">
+          <span data-ic="lock" data-size="17"></span>
+          <span class="lr-t">《隐私政策》</span>
+          <span class="lr-ar">›</span>
+        </button>
+        <p class="x-hint" id="agreeStatus" style="margin-top:8px"></p>
+        <button class="btn btn-ghost" id="btnWithdraw" style="margin-top:8px;color:var(--danger)">撤回同意</button>
       </div>
       <div class="set-item" data-key="开源 kaoyuan github 仓库 cangku 协议 xieyi MIT 许可 xuke 源码 yuanma">
         <div class="switch-row">
@@ -2173,6 +2262,72 @@ html[data-mode="dark"] .log-hl{background:rgba(var(--primary-rgb),.14);color:#c3
   </div>
 </div>
 
+<!-- ============ 协议同意门禁 ============ -->
+<div class="gate" id="gate">
+  <div class="gate-wrap">
+    <div id="gateConsent">
+      <div class="gate-logo"><img class="lg lg-light" alt="LocNote"><img class="lg lg-dark" alt="LocNote"></div>
+      <h1 class="gate-title">欢迎使用 LocNote</h1>
+      <p class="gate-sub">在开始使用前，请先阅读并同意下列协议与政策</p>
+      <div class="gate-card">
+        <ul class="gate-points">
+          <li><b>·</b><span>所有物品、图片与备注仅保存在您的设备本地，不上传服务器。</span></li>
+          <li><b>·</b><span>不收集手机号、位置、通讯录等个人信息，也不接入统计或广告组件。</span></li>
+          <li><b>·</b><span>仅在您主动下载字体时发起网络请求，且不携带任何用户数据。</span></li>
+        </ul>
+        <div class="gate-docs">
+          <button class="gate-doc" id="gateDocTos"><span data-ic="shield" data-size="18"></span><span>《用户服务协议》</span><span class="gd-ar">›</span></button>
+          <button class="gate-doc" id="gateDocPriv"><span data-ic="lock" data-size="18"></span><span>《隐私政策》</span><span class="gd-ar">›</span></button>
+        </div>
+        <div class="gate-acts">
+          <button class="btn btn-primary" id="gateAgree">同意并开始使用</button>
+          <button class="btn btn-ghost" id="gateDisagree">暂不同意</button>
+        </div>
+        <p class="gate-note">点击「同意并开始使用」即表示您已阅读并接受上述协议与政策</p>
+      </div>
+    </div>
+    <div id="gateLand" hidden>
+      <div class="gate-land-hero">
+        <div class="gate-logo"><img class="lg lg-light" alt="LocNote"><img class="lg lg-dark" alt="LocNote"></div>
+        <h1 class="gate-title">LocNote</h1>
+        <p class="gate-sub">一款纯本地的物品位置记录工具<br>记住每件东西放在哪里，数据只属于您自己</p>
+        <div class="gate-land-feats">
+          <div class="gate-land-feat"><b>本地记录</b><span>物品名称、位置、分类与备注全部保存在设备本地，断网也能使用。</span></div>
+          <div class="gate-land-feat"><b>加密备份</b><span>导出的备份文件由专属密钥加密，回收站支持 7 天内恢复误删记录。</span></div>
+          <div class="gate-land-feat"><b>隐私可控</b><span>无账号、无云端、无第三方追踪，您可随时删除数据或卸载应用。</span></div>
+        </div>
+        <button class="btn btn-primary wl-btn" id="gateStart">开始使用</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 协议正文 ============ -->
+<div class="sheet" id="sheetAgree">
+  <div class="sheet-head">
+    <div class="grabber"></div>
+    <button class="back-btn" aria-label="返回"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <h2 id="agreeHead">用户服务协议</h2>
+  </div>
+  <div class="sheet-body"><div class="agree-body" id="agreeBody"></div></div>
+</div>
+
+<!-- ============ 首页工具栏管理 ============ -->
+<div class="sheet" id="sheetToolbar">
+  <div class="sheet-head">
+    <div class="grabber"></div>
+    <button class="back-btn" aria-label="返回"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <h2>首页顶部工具栏</h2>
+  </div>
+  <div class="sheet-body">
+    <p class="tb-hint">拖动左侧手柄调整按钮排列顺序；点击右侧红色按钮可将该按钮从工具栏隐藏，隐藏后可在下方重新添加。</p>
+    <div class="tb-list" id="tbList"></div>
+    <div class="tb-sec-title" id="tbHiddenTitle" hidden>已隐藏</div>
+    <div class="tb-list" id="tbHidden"></div>
+    <button class="btn btn-ghost" id="tbReset" style="margin-top:16px;width:100%">恢复默认布局</button>
+  </div>
+</div>
+
 <!-- ============ 更新提醒 ============ -->
 <div class="modal" id="updateModal">
   <div class="modal-card">
@@ -2250,6 +2405,7 @@ const ICONS = {
   trash:'<path d="M4 7h16M9.6 7V4.8h4.8V7"/><path d="M6.6 7l.8 12a2 2 0 0 0 2 1.9h5.2a2 2 0 0 0 2-1.9L17.4 7"/>',
   check:'<path d="M4.5 12.5l5 5 10-11"/>',
   move:'<path d="M20 12H4"/><path d="M9.5 7L4 12l5.5 5"/>',
+  grip:'<path d="M9 6.5h.01M15 6.5h.01M9 12h.01M15 12h.01M9 17.5h.01M15 17.5h.01" stroke-width="2.6"/>',
   share:'<path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M6 12v6.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5V12"/>',
   shield:'<path d="M12 3.2l7 2.6v5.6c0 4.3-2.9 7.4-7 9.4-4.1-2-7-5.1-7-9.4V5.8z"/><path d="M9 12l2.2 2.2L15.4 10"/>',
   git:'<circle cx="6.5" cy="6.5" r="2.4"/><circle cx="6.5" cy="17.5" r="2.4"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M6.5 8.9v6.2"/><path d="M17.5 11.9c0 3-3 2.6-5.2 3.4a4 4 0 0 0-1.6 1.1"/>'
@@ -5184,15 +5340,15 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
 /* ==================================================================
    版本 / 更新提醒 / 首次引导 / 通知
    ================================================================== */
-/* 版本号规则：主版本 + 修复序号，例 1.0.9-4 表示 1.0.9 的第 4 次修复 */
-const BASE_VERSION = '1.0.9';
-const BUILD_REV = 4;
-const APP_VERSION = BASE_VERSION + '-' + BUILD_REV;
+/* 版本号规则：主版本 + 修复序号，例 1.1.0-1 表示 1.1.0 的第 1 次修复；修复序号为 0 时省略后缀 */
+const BASE_VERSION = '1.1.0';
+const BUILD_REV = 0;
+const APP_VERSION = BASE_VERSION + (BUILD_REV ? '-' + BUILD_REV : '');
 const baseVer = v => String(v || '').split('-')[0];
 const revOf = v => { const m = String(v || '').match(/-(\d+)$/); return m ? parseInt(m[1], 10) || 0 : 0; };
 /* 安装包下载地址（网页版关于页 + 更新提醒里的入口都走这里） */
 const APK_DOWNLOAD_URL = 'https://pan.quark.cn/s/2002764d8599';
-const APK_RELEASE_URL = 'https://github.com/Cczmmb2425/LocNote/releases/tag/v1.0.9';
+const APK_RELEASE_URL = 'https://github.com/Cczmmb2425/LocNote/releases/tag/v1.1.0';
 /* 当前设备端：安卓壳里带 LocNoteNative 桥就是 Android，其余算 Web */
 const IS_ANDROID = (function(){
   try{ return !!(window.LocNoteNative && window.LocNoteNative.platform && window.LocNoteNative.platform() === 'android'); }
@@ -5202,6 +5358,17 @@ const PLATFORM_LABEL = IS_ANDROID ? 'Android' : 'Web';
 /* 第一个版本只写 release（显示「LocNote 正式发布」）；之后的版本写 intro 简介 +
    groups 分类分点，每条 type 为「新增」「调整」或「修复」：新增写加了什么，调整写原样+为什么改，修复写原来错在哪。 */
 const CHANGELOG = [
+  {
+    v:'1.1.0', date:'2026-12-13', beta:false,
+    highlight:'启用前需阅读并同意《用户服务协议》与《隐私政策》；首页顶部工具栏支持自定义排序与隐藏。',
+    items:[
+      { type:'新增', text:'首次启动时提供《用户服务协议》与《隐私政策》阅读入口，用户同意后方可进入应用；未同意时进入产品说明页，可再次发起同意流程。' },
+      { type:'新增', text:'在「设置 › 功能 › 首页顶部工具栏」中，可查看各按钮用途，通过拖动手柄调整顺序，并隐藏不需要的入口，支持恢复默认布局。' },
+      { type:'新增', text:'在「关于与更新」中可随时查阅两份协议，并可撤回同意；撤回后需重新同意方可继续使用。' },
+      { type:'优化', text:'更新历史文案调整为正式书面表述。' },
+      { type:'其他', text:'网页版与 Android 版同步发布。' }
+    ]
+  },
   {
     v:'1.0.9', date:'2026-12-11', beta:false,
     highlight:'首页支持扫一扫，扫物品二维码就能直接打开对应的物品。',
@@ -7462,6 +7629,305 @@ function hidBootMask(){
 }
 /* 兜底：万一初始化异常卡住，最多 15 秒也要放人进来，并退回系统字体 */
 setTimeout(()=>{ if(!bootGone){ try{ paintFont('system'); }catch(e){} hidBootMask(); } }, 15000);
+/* ==================================================================
+   协议同意门禁 / 协议正文 / 首页工具栏管理（v1.1.0）
+   ================================================================== */
+(function(){
+  const AGREE_TOS = 'ln-agree-tos';
+  const AGREE_PRIV = 'ln-agree-priv';
+  const agreedTos = ()=> lsGet(AGREE_TOS) === '1';
+  const agreedPriv = ()=> lsGet(AGREE_PRIV) === '1';
+  const agreedAll = ()=> agreedTos() && agreedPriv();
+
+  const AGREEMENTS = {
+    tos: {
+      title: '用户服务协议',
+      end: '生效日期：2026 年 12 月',
+      sections: [
+        { title: '前言', body:[
+          { p:'欢迎使用 LocNote（以下简称「本软件」）。本用户服务协议（以下简称「本协议」）是您（以下简称「用户」）与 LocNote 开发者之间，就使用本软件全部服务所订立的有效合约。' },
+          { p:'本软件为完全离线的本地工具，所有用户数据全程存储于用户本地设备，不上传、不联网、不收集用户任何个人信息。您下载、安装、打开、使用本软件，即代表您已仔细阅读、理解并完全同意本协议全部条款；若您不同意任意条款，请立即停止使用本软件。' }
+        ]},
+        { title: '1. 服务说明', body:[
+          { p:'1.1 LocNote 是一款本地物品位置记录管理工具，提供物品记录、分类管理、位置备注、照片留存、借出归还、回收站、本地搜索、个性化主题字体设置、加密备份与恢复等纯本地功能。' },
+          { p:'1.2 本软件分为网页版与 Android 离线版，默认全程离线可用，无后台数据上传、无云端服务器存储、无用户数据上报行为。' },
+          { p:'1.3 软件仅在用户主动操作「下载自定义字体」时产生网络请求，除此之外无任何自动联网、静默联网行为。' },
+          { p:'1.4 开发者有权在不影响核心离线功能的前提下，持续迭代更新、优化功能、修复漏洞并调整界面样式。' }
+        ]},
+        { title: '2. 用户权利与义务', body:[
+          { p:'2.1 用户有权在遵守本协议及法律法规的前提下，免费、永久使用本软件全部本地功能。' },
+          { p:'2.2 用户对自身设备内存储的所有物品数据、备份文件、图片备注内容享有全部所有权与控制权。' },
+          { p:'2.3 用户承诺不得利用本软件从事违法、违规、侵权或危害公共安全的行为，不得用于诈骗、非法存储违禁信息等违法场景。' },
+          { p:'2.4 用户需自行负责本地数据的备份、保存与保管；因用户误删除、设备损坏、格式化或自行篡改文件导致的数据丢失，开发者不承担责任。' },
+          { p:'2.5 用户禁止逆向工程、反编译、破解、二次封装、篡改源码后重新分发本软件，禁止将本软件用于商业盈利用途。' }
+        ]},
+        { title: '3. 免责声明', body:[
+          { p:'3.1 本软件以「现状可用」方式提供，无任何明示或暗示的担保，包括但不限于可用性、稳定性、安全性、适配性担保。' },
+          { p:'3.2 因用户设备系统故障、系统兼容问题、第三方工具干扰或用户操作失误导致的数据丢失、功能异常，开发者无需承担责任。' },
+          { p:'3.3 本软件不收集、不上传任何用户隐私与数据，相关风险由用户自行承担。' },
+          { p:'3.4 开发者不对用户存储的私密物品信息、个人资料的保密性承担兜底责任，用户需自行开启密码锁、加密备份做好防护。' }
+        ]},
+        { title: '4. 更新与修改', body:[
+          { p:'4.1 开发者可根据版本迭代需求更新本协议条款；更新后将通过软件更新公告、GitHub Release 页面公示，公示后即生效。' },
+          { p:'4.2 用户继续使用软件，即视为接受更新后的协议条款。' }
+        ]},
+        { title: '5. 服务终止', body:[
+          { p:'5.1 用户可随时通过卸载软件、停止使用服务的方式终止本协议。' },
+          { p:'5.2 若用户存在违规使用、恶意篡改、商用分发等行为，开发者有权终止其使用资格。' }
+        ]},
+        { title: '6. 其他', body:[
+          { p:'6.1 本协议适用中华人民共和国法律。' },
+          { p:'6.2 若本协议部分条款被认定为无效，不影响其余条款的法律效力。' },
+          { p:'6.3 本协议最终解释权归 LocNote 开发者所有。' }
+        ]}
+      ]
+    },
+    priv: {
+      title: '隐私政策',
+      end: '生效日期：2026 年 12 月',
+      sections: [
+        { title: '前言', body:[
+          { p:'为严格保护用户个人信息与数据安全，遵循《中华人民共和国个人信息保护法》《中华人民共和国网络安全法》《网络数据安全管理条例》相关合规要求，结合 LocNote 纯本地离线、零上传、零采集的产品特性，制定本隐私政策。本政策将向您清晰说明本软件的数据处理、存储、保护与权限使用规则；您使用本软件，即表示同意本隐私政策全部内容。' }
+        ]},
+        { title: '1. 数据收集与使用规则', body:[
+          { h:'1.1 不主动收集任何个人信息' },
+          { p:'本软件不会收集您的姓名、手机号、身份证号、地理位置、设备标识、相册、通讯录、应用列表等个人隐私信息，无任何静默采集、后台采集行为。' },
+          { h:'1.2 仅存储用户主动录入的本地业务数据' },
+          { p:'仅在您主动使用功能时，在您的本地设备内存储以下数据，全程不上传云端：' },
+          { ul:['物品名称、存放位置、分类标签、备注文字','您主动上传的物品图片、借出归还记录','自定义主题、字体、字号、开关等个性化配置','本地回收站数据、位置历史记录'] },
+          { h:'1.3 数据使用范围' },
+          { p:'所有本地数据仅用于为您提供软件本地功能服务，仅在设备内运行调用，不用于大数据分析、用户画像、广告推送或隐私采集。' }
+        ]},
+        { title: '2. 数据存储与安全保护', body:[
+          { p:'2.1 存储机制：采用 IndexedDB、localStorage 与内存三级降级本地存储方案，所有数据永久留存本地设备，无云端服务器。' },
+          { p:'2.2 加密保护：用户导出的备份文件采用 AES-GCM 加密算法，需专属密钥方可恢复，保障备份数据安全。' },
+          { p:'2.3 权限隔离：内置物品锁密码、备份加密密码两套独立安全机制，防止本地数据被他人随意查看。' },
+          { p:'2.4 数据留存期限：数据留存时长完全由用户决定，用户可随时手动删除单条数据、清空全部数据或清空回收站。' }
+        ]},
+        { title: '3. 网络权限使用说明', body:[
+          { p:'3.1 本软件默认纯离线运行，无任何自动联网、后台联网、数据上传行为。' },
+          { p:'3.2 唯一联网场景：仅用户主动点击下载自定义字体时发起网络请求，仅用于获取字体资源，不携带任何用户数据、不上报任何信息。' },
+          { p:'3.3 无后台上传、无日志上报、无崩溃统计、无用户行为采集。' }
+        ]},
+        { title: '4. 数据共享、转让与披露', body:[
+          { p:'4.1 本软件绝不共享、转让、出售用户任何本地数据。' },
+          { p:'4.2 无第三方 SDK、无第三方统计、无第三方广告组件，不存在数据对外流转场景。' },
+          { p:'4.3 仅在法律法规强制要求、司法机关合法调取的法定场景下，依规配合处理。' }
+        ]},
+        { title: '5. 未成年人保护', body:[
+          { p:'5.1 本软件面向全年龄段用户开放，不会主动收集未成年人个人信息。' },
+          { p:'5.2 未满 14 周岁的未成年人请在监护人陪同、同意及指导下使用本软件，监护人可监督未成年人的数据使用与存储行为。' }
+        ]},
+        { title: '6. 用户个人权利', body:[
+          { p:'基于法律法规，您对本地数据享有以下全部权利：' },
+          { ul:['知情权：您可随时查阅本完整隐私政策，知晓全部数据处理规则。','删除权：可随时删除任意物品记录、清空全部本地数据、清空回收站、重置软件配置。','控制权：自主决定是否导出加密备份，自主保管密钥，自主管理所有本地数据。','卸载权：随时卸载软件，卸载后本地未保留缓存的数据将无法找回。'] }
+        ]},
+        { title: '7. 政策更新', body:[
+          { p:'7.1 开发者可根据产品迭代、法律法规更新适时修订本隐私政策。' },
+          { p:'7.2 政策更新后将通过 GitHub Release、软件更新公告公示，公示后即刻生效，持续使用即视为接受新版政策。' }
+        ]},
+        { title: '8. 联系与反馈', body:[
+          { p:'如您对本隐私政策、数据安全有疑问、建议或反馈，可通过 LocNote 内置反馈渠道或 GitHub Issues 进行咨询。' }
+        ]},
+        { title: '9. 附则', body:[
+          { p:'9.1 本隐私政策仅适用于 LocNote 网页版、Android 离线版全部产品形态。' },
+          { p:'9.2 本政策受中华人民共和国法律管辖。' },
+          { p:'9.3 本隐私政策最终解释权归 LocNote 开发者所有。' }
+        ]}
+      ]
+    }
+  };
+
+  function agreeHTML(doc){
+    let h = '';
+    doc.sections.forEach(sec=>{
+      h += '<h3>' + sec.title + '</h3>';
+      (sec.body || []).forEach(b=>{
+        if(b.h) h += '<h4>' + b.h + '</h4>';
+        if(b.p) h += '<p>' + b.p + '</p>';
+        if(b.ul) h += '<ul>' + b.ul.map(li=>'<li>' + li + '</li>').join('') + '</ul>';
+      });
+    });
+    h += '<p class="sec-end">' + doc.end + '</p>';
+    return h;
+  }
+
+  function gateShow(which){
+    const g = $('#gate');
+    if(!g) return;
+    g.classList.add('open');
+    $('#gateConsent').hidden = which === 'land';
+    $('#gateLand').hidden = which !== 'land';
+    document.body.style.overflow = 'hidden';
+  }
+  function gateHide(){
+    const g = $('#gate');
+    if(!g) return;
+    g.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function openAgree(which){
+    const doc = AGREEMENTS[which];
+    if(!doc) return;
+    $('#agreeHead').textContent = doc.title;
+    $('#agreeBody').innerHTML = agreeHTML(doc);
+    const sheet = $('#sheetAgree');
+    sheet.style.zIndex = 10020;
+    openSheet(sheet);
+  }
+
+  if($('#gateAgree')){
+    $('#gateAgree').onclick = ()=>{
+      lsSet(AGREE_TOS, '1'); lsSet(AGREE_PRIV, '1');
+      gateHide(); refreshAgreeStatus();
+    };
+    $('#gateDisagree').onclick = ()=> gateShow('land');
+    $('#gateStart').onclick = ()=> gateShow('consent');
+    $('#gateDocTos').onclick = ()=> openAgree('tos');
+    $('#gateDocPriv').onclick = ()=> openAgree('priv');
+  }
+
+  function refreshAgreeStatus(){
+    const el = $('#agreeStatus');
+    if(el) el.textContent = agreedAll() ? '当前状态：已同意《用户服务协议》与《隐私政策》' : '当前状态：尚未同意两份协议';
+  }
+  if($('#btnViewTos')) $('#btnViewTos').onclick = ()=> openAgree('tos');
+  if($('#btnViewPriv')) $('#btnViewPriv').onclick = ()=> openAgree('priv');
+  if($('#btnWithdraw')){
+    $('#btnWithdraw').onclick = async ()=>{
+      const ok = await askConfirm({
+        title: '撤回同意',
+        message: '撤回后将无法继续使用 LocNote，需重新阅读并同意两份协议后才能进入。',
+        okText: '撤回同意'
+      });
+      if(!ok) return;
+      lsSet(AGREE_TOS, '0'); lsSet(AGREE_PRIV, '0');
+      closeSheets();
+      refreshAgreeStatus();
+      gateShow('consent');
+    };
+  }
+  refreshAgreeStatus();
+  setTimeout(()=>{ if(!agreedAll()) gateShow('consent'); }, 260);
+
+  /* ---------------- 首页顶部工具栏管理 ---------------- */
+  const TOOLS = [
+    { id:'scan',    icon:'scan',    name:'扫一扫',     desc:'扫描物品二维码，直接打开对应的物品记录' },
+    { id:'layout',  icon:'list',    name:'首页布局',   desc:'在列表、小卡片、大卡片三种布局之间切换' },
+    { id:'batch',   icon:'checks',  name:'批量管理',   desc:'一次性选中多件物品，进行加锁、分类或删除' },
+    { id:'backup',  icon:'settings',name:'设置',       desc:'进入设置面板，调整外观、功能、安全与隐私等选项' }
+  ];
+  const TB_ORDER = 'ln-tb-order';
+  const TB_HIDDEN = 'ln-tb-hidden';
+  const TB_EL = { scan:'btnScan', layout:'btnLayout', batch:'btnBatch', backup:'btnBackup' };
+
+  function tbLoad(){
+    const allIds = TOOLS.map(t=>t.id);
+    const order = (lsGet(TB_ORDER) || '').split(',').filter(x=> allIds.includes(x));
+    const hidden = (lsGet(TB_HIDDEN) || '').split(',').filter(x=> allIds.includes(x));
+    let visible = order.length ? order : allIds.slice();
+    visible = visible.filter(x=> !hidden.includes(x));
+    allIds.forEach(x=>{ if(!visible.includes(x) && !hidden.includes(x)) visible.push(x); });
+    return { visible, hidden };
+  }
+  function tbSave(visible, hidden){
+    lsSet(TB_ORDER, visible.join(','));
+    lsSet(TB_HIDDEN, hidden.join(','));
+  }
+  function applyToolbar(){
+    const { visible } = tbLoad();
+    const acts = document.querySelector('.top-acts');
+    if(!acts) return;
+    const el = {};
+    TOOLS.forEach(t=>{ el[t.id] = document.getElementById(TB_EL[t.id]); });
+    visible.forEach(id=>{ if(el[id]){ el[id].hidden = false; acts.appendChild(el[id]); } });
+    TOOLS.forEach(t=>{ if(!visible.includes(t.id) && el[t.id]) el[t.id].hidden = true; });
+  }
+
+  function tbRow(id, isHidden){
+    const t = TOOLS.find(x=>x.id === id);
+    const row = document.createElement('div');
+    row.className = 'tb-row';
+    row.dataset.id = id;
+    row.innerHTML =
+      '<div class="tb-handle">' + ic('grip', 19) + '</div>' +
+      '<div class="tb-ic">' + ic(t.icon, 18) + '</div>' +
+      '<div class="tb-main"><div class="tb-name"></div><div class="tb-desc"></div></div>' +
+      (isHidden
+        ? '<button class="tb-restore" aria-label="恢复显示">' + ic('plus', 17) + '</button>'
+        : '<button class="tb-del" aria-label="隐藏">' + ic('close', 15) + '</button>');
+    row.querySelector('.tb-name').textContent = t.name;
+    row.querySelector('.tb-desc').textContent = t.desc;
+    if(isHidden){
+      row.querySelector('.tb-restore').onclick = ()=>{
+        const cur = tbLoad();
+        tbSave(cur.visible.concat(id), cur.hidden.filter(h=> h !== id));
+        tbRender(); applyToolbar();
+      };
+    }else{
+      row.querySelector('.tb-del').onclick = ()=>{
+        const cur = tbLoad();
+        tbSave(cur.visible.filter(v=> v !== id), cur.hidden.concat(id));
+        tbRender(); applyToolbar();
+      };
+      attachDrag(row);
+    }
+    return row;
+  }
+  function attachDrag(row){
+    const handle = row.querySelector('.tb-handle');
+    const list = $('#tbList');
+    let dragging = false;
+    handle.addEventListener('pointerdown', e=>{
+      dragging = true;
+      row.classList.add('dragging');
+      try{ handle.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    handle.addEventListener('pointermove', ()=>{
+      if(!dragging) return;
+      const rows = [...list.querySelectorAll('.tb-row')];
+      const mid = r=> r.getBoundingClientRect().top + r.getBoundingClientRect().height / 2;
+      const y = row.getBoundingClientRect().top + row.getBoundingClientRect().height / 2;
+      let placed = false;
+      for(const r of rows){
+        if(r === row) continue;
+        if(y < mid(r)){ list.insertBefore(row, r); placed = true; break; }
+      }
+      if(!placed) list.appendChild(row);
+    });
+    const end = ()=>{
+      if(!dragging) return;
+      dragging = false;
+      row.classList.remove('dragging');
+      const visible = [...list.querySelectorAll('.tb-row')].map(r=> r.dataset.id);
+      const cur = tbLoad();
+      tbSave(visible, cur.hidden);
+      applyToolbar();
+    };
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+  }
+  function tbRender(){
+    const cur = tbLoad();
+    const list = $('#tbList'), hiddenBox = $('#tbHidden');
+    list.innerHTML = ''; hiddenBox.innerHTML = '';
+    cur.visible.forEach(id=> list.appendChild(tbRow(id, false)));
+    $('#tbHiddenTitle').hidden = !cur.hidden.length;
+    if(cur.hidden.length){
+      cur.hidden.forEach(id=> hiddenBox.appendChild(tbRow(id, true)));
+    }else{
+      hiddenBox.innerHTML = '<div class="tb-empty">没有已隐藏的按钮</div>';
+    }
+  }
+  if($('#btnToolbarMgr')){
+    $('#btnToolbarMgr').onclick = ()=>{ tbRender(); openSheet($('#sheetToolbar')); };
+    $('#tbReset').onclick = ()=>{
+      lsSet(TB_ORDER, ''); lsSet(TB_HIDDEN, '');
+      tbRender(); applyToolbar();
+    };
+  }
+  applyToolbar();
+})();
 </script>
 </body>
 </html>
