@@ -1334,6 +1334,18 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
 .tb-sec-title{font-size:12px;color:var(--muted);font-weight:600;margin:18px 2px 8px}
 .tb-empty{font-size:12.5px;color:var(--muted);text-align:center;padding:18px 10px}
 .tb-hint{font-size:11.5px;color:var(--muted);line-height:1.7;margin:6px 2px 14px}
+/* 新版本检测 */
+.nv-mute{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font-size:12.5px;padding:6px 10px}
+.nv-mute:active{opacity:.6}
+.dl-opt{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);text-align:left}
+.dl-opt:active{transform:scale(.985)}
+.dl-ic{flex:0 0 auto;width:36px;height:36px;border-radius:12px;background:var(--primary-soft);color:var(--primary);
+  display:flex;align-items:center;justify-content:center}
+.dl-main{flex:1 1 auto;min-width:0}
+.dl-main b{display:block;font-size:14px;font-weight:600}
+.dl-main i{display:block;font-size:11.5px;color:var(--muted);font-style:normal;margin-top:2px}
+.dl-ar{flex:0 0 auto;color:var(--muted);font-size:18px}
 
 </style>
 <script>
@@ -1708,9 +1720,15 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
         </div>
         <button class="btn btn-ghost" id="btnDue" style="margin-top:10px">查看到期清单</button>
       </div>
-      <div class="set-item" data-key="更新提醒 gengxin tixing gxtx 版本 banben bb 更新内容 neirong">
+      <div class="set-item" data-key="更新软件 gengxin ruanjian gxrj 新版本 xinbanben 检查更新 jiancha gengxin jcgx">
         <div class="switch-row">
-          <div><div class="t">更新提醒</div><div class="d">有新版本时提示你一次</div></div>
+          <div><div class="t">更新软件</div><div class="d">检测到新版本后提醒您进行更新</div></div>
+          <div class="switch on" id="nSoft"></div>
+        </div>
+      </div>
+      <div class="set-item" data-key="更新内容提醒 gengxin neirong tixing gxnrtx 版本 banben bb 更新日志 rizhi">
+        <div class="switch-row">
+          <div><div class="t">更新内容提醒</div><div class="d">软件更新后提示本次更新内容</div></div>
           <div class="switch" id="nUpdate"></div>
         </div>
         <div class="notify-sub" id="nUpdateMode" hidden>
@@ -1796,6 +1814,9 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
             <div class="about-dev">Developed By Cczmmb_2425</div>
           </div>
         </div>
+      </div>
+      <div class="set-item" data-key="检查更新 jiancha gengxin jcgx 版本 banben bb 最新版本 zuixin">
+        <button class="btn btn-ghost" id="btnCheckUpd"><span data-ic="download" data-size="17"></span> 检查更新</button>
       </div>
       <div class="set-item" id="apkItem" data-key="下载 xiazai xz 安卓 anzhuo 安装包 anzhuangbao android apk">
         <button class="btn btn-ghost" id="btnDownloadApk"><span data-ic="download" data-size="17"></span> 下载 Android 版</button>
@@ -2334,6 +2355,36 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
     <div class="up-list" id="upList"></div>
     <p id="upHint" hidden>详细更新内容可在「设置 › 关于 › 更新历史」查看。</p>
     <button class="btn btn-primary" id="upOk">知道了</button>
+  </div>
+</div>
+
+<!-- ============ 检测到新版本 ============ -->
+<div class="modal" id="newVerModal">
+  <div class="modal-card">
+    <h3>检测到新的版本</h3>
+    <p class="sub" id="nvSub">当前版本</p>
+    <button class="btn btn-primary" id="nvUpdate">立即更新</button>
+    <button class="btn btn-ghost" id="nvLater" style="margin-top:10px">稍后</button>
+    <button class="nv-mute" id="nvMute">不再提醒</button>
+  </div>
+</div>
+
+<!-- ============ 选择下载方式 ============ -->
+<div class="modal" id="dlModal">
+  <div class="modal-card">
+    <h3>选择下载方式</h3>
+    <p class="sub">安装包约 350KB，下载后覆盖安装即可</p>
+    <button class="dl-opt" id="dlGithub">
+      <span class="dl-ic"><span data-ic="git" data-size="18"></span></span>
+      <span class="dl-main"><b>GitHub</b><i>从 Release 页面下载</i></span>
+      <span class="dl-ar">›</span>
+    </button>
+    <button class="dl-opt" id="dlQuark" style="margin-top:10px">
+      <span class="dl-ic"><span data-ic="download" data-size="18"></span></span>
+      <span class="dl-main"><b>夸克网盘</b><i>境内访问更稳定</i></span>
+      <span class="dl-ar">›</span>
+    </button>
+    <button class="lock-cancel" id="dlCancel">取消</button>
   </div>
 </div>
 
@@ -5340,7 +5391,7 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.0-1 表示 1.1.0 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.1.0';
-const BUILD_REV = 1;
+const BUILD_REV = 2;
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '-' + BUILD_REV : '');
 const baseVer = v => String(v || '').split('-')[0];
 const revOf = v => { const m = String(v || '').match(/-(\d+)$/); return m ? parseInt(m[1], 10) || 0 : 0; };
@@ -5358,12 +5409,14 @@ const PLATFORM_LABEL = IS_ANDROID ? 'Android' : 'Web';
 const CHANGELOG = [
   {
     v:'1.1.0', date:'2026-12-13', beta:false,
-    highlight:'新增《用户服务协议》与《隐私政策》同意流程；设置中可定制首页工具栏。',
+    highlight:'新增版本检查与更新提醒，安卓端每次启动自动检测新版本。',
     items:[
       { type:'新增', text:'新增《用户服务协议》与《隐私政策》，首次启动须同意后方可使用，可在「关于与更新」中查阅或撤回同意。' },
       { type:'新增', text:'新增「定制工具栏」，可查看按钮用途、调整顺序与隐藏入口，并支持恢复默认布局。' },
+      { type:'新增', text:'新增版本检查：安卓端启动时与线上最新版本比对，可选择立即更新（GitHub 或夸克网盘）、稍后或不再提醒；设置中亦可手动检查更新。' },
       { type:'优化', text:'精简设置项说明文字，去除口语化表述。' },
       { type:'优化', text:'工具栏排序改为上移、下移按钮，修复手机端无法拖动排序的问题。' },
+      { type:'优化', text:'提醒项拆分为「更新软件」与「更新内容提醒」，分别控制新版本提醒与更新后内容提示。' },
       { type:'其他', text:'Android 安装包包名变更为 com.github.cczmmb2425.locnote。' }
     ]
   },
@@ -5571,13 +5624,14 @@ function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
 function getNotify(){
   let c = null;
   try{ c = JSON.parse(lsGet(NOTIFY_KEY) || 'null'); }catch(e){ c = null; }
-  return Object.assign({ update:true, updateMode:'full', backup:true }, c || {});
+  return Object.assign({ update:true, updateMode:'full', backup:true, soft:true }, c || {});
 }
 function setNotify(n){ lsSet(NOTIFY_KEY, JSON.stringify(n)); }
 
 function renderNotifyUI(){
   const n = getNotify();
   $('#nUpdate').classList.toggle('on', !!n.update);
+  if($('#nSoft')) $('#nSoft').classList.toggle('on', n.soft !== false && lsGet(MUTE_KEY) !== '1');
   $('#nBackup').classList.toggle('on', !!n.backup);
   $('#nUpdateMode').hidden = !n.update;
   document.querySelectorAll('#nUpdateMode .n-opt').forEach(b=>{
@@ -7627,6 +7681,118 @@ function hidBootMask(){
 }
 /* 兜底：万一初始化异常卡住，最多 15 秒也要放人进来，并退回系统字体 */
 setTimeout(()=>{ if(!bootGone){ try{ paintFont('system'); }catch(e){} hidBootMask(); } }, 15000);
+/* ==================================================================
+   检查更新（v1.1.0-2）
+   远端版本号取自仓库根目录的 version.json，取不到则回退解析网页版源码
+   ================================================================== */
+const MUTE_KEY = 'ln-upd-mute';
+const REMOTE_VER_JSON = 'https://cczmmb2425.github.io/LocNote/version.json';
+const REMOTE_PAGE_URL = 'https://cczmmb2425.github.io/LocNote/';
+
+function verCmp(a, b){
+  const pa = String(a || '').split('-'), pb = String(b || '').split('-');
+  const xa = (pa[0] || '0').split('.').map(n=> parseInt(n, 10) || 0);
+  const xb = (pb[0] || '0').split('.').map(n=> parseInt(n, 10) || 0);
+  for(let i = 0; i < Math.max(xa.length, xb.length); i++){
+    const x = xa[i] || 0, y = xb[i] || 0;
+    if(x !== y) return x > y ? 1 : -1;
+  }
+  const ra = parseInt(pa[1] || '0', 10) || 0;
+  const rb = parseInt(pb[1] || '0', 10) || 0;
+  return ra === rb ? 0 : (ra > rb ? 1 : -1);
+}
+async function fetchLatestVer(){
+  try{
+    const r = await fetch(REMOTE_VER_JSON + '?t=' + Date.now(), { cache:'no-store' });
+    if(r.ok){
+      const j = await r.json();
+      if(j && j.version) return String(j.version).replace(/^v/i, '');
+    }
+  }catch(e){}
+  try{
+    const r = await fetch(REMOTE_PAGE_URL + '?t=' + Date.now(), { cache:'no-store' });
+    if(r.ok){
+      const t = await r.text();
+      const bv = (t.match(/BASE_VERSION\s*=\s*'([^']+)'/) || [])[1];
+      const rv = (t.match(/BUILD_REV\s*=\s*(\d+)/) || [])[1];
+      if(bv) return bv + (rv && rv !== '0' ? '-' + rv : '');
+    }
+  }catch(e){}
+  return '';
+}
+function openNewVer(v){
+  $('#nvSub').textContent = '当前版本 v' + APP_VERSION + ' · 最新版本 v' + v;
+  $('#newVerModal').classList.add('open');
+}
+async function checkUpdate(manual){
+  if(manual) toast('正在检查更新…');
+  const v = await fetchLatestVer();
+  if(!v){
+    if(manual) toast('检查失败，请检查网络后重试');
+    return;
+  }
+  if(verCmp(v, APP_VERSION) <= 0){
+    if(manual) toast('🎉 当前使用的是最新版本！');
+    return;
+  }
+  openNewVer(v);
+}
+if($('#btnCheckUpd')) $('#btnCheckUpd').onclick = ()=> checkUpdate(true);
+if($('#nvUpdate')) $('#nvUpdate').onclick = ()=>{
+  $('#newVerModal').classList.remove('open');
+  $('#dlModal').classList.add('open');
+};
+if($('#nvLater')) $('#nvLater').onclick = ()=> $('#newVerModal').classList.remove('open');
+if($('#nvMute')) $('#nvMute').onclick = async ()=>{
+  $('#newVerModal').classList.remove('open');
+  const ok = await askConfirm({
+    title: '确定要关闭提醒吗？',
+    message: '关闭后将不再接收最新的功能和安全更新。后续您可以在设置-提醒-更新软件中更改此设置。',
+    okText: '确定关闭'
+  });
+  if(!ok){ $('#newVerModal').classList.add('open'); return; }
+  lsSet(MUTE_KEY, '1');
+  const n = getNotify(); n.soft = false; setNotify(n);
+  renderNotifyUI();
+  toast('已关闭更新提醒');
+};
+if($('#dlGithub')) $('#dlGithub').onclick = ()=>{
+  $('#dlModal').classList.remove('open');
+  openExternal(APK_RELEASE_URL, 'GitHub 发布页');
+};
+if($('#dlQuark')) $('#dlQuark').onclick = ()=>{
+  $('#dlModal').classList.remove('open');
+  openExternal(APK_DOWNLOAD_URL, '夸克网盘');
+};
+if($('#dlCancel')) $('#dlCancel').onclick = ()=> $('#dlModal').classList.remove('open');
+if($('#dlModal')) $('#dlModal').addEventListener('click', e=>{ if(e.target.id === 'dlModal') $('#dlModal').classList.remove('open'); });
+if($('#newVerModal')) $('#newVerModal').addEventListener('click', e=>{ if(e.target.id === 'newVerModal') $('#newVerModal').classList.remove('open'); });
+if($('#nSoft')) $('#nSoft').onclick = async ()=>{
+  const n = getNotify();
+  if(n.soft !== false){ 
+    const ok = await askConfirm({
+      title: '确定要关闭提醒吗？',
+      message: '关闭后将不再接收最新的功能和安全更新。后续您可以在设置-提醒-更新软件中更改此设置。',
+      okText: '确定关闭'
+    });
+    if(!ok) return;
+    n.soft = false; lsSet(MUTE_KEY, '1');
+  }else{
+    n.soft = true; lsSet(MUTE_KEY, '0');
+  }
+  setNotify(n); renderNotifyUI();
+  toast(n.soft ? '已开启更新软件提醒' : '已关闭更新提醒');
+};
+/* 安卓端每次启动静默检查一次；网页版打开的永远是最新版本，无需检查 */
+setTimeout(()=>{
+  if(!IS_ANDROID) return;
+  if(lsGet(MUTE_KEY) === '1') return;
+  if(getNotify().soft === false) return;
+  const g = $('#gate');
+  if(g && g.classList.contains('open')) return;
+  checkUpdate(false);
+}, 2200);
+
 /* ==================================================================
    协议同意门禁 / 协议正文 / 首页工具栏管理（v1.1.0）
    ================================================================== */
