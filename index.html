@@ -1445,11 +1445,14 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
 .tag-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .tag-pill{font-size:11px;line-height:1.5;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
 .tag-pill.on{background:var(--primary);color:#fff;border-color:var(--primary)}
-.fx-row{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.fx-row{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.fx-sel{flex:none;font-size:13px;padding:8px 26px 8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--fg);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a94a6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 7px center;background-size:13px}
+.fx-sel.on{border-color:var(--primary);color:var(--primary)}
+.fx-clear{flex:none;font-size:12.5px;padding:8px 12px;border-radius:12px;background:transparent;border:1px solid var(--line);color:var(--muted)}
 .fx-row::-webkit-scrollbar{display:none}
 .fx-chip{flex:none;font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
 .fx-chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
-.hist-row{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px}
+.hist-row{display:none;flex-wrap:wrap;gap:6px;padding:0 0 8px}
 .hist-chip{font-size:12px;padding:5px 11px;border-radius:999px;background:var(--primary-soft);color:var(--primary);border:none}
 .ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
 .ov-card{background:var(--bg);border-radius:15px;padding:12px 14px}
@@ -1457,9 +1460,6 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
 .ov-card span{font-size:12px;color:var(--muted)}
 .ov-line{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
 .ov-line:last-child{border-bottom:none}
-.quick-dock{position:fixed;right:16px;bottom:172px;display:flex;flex-direction:column;gap:10px;z-index:40}
-.qd-btn{width:46px;height:46px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--primary);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(20,35,60,.10)}
-.qd-btn:active{transform:scale(.94)}
 .log-sub{font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.4px}
 .log-li.hot{background:rgba(var(--primary-rgb),.07);border-radius:10px;padding:6px 8px;margin:2px 0}
 .log-li.hot b.log-tag{box-shadow:0 0 0 3px rgba(var(--primary-rgb),.14)}
@@ -1534,7 +1534,7 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
   <div class="filters">
     <div class="chips" id="catChips"></div>
   </div>
-  <div class="filters" id="fxWrap" style="padding-top:2px">
+  <div class="filters" id="fxWrap" style="padding-top:6px">
     <div class="fx-row" id="fxRow"></div>
     <div class="hist-row" id="histRow"></div>
   </div>
@@ -1557,7 +1557,6 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
   </div>
 </div>
 
-<div class="quick-dock" id="quickDock" hidden></div>
 <button class="fab ai-fab" id="btnAI" aria-label="小N助手">✨</button>
 <button class="fab" id="btnAdd" aria-label="新增物品"><span data-ic="plus" data-size="26"></span></button>
 
@@ -3372,6 +3371,7 @@ function renderDetail(item){
 
   const tags = [
     item.category && item.category !== '未分类' ? `<span class="tag">${catEmoji(item.category)} ${esc(item.category)}</span>` : '',
+    (item.tags || []).filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join(''),
     item.geo ? `<span class="tag gps">含 GPS 坐标</span>` : '',
     isLocked(item) ? `<span class="tag locktag">${ic('lock', 12)} 已加锁</span>` : ''
   ].filter(Boolean).join('');
@@ -4737,7 +4737,7 @@ const SET_GROUPS = {
   look  : [['概览',['概览']], ['主题与配色',['深色模式','主题色']], ['首页布局',['首页布局']], ['字体与显示',['字体','字体大小']], ['动画与性能',['性能']]],
   safe  : [['物品锁',['物品锁']], ['数据与备份',['数据迁移','备份模式']], ['回收站',['回收站']], ['下载与存储',['下载位置']], ['危险操作',['清空']]],
   notify: [['到期与提醒',['到期提醒']], ['更新内容',['更新内容提醒']], ['其它提醒',['备份提醒','首次提示']]],
-  feat  : [['交互手法',['手势']], ['二维码',['二维码']], ['工具栏与按钮',['定制工具栏','悬浮按钮','快捷']]],
+  feat  : [['交互手法',['手势']], ['二维码',['二维码']], ['工具栏与按钮',['定制工具栏','悬浮按钮']]],
   ai    : [['助手与能力',['小N助手']], ['智能盘点',['盘点']], ['助手设置',['小N助手设置']]],
   about : [['使用统计',['访问量']], ['应用信息',['关于']], ['更新与下载',['检查更新','下载','更新历史']], ['协议与隐私',['协议','隐私']], ['其它',['开源','分享','新手引导','反馈']]]
 };
@@ -6033,7 +6033,7 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.1_1 表示 1.1.1 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.1.3';
-const BUILD_REV = 0;
+const BUILD_REV = 1;
 /* 版本号格式：vx.x.x_x，主版本与修复序号之间用下划线 */
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '_' + BUILD_REV : '');
 const baseVer = v => String(v || '').split(/[_-]/)[0];
@@ -6058,7 +6058,7 @@ const CHANGELOG = [
       { cat:'新增', items:[
         { sub:'看图', type:'新增', hot:true, text:'图片预览支持双指缩放，放大后可以拖动看细节，双击也能快速放大。' },
         { sub:'看图', type:'新增', hot:true, text:'同一件物品有多张照片时，左右滑动就能翻到下一张。' },
-        { sub:'搜索', type:'新增', hot:true, text:'搜索框下面多了「筛选」：可以按时间、是否借出、是否已取走、标签组合筛选，和关键词一起用。' },
+        { sub:'搜索', type:'新增', hot:true, text:'筛选换成搜索框下面一排下拉：时间、借出、是否已取走、标签，选完立即生效，也能一键清空。' },
         { sub:'搜索', type:'新增', text:'记住最近搜过的词，点一下就能再搜一次。筛选和搜索历史都能在设置 › 功能里单独关闭。' },
         { sub:'整理', type:'新增', hot:true, text:'标签：一件物品可以同时打「易碎」「贵重」「备用」多个标签，和固定归属的分类分开，也能按标签筛。' },
         { sub:'整理', type:'新增', hot:true, text:'清单模式：一行一件，点一下打勾，顶部显示已核对多少件，适合盘点。' },
@@ -6067,14 +6067,12 @@ const CHANGELOG = [
         { sub:'数据', type:'新增', text:'支持导入 CSV 表格，从 Excel 或别的表格软件把物品清单搬过来。' },
         { sub:'数据', type:'新增', text:'数据迁移多了一个来源：LocNote 早期内测版导出的未加密 JSON。1.0.4 及以后的备份本来就能正常导入，不用换这个入口。' },
         { sub:'概览', type:'新增', hot:true, text:'设置里新增「概览」：物品总数、分类数量、已借出、已取走一眼看清，还能生成一张统计海报分享。' },
-        { sub:'个性化', type:'新增', text:'首页快捷动作可以自选：扫码新增、快速记位置，不想要可以关掉。' }
       ]},
       { cat:'优化', items:[
         { sub:'看图', type:'修复', hot:true, text:'图片下面的工具栏之前偶尔点不到，现在稳住了，按钮位置也往上抬了一点，不再贴着手势条。' },
         { sub:'看图', type:'修复', text:'缩放和拖动改成按屏幕刷新率重绘，滑动和放大不再一顿一顿的。' },
         { sub:'下载', type:'优化', hot:true, text:'导出文件、保存的图片和生成的海报都会真正存进下载目录，不会只留在缓存里；安卓端可以在设置 › 安全与数据 › 下载位置里换目录。' },
         { sub:'下载', type:'优化', text:'设置里的「下载 Android 版」现在会弹出 GitHub 和夸克网盘两个渠道的窗口，和更新提醒里的一致。' },
-        { sub:'界面', type:'优化', hot:true, text:'更新日志按「新增 / 优化 / 修复」分组，组内再分小类，配上图标，重要的更新会用主题色标出来并排在前面。' },
         { sub:'界面', type:'优化', text:'二维码下面加了一层白色圆角底板，深色模式下也能清楚扫出来。' },
         { sub:'界面', type:'调整', text:'数据迁移换了图标，不再像返回按钮；导入导出的格式列表也去掉了多余的多选框。' },
         { sub:'界面', type:'调整', text:'数据迁移里逐件勾选物品时不再整页刷新，点一下只变那一行。' }
@@ -6407,7 +6405,7 @@ function logHighlightHTML(cur){
 }
 function logBodyHTML(cur){
   if(cur.release) return `<div class="log-release">${esc(cur.release)}</div>`;
-  return logHighlightHTML(cur) + (cur.groups && cur.groups.length ? logGroupsHTML(cur) : logItemsHTML(cur));
+  return logHighlightHTML(cur) + logItemsHTML(cur);
 }
 const LOG_CAT_ICON = { '新增':'plus', '优化':'check', '修复':'shield', '调整':'move', '安全':'shield', '个性化':'settings', '数据':'folder', '性能':'torch' };
 function logGroupsHTML(cur){
@@ -8962,30 +8960,52 @@ function renderFxBody(){
 function renderFx(){
   const wrap = Q('#fxWrap'), row = Q('#fxRow');
   if(!wrap || !row) return;
-  const showHist = histEnabled() && histGet().length > 0;
-  wrap.style.display = (fxEnabled() || showHist) ? '' : 'none';
+  const useHist = histEnabled() && histGet().length > 0;
+  wrap.style.display = (fxEnabled() || useHist) ? '' : 'none';
   row.style.display = fxEnabled() ? '' : 'none';
   if(!fxEnabled()){ row.innerHTML = ''; renderHist(); return; }
   const f = window.__fxState;
+  const tg = allTags();
+  const sel = (k, opts, cur) => `<select class="fx-sel${cur && opts[0][0] !== cur ? ' on' : ''}" data-fxk="${k}" aria-label="${k}">`
+    + opts.map(o => `<option value="${esc(o[0])}"${o[0] === cur ? ' selected' : ''}>${esc(o[1])}</option>`).join('')
+    + '</select>';
   const n = fxCount();
-  const items = [];
-  items.push({ k:'open', t: n ? '筛选 · ' + n : '筛选', on: !!n });
-  if(f.time !== 'all') items.push({ k:'time', t: (TIME_OPTS.find(x => x[0] === f.time) || ['',''])[1], on:true });
-  if(f.loan !== 'any') items.push({ k:'loan', t: f.loan === 'yes' ? '已借出' : '未借出', on:true });
-  if(f.taken !== 'any') items.push({ k:'taken', t: f.taken === 'yes' ? '已取走' : '在原位', on:true });
-  (f.tags || []).forEach(t => items.push({ k:'tag', t:'#' + t, on:true }));
-  row.innerHTML = items.map(o => `<button class="fx-chip${o.on ? ' on' : ''}" data-fxc="${o.k}">${esc(o.t)}</button>`).join('');
+  row.innerHTML =
+      sel('time', TIME_OPTS, f.time)
+    + sel('loan', [['any','借出 · 全部'],['yes','已借出'],['no','未借出']], f.loan)
+    + sel('taken', [['any','取走 · 全部'],['yes','已取走'],['no','在原位']], f.taken)
+    + sel('tag', [['','标签 · 全部']].concat(tg.map(t => [t, '#' + t])), (f.tags && f.tags[0]) || '')
+    + (n ? '<button class="fx-clear" data-fxreset="1">清空</button>' : '');
   renderHist();
 }
 function renderHist(){
   const box = Q('#histRow');
   if(!box) return;
-  if(!fxEnabled() || !histEnabled()){ box.innerHTML = ''; return; }
-  const a = histGet();
-  if(!a.length){ box.innerHTML = ''; return; }
-  box.innerHTML = '<span class="x-hint" style="margin:0 4px 0 0;white-space:nowrap">最近</span>'
+  const a = (fxEnabled() && histEnabled()) ? histGet() : [];
+  if(!a.length){ box.innerHTML = ''; box.style.display = 'none'; return; }
+  box.style.display = 'flex';
+  box.style.marginTop = '12px';
+  box.innerHTML = '<span class="x-hint" style="margin:2px 4px 0 0;white-space:nowrap">最近</span>'
     + a.map(k => `<button class="hist-chip" data-hist="${esc(k)}">${esc(k)}</button>`).join('');
 }
+
+/* 筛选下拉：改一项就即时生效 */
+document.addEventListener('change', e => {
+  const s2 = e.target.closest('.fx-sel');
+  if(!s2) return;
+  const f = window.__fxState, k = s2.dataset.fxk, v = s2.value;
+  if(k === 'time') f.time = v;
+  else if(k === 'loan') f.loan = v;
+  else if(k === 'taken') f.taken = v;
+  else if(k === 'tag') f.tags = v ? [v] : [];
+  renderFx(); renderList();
+}, true);
+document.addEventListener('click', e => {
+  if(!e.target.closest('[data-fxreset]')) return;
+  const f = window.__fxState;
+  f.time = 'all'; f.loan = 'any'; f.taken = 'any'; f.tags = [];
+  renderFx(); renderList();
+}, true);
 
 /* 搜索框：回车 / 失焦时记入历史 */
 (function bindSearch(){
@@ -9336,12 +9356,7 @@ function quickList(){
 }
 function renderQuick(){
   const box = Q('#quickDock');
-  if(!box) return;
-  const a = quickList();
-  if(!a.length){ box.hidden = true; box.innerHTML = ''; return; }
-  const defs = { scan:{ ic:'scan', t:'扫码新增' }, loc:{ ic:'pin', t:'快速记位置' } };
-  box.hidden = false;
-  box.innerHTML = a.slice(0, 3).map(k => defs[k] ? `<button class="qd-btn" data-quick="${k}" aria-label="${defs[k].t}">${ic(defs[k].ic, 20)}</button>` : '').join('');
+  if(box) box.remove();
 }
 
 /* ---------------- 9. 注入设置项 ---------------- */
@@ -9391,41 +9406,12 @@ function injectSettings(){
     </div>`);
     fp.insertBefore(it, fp.children[1] || null);
   }
-  /* 功能页：首页快捷动作 */
-  const featPage = Q('#settingsBody .set-page[data-page="feat"]');
-  if(featPage && !Q('#quickItem')){
-    const qi = setItem(`<div class="set-item" id="quickItem" data-key="快捷悬浮 kuaisu xuanfu 悬浮动作 扫码新增 快速记位置 quick">
-      <div class="switch-row">
-        <div><div class="t">首页快捷动作</div><div class="d">首页右下角多两个小按钮，可直接扫码新增或快速记位置</div></div>
-      </div>
-      <div class="fx-row" id="quickRow"></div>
-    </div>`);
-    featPage.appendChild(qi);
-  }
   const sf = Q('#swFx'), sh = Q('#swHist');
   if(sf) sf.classList.toggle('on', fxEnabled());
   if(sh) sh.classList.toggle('on', histEnabled());
-  renderQuickRow();
   try{ cardifySettings(); }catch(e){}
   const dd = Q('#dlDirDesc');
   if(dd) dd.textContent = '当前：' + downloadDirText();
-}
-function renderQuickRow(){
-  const row = Q('#quickRow');
-  if(!row) return;
-  const a = quickList();
-  row.innerHTML = [['scan','扫码新增'],['loc','快速记位置']].map(([k,t]) =>
-    `<button class="fx-chip${a.indexOf(k) >= 0 ? ' on' : ''}" data-quickpick="${k}">${t}</button>`).join('')
-    + `<button class="fx-chip${a.length ? '' : ' on'}" data-quickpick="none">关闭</button>`;
-}
-function toggleQuick(k){
-  let a = quickList();
-  if(k === 'none') a = [];
-  else if(a.indexOf(k) >= 0) a = a.filter(x => x !== k);
-  else a = a.concat([k]);
-  lsSet(QUICK_KEY, JSON.stringify(a));
-  renderQuickRow();
-  renderQuick();
 }
 function overviewSheet(){
   let el = Q('#sheetOv');
@@ -9487,14 +9473,6 @@ document.addEventListener('click', e => {
     PUT(H_ON, histEnabled() ? '0' : '1');
     Q('#swHist').classList.toggle('on', histEnabled());
     renderHist(); return;
-  }
-  const qp = e.target.closest('[data-quickpick]');
-  if(qp){ toggleQuick(qp.dataset.quickpick); return; }
-  const qb = e.target.closest('[data-quick]');
-  if(qb){
-    if(qb.dataset.quick === 'scan'){ if(window.startScan) startScan(); }
-    else { openEdit(null); setTimeout(() => { const f = Q('#fLoc'); if(f) f.focus(); }, 320); }
-    return;
   }
   if(e.target.closest('#btnOverview')){ overviewSheet(); return; }
   if(e.target.closest('#btnDlDir')){
