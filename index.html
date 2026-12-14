@@ -6040,7 +6040,7 @@ const baseVer = v => String(v || '').split(/[_-]/)[0];
 const revOf = v => { const m = String(v || '').match(/[_-](\d+)$/); return m ? parseInt(m[1], 10) || 0 : 0; };
 /* 安装包下载地址（网页版关于页 + 更新提醒里的入口都走这里） */
 const APK_DOWNLOAD_URL = 'https://pan.quark.cn/s/2002764d8599';
-const APK_RELEASE_URL = 'https://github.com/Cczmmb2425/LocNote/releases/tag/v1.1.1';
+const APK_RELEASE_URL = 'https://github.com/Cczmmb2425/LocNote/releases/latest';
 /* 当前设备端：安卓壳里带 LocNoteNative 桥就是 Android，其余算 Web */
 const IS_ANDROID = (function(){
   try{ return !!(window.LocNoteNative && window.LocNoteNative.platform && window.LocNoteNative.platform() === 'android'); }
