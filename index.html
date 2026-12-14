@@ -4344,6 +4344,7 @@ async function downloadBackup(){
     const key = await deriveBackupKey(backupKey.replace(/-/g, ''), salt);
 
     const pack = subset ? x5bkPayloadSubset(subset) : x5bkPayload();
+    if(MIG.useTrash) pack.trash = (state.trash || []).map(x=> Object.assign({}, x));
     const payload = new TextEncoder().encode(JSON.stringify(pack));
     const cipher = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, payload);
     const text = [MAGIC, b64(salt), b64(iv), b64(cipher)].join('\n');
@@ -4774,7 +4775,7 @@ cardifySettings();
    数据迁移（v1.1.2）：仿 Classisland 的分步导引
    ================================================================== */
 const MIG_WELCOME_KEY = 'ln-mig-welcome';
-const MIG = { step:'welcome', tab:'export', useItems:true, useCfg:false, subset:null, expanded:false, doneKind:'', needReload:false };
+const MIG = { step:'welcome', tab:'export', useItems:true, useCfg:false, useTrash:false, subset:null, expanded:false, doneKind:'', needReload:false };
 
 function migItemsAll(){ return (state.items || []); }
 function migPickedItems(){
@@ -4875,6 +4876,10 @@ function migRender(){
           ${ex ? `<button class="mig-expand" data-mig="expand">${MIG.expanded ? '收起' : (items.length ? '选择' : '查看')}</button>` : ''}
         </div>
         ${sub}
+        ${ex ? `<div class="mig-row ${MIG.useTrash ? 'on' : ''}" data-mig="trash-mode">
+          <span class="mig-cb">${MIG.useTrash ? '<span data-ic="check" data-size="13"></span>' : ''}</span>
+          <div class="mig-row-b"><b>回收站</b><i>已删除但还没彻底清掉的物品，换设备也能接着恢复</i></div>
+        </div>` : ''}
         <div class="mig-row ${MIG.useCfg ? 'on' : ''}" data-mig="cfg-mode">
           <span class="mig-cb">${MIG.useCfg ? '<span data-ic="check" data-size="13"></span>' : ''}</span>
           <div class="mig-row-b"><b>个性化设置</b><i>主题、字体、字号、提醒、工具栏等偏好，不含密码</i></div>
@@ -4944,14 +4949,14 @@ function migSaveCfg(){
 
 async function migDoExport(){
   const ex = MIG.tab === 'export';
-  if(!MIG.useItems && !MIG.useCfg){ toast('先选一样要导出的内容'); return; }
+  if(!MIG.useItems && !MIG.useCfg && !MIG.useTrash){ toast('先选一样要导出的内容'); return; }
   if(MIG.useCfg){
     const n = migSaveCfg();
     toast(`已导出 ${n} 项个性化设置`);
   }
   if(MIG.useItems){
     const items = migPickedItems();
-    if(!items.length){ toast(MIG.useCfg ? '个性化设置已导出，但没有可导出的物品' : '没有可导出的物品'); if(MIG.useCfg) migFinish('export'); return; }
+    if(!items.length && !MIG.useTrash){ toast(MIG.useCfg ? '个性化设置已导出，但没有可导出的物品' : '没有可导出的物品'); if(MIG.useCfg) migFinish('export'); return; }
     window.migAfterExport = ()=> migFinish('export');
     openKeyModal(items);
     return;
@@ -4999,6 +5004,7 @@ $('#migBody').addEventListener('click', async e=>{
     migRender(); return;
   }
   if(act === 'cfg-mode'){ MIG.useCfg = !MIG.useCfg; migRender(); return; }
+  if(act === 'trash-mode'){ MIG.useTrash = !MIG.useTrash; migRender(); return; }
   if(act === 'sel-all'){ MIG.subset = null; migRender(); return; }
   if(act === 'sel-none'){ MIG.subset = []; migRender(); return; }
   if(act === 'item'){
@@ -7665,6 +7671,7 @@ function x5bkPayload(){
 }
 async function x5applyRestore(data){
   const sumOk = !data.sum || data.sum === x5sum(data.items);
+  const trashRows = Array.isArray(data.trash) ? data.trash.filter(t=> t && t.id && t.name) : [];
   const isInc = data.mode === 'inc' && Array.isArray(data.removed);
   const when = data.exportedAt ? new Date(data.exportedAt).toLocaleString() : '未知时间';
 
@@ -7677,8 +7684,9 @@ async function x5applyRestore(data){
     if(!ok) return false;
     await storeClear();
     for(const it of data.items) if(it && it.id && it.name) await storePut(it);
+    for(const t of trashRows) await storePut(Object.assign({}, t, { deletedAt: t.deletedAt || Date.now() }));
     await reload();
-    toast(`已恢复 ${data.items.length} 件物品`);
+    toast(`已恢复 ${data.items.length} 件物品` + (trashRows.length ? `，回收站 ${trashRows.length} 件` : ''));
     return true;
   }
 
