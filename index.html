@@ -213,8 +213,8 @@ html[data-mode="dark"] .dr-create[disabled]{background:#26313f;color:#7f8da1}
 .clear-btn.show{display:flex}
 
 /* ===================== 筛选 ===================== */
-.filters{margin-bottom:14px}
-.chips{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 0 10px;scrollbar-width:none;
+.filters{margin-bottom:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:8px 0 20px;scrollbar-width:none;
   overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none;width:0;height:0}
 .chips.fade-l{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 26px);mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 26px)}
@@ -1598,7 +1598,7 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
   <div class="filters">
     <div class="chips" id="catChips"></div>
   </div>
-  <div class="filters" id="fxWrap" style="padding-top:6px">
+  <div class="filters" id="fxWrap" style="margin-bottom:12px">
     <div class="fx-row" id="fxRow"></div>
     <div class="hist-row" id="histRow"></div>
   </div>
@@ -1927,22 +1927,6 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
         </div>
         <button class="btn btn-ghost" id="btnDue" style="margin-top:10px">查看到期清单</button>
       </div>
-      <div class="set-group" data-key="版本更新提醒 banben gengxin tixing bbgxtx 更新 tixing 大版本 da banben 小版本 xiao banben 修复 xiufu 补丁 buding 主版本 zhubanben">
-        <div class="set-group-t">版本更新提醒</div>
-        <div class="set-item" data-key="大版本更新 da banben gengxin dabbanben 主版本 zhubanben 新功能 xingongneng x.x.x 版本号">
-          <div class="switch-row">
-            <div><div class="t">大版本更新</div><div class="d">版本号前三位（x.x.x）变化时提醒，默认开启</div></div>
-            <div class="switch on" id="nMajor"></div>
-          </div>
-        </div>
-        <div class="set-item" data-key="小版本更新 xiao banben gengxin xiaobanben 修复 xiufu 补丁 buding _x 修复号">
-          <div class="switch-row">
-            <div><div class="t">修复版本更新</div><div class="d">只有末位修复号（_x）变化时提醒，默认关闭</div></div>
-            <div class="switch" id="nMinor"></div>
-          </div>
-        </div>
-        <p class="set-group-h">修复号更新只含小修补，默认不打扰；想第一时间收到可以单独打开。</p>
-      </div>
       <div class="set-item" data-key="更新内容提醒 gengxin neirong tixing gxnrtx 版本 banben bb 更新日志 rizhi">
         <div class="switch-row">
           <div><div class="t">更新内容提醒</div><div class="d">软件更新后提示本次更新内容</div></div>
@@ -2038,12 +2022,24 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
           <div class="hs-row"><span class="hs-k">开发者</span><span class="hs-v">Cczmmb_2425</span></div>
         </div>
       </div>
+      <div class="set-item" data-key="分享 fenxiang fx 给朋友 geipengyou 推荐 tuijian">
+        <button class="btn btn-ghost" id="btnShare"><span data-ic="share" data-size="17"></span> 分享给朋友</button>
+      </div>
+      <div class="set-item" data-key="新手引导 xinshou yindao xsyd 教程 jiaocheng 重新查看 chongxin chakan 使用说明 shiyong">
+        <button class="btn btn-ghost" id="btnTour"><span data-ic="map" data-size="17"></span> 重新查看新手引导</button>
+        <p class="x-hint">仅重新播放教程，不影响已有数据。</p>
+      </div>
       <div class="set-item" data-key="检查更新 jiancha gengxin jcgx 版本 banben bb 最新版本 zuixin">
         <button class="btn btn-ghost" id="btnCheckUpd"><span data-ic="download" data-size="17"></span> 检查更新</button>
       </div>
       <div class="set-item" id="apkItem" data-key="下载 xiazai xz 安卓 anzhuo 安装包 anzhuangbao android apk">
         <button class="btn btn-ghost" id="btnDownloadApk"><span data-ic="download" data-size="17"></span> 下载 Android 版</button>
-        <p class="x-hint">安装包存于夸克网盘。</p>
+      </div>
+      <div class="set-item" data-key="反馈 fankui fk 建议 jianyi 问题 wenti 报错 baocuo">
+        <button class="btn btn-ghost" id="btnFeedback"><span data-ic="chat" data-size="17"></span> 反馈建议</button>
+      </div>
+      <div class="set-item" data-key="更新历史 gengxin lishi gxls 更新内容 neirong 日志 rizhi">
+        <div id="verHist"></div>
       </div>
       <div class="set-item" data-key="协议 xieyi 用户服务 yonghufuwu 隐私政策 yinsizhengce 同意 tongyi 撤回 chehui">
         <div class="theme-label" style="margin-bottom:4px">协议与隐私政策</div>
@@ -2059,23 +2055,6 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
         </button>
         <p class="x-hint" id="agreeStatus" style="margin-top:8px"></p>
         <button class="btn btn-ghost" id="btnWithdraw" style="margin-top:8px;color:var(--danger)">撤回同意</button>
-      </div>
-      <div class="set-item" data-key="开源 kaoyuan github 仓库 cangku 协议 xieyi MIT 许可 xuke 源码 yuanma">
-        <div class="switch-row">
-          <div><div class="t">开源协议</div><div class="d">本项目基于 MIT License 开源，可自由使用、修改与分发</div></div>
-        </div>
-        <button class="btn btn-ghost" id="btnRepo" style="margin-top:10px"><span data-ic="git" data-size="17"></span> 打开开源仓库</button>
-      </div>
-      <div class="set-item" data-key="分享 fenxiang fx 给朋友 geipengyou 推荐 tuijian">
-        <button class="btn btn-ghost" id="btnShare"><span data-ic="share" data-size="17"></span> 分享给朋友</button>
-      </div>
-      <div class="set-item" data-key="新手引导 xinshou yindao xsyd 教程 jiaocheng 重新查看 chongxin chakan 使用说明 shiyong">
-        <button class="btn btn-ghost" id="btnTour"><span data-ic="map" data-size="17"></span> 重新查看新手引导</button>
-        <p class="x-hint">仅重新播放教程，不影响已有数据。</p>
-      </div>
-      <div class="set-item" data-key="更新历史 gengxin lishi gxls 更新内容 neirong 日志 rizhi">
-        <div class="theme-label" style="margin-bottom:8px">历史版本</div>
-        <div id="verHist"></div>
       </div>
       <div class="set-item" data-key="隐私 yinsi ys 安全 anquan 本地 bendi 数据 shuju 追踪 zhuizong">
         <div class="theme-label" style="margin-bottom:10px">安全与隐私</div>
@@ -2097,10 +2076,12 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
           <span class="lr-ar">›</span>
         </button>
       </div>
-      <div class="set-item" data-key="反馈 fankui fk 建议 jianyi 问题 wenti 报错 baocuo">
-        <button class="btn btn-ghost" id="btnFeedback"><span data-ic="chat" data-size="17"></span> 反馈建议</button>
+      <div class="set-item" data-key="开源 kaoyuan github 仓库 cangku 协议 xieyi MIT 许可 xuke 源码 yuanma">
+        <div class="switch-row">
+          <div><div class="t">开源协议</div><div class="d">本项目基于 MIT License 开源，可自由使用、修改与分发</div></div>
+        </div>
+        <button class="btn btn-ghost" id="btnRepo" style="margin-top:10px"><span data-ic="git" data-size="17"></span> 打开开源仓库</button>
       </div>
-      <button class="hm-cta" id="btnExplore" data-search-hide="1">新功能探索</button>
     </div>
   </div>
 </div>
@@ -2606,7 +2587,6 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
     <p class="sub" id="nvSub">当前版本</p>
     <button class="btn btn-primary" id="nvUpdate">立即更新</button>
     <button class="btn btn-ghost" id="nvLater" style="margin-top:10px">稍后</button>
-    <button class="nv-mute" id="nvMute">不再提醒</button>
   </div>
 </div>
 
@@ -4802,7 +4782,7 @@ const SET_GROUPS = {
   notify: [['到期与提醒',['到期提醒']], ['更新内容',['更新内容提醒']], ['其它提醒',['备份提醒','首次提示']]],
   feat  : [['交互手法',['手势']], ['二维码',['二维码']], ['工具栏与按钮',['定制工具栏','悬浮按钮']]],
   ai    : [['助手与能力',['小N助手']], ['智能盘点',['盘点']], ['助手设置',['小N助手设置']]],
-  about : [['使用统计',['访问量']], ['应用信息',['关于']], ['更新与下载',['检查更新','下载','更新历史']], ['协议与隐私',['协议','隐私']], ['其它',['开源','分享','新手引导','反馈']]]
+  about : [['应用信息',['关于','分享','新手引导']], ['更新与下载',['检查更新','下载','反馈']], ['更新日志',['更新历史']], ['协议与隐私',['协议','隐私','开源']]]
 };
 
 function cardifySettings(){
@@ -4830,8 +4810,6 @@ function cardifySettings(){
       cur.appendChild(it);
     });
   });
-  const cta = document.querySelector('#btnExplore');
-  if(cta && cta.closest('.set-page')) cta.closest('.set-page').appendChild(cta);
   hydrateIcons();
 }
 cardifySettings();
@@ -5487,13 +5465,13 @@ const FS_LEVELS = ['s','m','l','xl'];
 
 /* 全部字体都用独立的 @font-face 家族名，选谁就真正加载谁；默认跟随系统，其余点选后再下载 */
 const FONT_STACKS = {
-  system:'-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif',
-  inter:'"LNInter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif',
-  noto:'"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif',
-  oppo:'"OPPO Sans 4.0","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif',
-  misans:'"MiSans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif',
-  harmony:'"HarmonyOS Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif',
-  custom:'"LocNoteCustom","PingFang SC","Hiragino Sans GB",system-ui,sans-serif'
+  system:'-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"',
+  inter:'"LNInter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"',
+  noto:'"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"',
+  oppo:'"OPPO Sans 4.0","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"',
+  misans:'"MiSans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"',
+  harmony:'"HarmonyOS Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"',
+  custom:'"LocNoteCustom","PingFang SC","Hiragino Sans GB",system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"'
 };
 const FONT_LABELS = { system:'跟随系统', inter:'Inter + 苹方', noto:'思源黑体', oppo:'OPPO Sans', misans:'MiSans', harmony:'HarmonyOS Sans', custom:'自定义' };
 
@@ -5726,7 +5704,7 @@ async function deleteFont(id){
 
 function currentFont(){
   const v = lsGet(FONT_KEY);
-  return FONT_STACKS[v] ? v : 'system';
+  return FONT_STACKS[v] ? v : 'oppo';
 }
 function paintFont(id){
   document.documentElement.style.setProperty('--app-font', FONT_STACKS[id] || FONT_STACKS.system);
@@ -5736,7 +5714,7 @@ function paintFont(id){
   if(t) t.textContent = '当前：' + (FONT_LABELS[id] || '跟随系统');
 }
 function applyFont(v){
-  const id = FONT_STACKS[v] ? v : 'system';
+  const id = FONT_STACKS[v] ? v : 'oppo';
   lsSet(FONT_KEY, id);
   paintFont(id);
 }
@@ -5922,8 +5900,8 @@ async function initFonts(){
   }
   if(id === 'custom'){
     await loadCustomFont().catch(()=>{});
-    paintFont(customFontReady ? 'custom' : 'system');
-    if(!customFontReady) lsSet(FONT_KEY, 'system');
+    paintFont(customFontReady ? 'custom' : 'oppo');
+    if(!customFontReady) lsSet(FONT_KEY, 'oppo');
   }
 }
 
@@ -6100,7 +6078,7 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.1_1 表示 1.1.1 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.1.3';
-const BUILD_REV = 3;
+const BUILD_REV = 4;
 /* 版本号格式：vx.x.x_x，主版本与修复序号之间用下划线 */
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '_' + BUILD_REV : '');
 const baseVer = v => String(v || '').split(/[_-]/)[0];
@@ -6136,7 +6114,6 @@ const CHANGELOG = [
         { sub:'概览', type:'新增', hot:true, text:'设置里新增「概览」：物品总数、分类数量、已借出、已取走一眼看清，还能生成一张统计海报分享。' },
         { sub:'扫一扫', type:'新增', hot:true, text:'网页端第一次扫码前会先说明：数据只存在当前浏览器/网页打开方式里，换个浏览器就看不到，需要搬家可以直接跳去数据迁移。' },
         { sub:'关于', type:'新增', hot:true, text:'关于页照系统「软件更新」的样子重做：顶上渐变大字带版本号，下面「版本详情」每条新功能一个彩色小图标，点一条直接进对应界面试用；更新历史不再弹窗，页内点开就行。' },
-        { sub:'关于', type:'新增', text:'关于页底部加了「新功能探索」按钮，一按就回到版本详情并高亮，挑一条开始试用。' },
       ]},
       { cat:'优化', items:[
         { sub:'看图', type:'修复', hot:true, text:'图片下面的工具栏之前偶尔点不到，现在稳住了，按钮位置也往上抬了一点，不再贴着手势条。' },
@@ -6146,10 +6123,14 @@ const CHANGELOG = [
         { sub:'界面', type:'优化', text:'二维码下面加了一层白色圆角底板，深色模式下也能清楚扫出来。' },
         { sub:'界面', type:'调整', text:'数据迁移换了图标，不再像返回按钮；导入导出的格式列表也去掉了多余的多选框。' },
         { sub:'界面', type:'调整', text:'数据迁移里逐件勾选物品时不再整页刷新，点一下只变那一行。' },
-        { sub:'界面', type:'优化', text:'首页右上角的布局按钮现在也能切到清单模式，列表、小卡片、大卡片、清单四种视图轮着来。' }
+        { sub:'界面', type:'优化', text:'首页右上角的布局按钮现在也能切到清单模式，列表、小卡片、大卡片、清单四种视图轮着来。' },
+        { sub:'界面', type:'修复', hot:true, text:'分类标签下面的投影不再被裁成一条直线，标签行和筛选行之间的大片空白也收窄了。' },
+        { sub:'字体', type:'优化', hot:true, text:'默认字体换成 OPPO Sans，字形更清爽；设置 › 外观与主题 › 字体 里还能换回系统字体或别的字体。' },
+        { sub:'关于', type:'优化', text:'关于页重新归类：应用信息、更新与下载、更新日志、协议与隐私与开源；反馈建议挪到「下载 Android 版」下面，去掉网盘提示和「新功能探索」按钮。' }
       ]},
       { cat:'修复', items:[
-        { sub:'看图', type:'修复', text:'长按图片会自动保存：这是旧版本留下的长按手势，这次已经去掉，保存请用工具栏的下载按钮。' }
+        { sub:'看图', type:'修复', text:'长按图片会自动保存：这是旧版本留下的长按手势，这次已经去掉，保存请用工具栏的下载按钮。' },
+        { sub:'更新', type:'修复', hot:true, text:'版本提醒不灵：现在一律按 x.x.x 比较，主版本号变了就提醒，_x 修订不再打扰；设置里也不再提供版本提醒开关。' }
       ]}
     ]
   },
@@ -6413,18 +6394,14 @@ function setNotify(n){ lsSet(NOTIFY_KEY, JSON.stringify(n)); }
 
 function renderNotifyUI(){
   const n = getNotify();
-  $('#nUpdate').classList.toggle('on', !!n.update);
-  const muted = lsGet(MUTE_KEY) === '1';
-  const legacyOff = n.soft === false && n.major !== false && n.minor !== false ? false : true;
-  if($('#nMajor')) $('#nMajor').classList.toggle('on', n.major !== false && legacyOff && !muted);
-  if($('#nMinor')) $('#nMinor').classList.toggle('on', n.minor !== false && legacyOff && !muted);
-  $('#nBackup').classList.toggle('on', !!n.backup);
-  $('#nUpdateMode').hidden = !n.update;
+  if($('#nUpdate')) $('#nUpdate').classList.toggle('on', !!n.update);
+  if($('#nBackup')) $('#nBackup').classList.toggle('on', !!n.backup);
+  if($('#nUpdateMode')) $('#nUpdateMode').hidden = !n.update;
   document.querySelectorAll('#nUpdateMode .n-opt').forEach(b=>{
     b.classList.toggle('on', b.dataset.mode === (n.updateMode === 'version' ? 'version' : 'full'));
   });
 }
-$('#nUpdate').onclick = ()=>{
+if($('#nUpdate')) $('#nUpdate').onclick = ()=>{
   const n = getNotify(); n.update = !n.update; setNotify(n); renderNotifyUI();
 };
 $('#nBackup').onclick = async ()=>{
@@ -6784,18 +6761,6 @@ function renderAboutUpdates(){
     const cur = CHANGELOG.find(c=> c.v === baseVer(APP_VERSION));
     lead.textContent = (cur && cur.highlight) ? cur.highlight : '';
     lead.hidden = !lead.textContent;
-  }
-  const ex = $('#btnExplore');
-  if(ex && !ex.dataset.bound){
-    ex.dataset.bound = '1';
-    ex.onclick = ()=>{
-      const card = document.querySelector('#guideList') && document.querySelector('#guideList').closest('.hm-card');
-      if(card){
-        card.scrollIntoView({ block:'center', behavior:'smooth' });
-        card.classList.remove('hm-flash'); void card.offsetWidth; card.classList.add('hm-flash');
-      }
-      toast('点任意一条，直接跳到对应界面试用');
-    };
   }
   const box = $('#verHist');
   if(box){
@@ -8680,13 +8645,11 @@ async function checkUpdate(manual){
     if(manual) toast('🎉 当前使用的是最新版本！');
     return;
   }
-  // 自动检查遵循提醒设置；手动点「检查更新」时用户主动发起，直接提示
+  // 自动检查：只有 x.x.x 三个数字变化才提醒，_x 修订号变化不打扰
   if(!manual){
-    const n = getNotify();
-    const lv = verLevel(v);
-    if(lsGet(MUTE_KEY) === '1') return;
-    if(lv === 'major' && n.major === false) return;
-    if(lv === 'minor' && n.minor === false) return;
+    const a = String(v || '').split(/[_-]/)[0];
+    const b = String(APP_VERSION || '').split(/[_-]/)[0];
+    if(a === b) return;
   }
   openNewVer(v);
 }
@@ -8696,19 +8659,6 @@ if($('#nvUpdate')) $('#nvUpdate').onclick = ()=>{
   $('#dlModal').classList.add('open');
 };
 if($('#nvLater')) $('#nvLater').onclick = ()=> $('#newVerModal').classList.remove('open');
-if($('#nvMute')) $('#nvMute').onclick = async ()=>{
-  $('#newVerModal').classList.remove('open');
-  const ok = await askConfirm({
-    title: '确定要关闭提醒吗？',
-    message: '关闭后将不再接收最新的功能和安全更新。后续您可以在「设置 - 提醒 - 版本更新提醒」中重新打开。',
-    okText: '确定关闭'
-  });
-  if(!ok){ $('#newVerModal').classList.add('open'); return; }
-  lsSet(MUTE_KEY, '1');
-  const n = getNotify(); n.soft = false; n.major = false; n.minor = false; setNotify(n);
-  renderNotifyUI();
-  toast('已关闭更新提醒');
-};
 if($('#dlGithub')) $('#dlGithub').onclick = ()=>{
   $('#dlModal').classList.remove('open');
   openExternal(APK_RELEASE_URL, 'GitHub 发布页');
@@ -8720,40 +8670,22 @@ if($('#dlQuark')) $('#dlQuark').onclick = ()=>{
 if($('#dlCancel')) $('#dlCancel').onclick = ()=> $('#dlModal').classList.remove('open');
 if($('#dlModal')) $('#dlModal').addEventListener('click', e=>{ if(e.target.id === 'dlModal') $('#dlModal').classList.remove('open'); });
 if($('#newVerModal')) $('#newVerModal').addEventListener('click', e=>{ if(e.target.id === 'newVerModal') $('#newVerModal').classList.remove('open'); });
-if($('#nMajor')) $('#nMajor').onclick = async ()=>{
-  const n = getNotify();
-  if(n.major === false){
-    n.major = true; lsSet(MUTE_KEY, '0');
-    setNotify(n); renderNotifyUI();
-    toast('已开启大版本更新提醒');
-    return;
-  }
-  const ok = await askConfirm({
-    title: '确定要关闭大版本提醒吗？',
-    message: '关闭后将收不到新功能与大版本的更新通知，可能错过重要改动。您随时可以在「设置 - 提醒 - 版本更新提醒」中重新开启。',
-    okText: '确定关闭'
-  });
-  if(!ok) return;
-  n.major = false; setNotify(n); renderNotifyUI();
-  toast('已关闭大版本更新提醒');
-};
-if($('#nMinor')) $('#nMinor').onclick = ()=>{
-  const n = getNotify();
-  n.minor = n.minor === false;
-  if(n.minor) lsSet(MUTE_KEY, '0');
-  setNotify(n); renderNotifyUI();
-  toast(n.minor ? '已开启修复版本更新提醒' : '已关闭修复版本更新提醒');
-};
 /* 安卓端每次启动静默检查一次；网页版打开的永远是最新版本，无需检查 */
-setTimeout(()=>{
+(function autoCheckUpdate(){
   if(!IS_ANDROID) return;
-  if(lsGet(MUTE_KEY) === '1') return;
-  const n0 = getNotify();
-  if(n0.major === false && n0.minor === false) return;
-  const g = $('#gate');
-  if(g && g.classList.contains('open')) return;
-  checkUpdate(false);
-}, 2200);
+  let tries = 0;
+  const tick = ()=>{
+    tries++;
+    const g = $('#gate');
+    const gateOpen = !!(g && g.classList.contains('open'));
+    if(!gateOpen){
+      checkUpdate(false);
+      return;
+    }
+    if(tries < 60) setTimeout(tick, 2000);   // 协议门禁没关就等，最多等 2 分钟
+  };
+  setTimeout(tick, 2200);
+})();
 
 /* ==================================================================
    协议同意门禁 / 协议正文 / 首页工具栏管理（v1.1.0）
@@ -9639,7 +9571,8 @@ function paintAboutStats(){
     <p class="x-hint">离线应用只在本机计数；编号是本设备的安装编号，可用作分享时的身份标识。</p>
     <button class="btn btn-ghost" id="btnPoster2" style="margin-top:8px">生成统计海报</button>
   </div>`);
-  ab.appendChild(box);
+  const grp = ab.querySelector('.set-group[data-group="应用信息"]');
+  if(grp) grp.appendChild(box); else ab.appendChild(box);
   const b = Q('#btnPoster2');
   if(b) b.onclick = makePoster;
   try{ cardifySettings(); }catch(e){}
