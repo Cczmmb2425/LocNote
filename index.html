@@ -176,7 +176,7 @@ html[data-mode="dark"] .ai-hero-t{color:#e6eef9}
 .msg{max-width:84%;font-size:13px;line-height:1.7;padding:10px 13px;border-radius:16px;word-break:break-word;animation:msgIn .22s ease}
 @keyframes msgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .msg.me{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:6px}
-.msg.bot{align-self:flex-start;background:#f2f5fa;color:#33405a;border-bottom-left-radius:6px}
+.msg.bot{align-self:flex-start;background:#f2f5fa;color:#33405a;border-bottom-left-radius:6px;white-space:pre-line}
 .msg.bot b{font-weight:700}
 .ai-draft{align-self:flex-start;width:100%;background:#f7f9fd;border:1px solid #e6edf8;border-radius:16px;padding:12px 13px}
 .dr-row{display:flex;font-size:12.5px;line-height:1.7;color:#4a5771}
@@ -205,6 +205,9 @@ html[data-mode="dark"] .dr-create[disabled]{background:#26313f;color:#7f8da1}
 }
 #search::placeholder{color:#aab3c2}
 #search::-webkit-search-cancel-button{-webkit-appearance:none}
+.set-search input::-webkit-search-cancel-button,
+.set-search input::-webkit-search-decoration,
+.set-search input::-webkit-search-results-button{-webkit-appearance:none;display:none}
 .clear-btn{
   position:absolute;right:10px;top:50%;transform:translateY(-50%);
   width:28px;height:28px;border-radius:50%;background:#eef1f6;color:var(--muted);
@@ -464,7 +467,8 @@ input,textarea{scroll-margin-bottom:88px}
 .hm-banner::before{width:240px;height:240px;right:-70px;top:-90px;background:radial-gradient(circle at 40% 40%,rgba(255,255,255,.95),rgba(255,255,255,0) 68%)}
 .hm-banner::after{width:190px;height:190px;left:-60px;bottom:-80px;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%)}
 .hm-brand{position:relative;font-size:37px;font-weight:800;letter-spacing:-.8px;color:#1b2637;line-height:1.1}
-.hm-bver{position:relative;margin-top:9px;font-size:13.5px;font-weight:600;color:#4d5f77;letter-spacing:.3px}
+.hm-bver{position:relative;margin-top:9px;font-size:13.5px;font-weight:600;color:#4d5f77;letter-spacing:.3px;display:inline-block;padding:4px 12px;border-radius:999px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .16s}
+.hm-bver:active{background:rgba(77,95,119,.12)}
 .hm-card{background:var(--surface);border-radius:20px;padding:16px 14px 8px;margin:0 0 13px;box-shadow:var(--shadow-s)}
 .hm-card.hide,.hm-banner.hide{display:none!important}
 .hm-h{font-size:16px;font-weight:700;color:var(--text);letter-spacing:.2px;margin:0 2px 9px}
@@ -1137,6 +1141,7 @@ html[data-mode="dark"] .sw-tip{background:rgba(52,64,82,.94)}
 .inv-btn.out{background:var(--danger)}
 .inv-skip{display:block;margin:14px auto 0;font-size:12.5px;color:var(--muted);padding:6px 14px}
 .inv-done{text-align:center;padding:6px 2px}
+.inv-check-s{width:54px;height:54px;border-radius:50%;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;margin:2px auto 12px}
 .inv-done-t{font-size:19px;font-weight:750;margin-bottom:2px}
 .inv-big{font-size:38px;font-weight:800;color:var(--primary)}
 .inv-big span{font-size:15px;color:var(--muted);font-weight:600}
@@ -1296,6 +1301,12 @@ html[data-mode="dark"] .mig-expand{background:rgba(150,185,240,.16);color:#a8c3e
 .mig-done-s{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7;max-width:380px}
 .mig-ver{font-size:11.5px;color:var(--muted);margin-top:12px;letter-spacing:.3px}
 .mig-logo{width:74px;height:74px;border-radius:22px;background:var(--primary-soft);color:var(--primary-3);display:flex;align-items:center;justify-content:center;animation:migPop .42s cubic-bezier(.2,1.5,.4,1) both}
+.mig-warn{width:100%;max-width:520px;margin-top:12px;padding:10px 14px;border-radius:14px;background:rgba(214,94,79,.08);border:1px solid rgba(214,94,79,.22);color:#b4553f;font-size:11.5px;line-height:1.65;text-align:left}
+html[data-mode="dark"] .mig-warn{background:rgba(214,94,79,.14);border-color:rgba(214,94,79,.3);color:#f0a493}
+.mig-key-wrap{width:100%;display:flex;flex-direction:column;align-items:center}
+.mig-key{width:100%;max-width:520px;margin-top:22px;padding:18px 14px 8px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.mig-key .krow{margin:0 0 4px}
+.mig-key .k-hint{margin:2px 0 6px}
 @keyframes migFade{from{opacity:0}to{opacity:1}}
 @keyframes migRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes migPop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
@@ -2002,7 +2013,7 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
       <div class="set-page-title">关于与更新</div>
       <div class="hm-banner" data-search-hide="1">
         <div class="hm-brand">LocNote</div>
-        <div class="hm-bver" id="verNumBig">v1.1.3</div>
+        <div class="hm-bver" id="verNumBig" role="button" tabindex="0" title="点击查看详细版本号">v1.1.3</div>
       </div>
       <div class="hm-card" data-search-hide="1" data-key="本次更新 benci gengxin 新功能 版本详情 banben xiangqing 更新日志 rizhi">
         <div class="hm-h">本次更新 · v<span id="curLogVer"></span></div>
@@ -2022,7 +2033,7 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
         <button class="btn btn-ghost" id="btnTour"><span data-ic="map" data-size="17"></span> 重新查看新手引导</button>
         <p class="x-hint">仅重新播放教程，不影响已有数据。</p>
       </div>
-      <div class="set-item" data-key="检查更新 jiancha gengxin jcgx 版本 banben bb 最新版本 zuixin">
+      <div class="set-item" id="updItem" data-key="检查更新 jiancha gengxin jcgx 版本 banben bb 最新版本 zuixin">
         <button class="btn btn-ghost" id="btnCheckUpd"><span data-ic="download" data-size="17"></span> 检查更新</button>
       </div>
       <div class="set-item" id="apkItem" data-key="下载 xiazai xz 安卓 anzhuo 安装包 anzhuangbao android apk">
@@ -4475,10 +4486,9 @@ function setCell(cell, ch){
   cell.classList.toggle('filled', !!cell.value);
 }
 
-function buildKeyRow(){
-  const row = $('#keyRow');
+function bindKeyGrid(row, cells, onChange, onEnter){
   row.innerHTML = '';
-  keyCells.length = 0;
+  cells.length = 0;
 
   for(let i = 0; i < KEY_LEN; i++){
     const inp = document.createElement('input');
@@ -4488,7 +4498,7 @@ function buildKeyRow(){
     inp.spellcheck = false;
     inp.inputMode = 'text';
     inp.dataset.idx = String(i);
-    keyCells.push(inp);
+    cells.push(inp);
     row.appendChild(inp);
 
     if((i + 1) % 5 === 0 && i < KEY_LEN - 1){
@@ -4499,7 +4509,8 @@ function buildKeyRow(){
     }
   }
 
-  keyCells.forEach((cell, i)=>{
+  const changed = ()=>{ if(onChange) onChange(); };
+  cells.forEach((cell, i)=>{
     cell.addEventListener('input', ()=>{
       const raw = String(cell.value || '');
       const clean = sanitizeKey(raw);
@@ -4507,13 +4518,13 @@ function buildKeyRow(){
       // 单个字符：正常逐格前进
       if(clean.length <= 1 && typed <= 1){
         setCell(cell, clean);
-        if(clean && i < KEY_LEN - 1) keyCells[i + 1].focus();
-        updateRestoreBtn();
+        if(clean && i < KEY_LEN - 1) cells[i + 1].focus();
+        changed();
         return;
       }
       // 粘贴或输入法一次给了多位：从第一个格子开始铺开
       setCell(cell, '');
-      fillKey(clean, clean.length > 1 ? 0 : i);
+      fillKeyGrid(cells, clean, clean.length > 1 ? 0 : i, onChange);
     });
 
     cell.addEventListener('keydown', e=>{
@@ -4522,25 +4533,25 @@ function buildKeyRow(){
         e.preventDefault();
         if(!KEY_CHARS.includes(ch)) return;
         setCell(cell, ch);
-        if(i < KEY_LEN - 1) keyCells[i + 1].focus();
-        updateRestoreBtn();
+        if(i < KEY_LEN - 1) cells[i + 1].focus();
+        changed();
         return;
       }
       if(e.key === 'Backspace'){
         e.preventDefault();
         if(cell.value){
           setCell(cell, '');
-          if(i > 0) keyCells[i - 1].focus();
+          if(i > 0) cells[i - 1].focus();
         }else if(i > 0){
-          setCell(keyCells[i - 1], '');
-          keyCells[i - 1].focus();
+          setCell(cells[i - 1], '');
+          cells[i - 1].focus();
         }
-        updateRestoreBtn();
+        changed();
         return;
       }
-      if(e.key === 'ArrowLeft' && i > 0){ e.preventDefault(); keyCells[i - 1].focus(); }
-      if(e.key === 'ArrowRight' && i < KEY_LEN - 1){ e.preventDefault(); keyCells[i + 1].focus(); }
-      if(e.key === 'Enter'){ e.preventDefault(); doRestore(); }
+      if(e.key === 'ArrowLeft' && i > 0){ e.preventDefault(); cells[i - 1].focus(); }
+      if(e.key === 'ArrowRight' && i < KEY_LEN - 1){ e.preventDefault(); cells[i + 1].focus(); }
+      if(e.key === 'Enter'){ e.preventDefault(); if(onEnter) onEnter(); }
     });
 
     cell.addEventListener('paste', e=>{
@@ -4550,23 +4561,29 @@ function buildKeyRow(){
       e.preventDefault();
       const clean = sanitizeKey(txt);
       if(!clean) return;
-      fillKey(clean, clean.length > 1 ? 0 : i);
+      fillKeyGrid(cells, clean, clean.length > 1 ? 0 : i, onChange);
     });
   });
 }
 
-function fillKey(text, startIdx){
+function buildKeyRow(){
+  bindKeyGrid($('#keyRow'), keyCells, updateRestoreBtn, doRestore);
+}
+
+function fillKeyGrid(cells, text, startIdx, onChange){
   const clean = sanitizeKey(text);
   if(!clean) return;
   let idx = startIdx || 0;
   for(const ch of clean){
     if(idx >= KEY_LEN) break;
-    setCell(keyCells[idx], ch);
+    setCell(cells[idx], ch);
     idx++;
   }
-  if(idx < KEY_LEN) keyCells[idx].focus();
-  updateRestoreBtn();
+  if(idx < KEY_LEN) cells[idx].focus();
+  if(onChange) onChange();
 }
+
+function fillKey(text, startIdx){ fillKeyGrid(keyCells, text, startIdx, updateRestoreBtn); }
 
 function readKeyValue(){ return keyCells.map(c=> c.value).join(''); }
 
@@ -4812,7 +4829,9 @@ cardifySettings();
    数据迁移（v1.1.2）：仿 Classisland 的分步导引
    ================================================================== */
 const MIG_WELCOME_KEY = 'ln-mig-welcome';
-const MIG = { step:'welcome', tab:'export', mode:'', useItems:true, useCfg:false, useTrash:false, subset:null, expanded:false, doneKind:'', needReload:false };
+const MIG = { step:'welcome', tab:'export', mode:'', useItems:true, useCfg:false, useTrash:false, subset:null, expanded:false, doneKind:'', needReload:false, fileName:'' };
+let migKeyCells = [];
+const migKeyValue = ()=> migKeyCells.map(c=> c.value).join('');
 
 function migItemsAll(){ return (state.items || []); }
 function migPickedItems(){
@@ -4824,17 +4843,20 @@ function migPickedItems(){
 }
 
 function migOpen(){
-  MIG.step = lsGet(MIG_WELCOME_KEY) === '1' ? 'home' : 'welcome';
+  MIG.step = 'welcome';
   MIG.tab = 'export'; MIG.mode = '';
-  MIG.useItems = true; MIG.useCfg = false;
+  MIG.useItems = true; MIG.useCfg = false; MIG.useTrash = false;
   MIG.subset = null; MIG.expanded = false;
-  MIG.doneKind = ''; MIG.needReload = false;
+  MIG.doneKind = ''; MIG.needReload = false; MIG.fileName = '';
+  migKeyCells = [];
   $('#mig').classList.add('open');
   migRender();
 }
 function migClose(){
   $('#mig').classList.remove('open');
   PENDING_EXPORT = null;
+  pendingImportFile = null;
+  migKeyCells = [];
   window.migAfterExport = null;
   window.migAfterImport = null;
   if(MIG.needReload){ MIG.needReload = false; try{ location.reload(); }catch(e){} }
@@ -4845,7 +4867,7 @@ function migFooter(){
   const st = MIG.step;
   back.style.display = (st === 'welcome' || st === 'done') ? 'none' : 'flex';
   go.style.display = st === 'done' ? 'none' : 'flex';
-  go.disabled = st === 'target' || (st === 'home' && !MIG.mode);
+  go.disabled = st === 'target' || (st === 'home' && !MIG.mode) || (st === 'key' && migKeyValue().length !== KEY_LEN);
 }
 
 function migRender(){
@@ -4861,10 +4883,12 @@ function migRender(){
     </div>`;
   }else if(st === 'home'){
     const ex = MIG.tab === 'export';
-    const modes = [{ k:'ln', icon:'box', t:`LocNote ${APP_VERSION.split('_')[0]}`, d: ex ? '导出成可以再次导入的迁移文件' : '从 LocNote 迁移文件恢复到本机' }];
+    const modes = [{ k:'ln', icon:'box', t:`LocNote ${APP_VERSION.split('_')[0]}`, d: ex ? '导出成可以再次导入的迁移文件（需要恢复密钥）' : '从 LocNote 迁移文件恢复到本机' }];
     if(!ex){
       modes.push({ k:'legacy', icon:'clock', t:'LocNote 早期内测版', d:'1.0.3 及更早的未加密 JSON，没有恢复密钥' });
       modes.push({ k:'csv', icon:'list', t:'CSV 表格', d:'Excel / 表格导出的 CSV，按列对应导入' });
+    }else{
+      modes.push({ k:'csv', icon:'list', t:'CSV 表格', d:'导出成 CSV 文件，可用 Excel / WPS 打开' });
     }
     h = `<div class="mig-title">数据迁移</div>
       <div class="mig-sub">向 LocNote 导入数据，或从 LocNote 导出数据。</div>
@@ -4879,9 +4903,11 @@ function migRender(){
           <span class="mig-cb">${MIG.mode === m.k ? '<span data-ic="check" data-size="12"></span>' : ''}</span>
         </button>`).join('')}
       </div>
-      <div class="mig-sub" style="margin-top:14px;font-size:11.5px">先选一种方式，再点下面的箭头。</div>`;
+      <div class="mig-sub" style="margin-top:14px;font-size:11.5px">先选一种方式，再点下面的箭头。</div>
+      ${ex && MIG.mode === 'csv' ? `<div class="mig-warn">CSV 文件不加密，无需输入密钥即可重新导入，安全性较低，不推荐用于存放隐私物品。</div>` : ''}`;
   }else if(st === 'select'){
     const ex = MIG.tab === 'export';
+    const csvMode = ex && MIG.mode === 'csv';
     const items = migItemsAll();
     const picked = MIG.subset === null ? items.length : MIG.subset.length;
     let sub = '';
@@ -4905,23 +4931,24 @@ function migRender(){
       </div>`;
     }
     h = `<div class="mig-title">选择要${ex ? '导出' : '导入'}的数据</div>
-      <div class="mig-sub">${ex ? '支持导出为可以再次导入的迁移文件。' : '从迁移文件里挑出要恢复的内容。'}<br>选择要${ex ? '导出' : '导入'}的信息</div>
+      <div class="mig-sub">${csvMode ? '导出为 CSV 表格，可以用 Excel / WPS 打开。' : (ex ? '支持导出为可以再次导入的迁移文件。' : '从迁移文件里挑出要恢复的内容。')}<br>选择要${ex ? '导出' : '导入'}的信息</div>
       <div class="mig-list">
         <div class="mig-row ${MIG.useItems ? 'on' : ''}" data-mig="item-mode">
           <span class="mig-cb">${MIG.useItems ? '<span data-ic="check" data-size="13"></span>' : ''}</span>
-          <div class="mig-row-b"><b>物品</b><i>${ex ? `名称、位置、照片、分类、借出记录${MIG.useItems ? '（已选 ' + (MIG.subset === null ? items.length : picked) + ' 件）' : ''}` : '名称、位置、照片、分类、借出记录等'}</i></div>
+          <div class="mig-row-b"><b>物品</b><i>${csvMode ? `名称、位置、分类、备注、标签（不含照片）${MIG.useItems ? ' · 已选 ' + picked + ' 件' : ''}` : (ex ? `名称、位置、照片、分类、借出记录${MIG.useItems ? '（已选 ' + (MIG.subset === null ? items.length : picked) + ' 件）' : ''}` : '名称、位置、照片、分类、借出记录等')}</i></div>
           ${ex ? `<button class="mig-expand" data-mig="expand">${MIG.expanded ? '收起' : (items.length ? '选择' : '查看')}</button>` : ''}
         </div>
         ${sub}
-        ${ex ? `<div class="mig-row ${MIG.useTrash ? 'on' : ''}" data-mig="trash-mode">
+        ${ex && !csvMode ? `<div class="mig-row ${MIG.useTrash ? 'on' : ''}" data-mig="trash-mode">
           <span class="mig-cb">${MIG.useTrash ? '<span data-ic="check" data-size="13"></span>' : ''}</span>
           <div class="mig-row-b"><b>回收站</b><i>已删除但还没彻底清掉的物品，换设备也能接着恢复</i></div>
         </div>` : ''}
-        <div class="mig-row ${MIG.useCfg ? 'on' : ''}" data-mig="cfg-mode">
+        ${csvMode ? '' : `<div class="mig-row ${MIG.useCfg ? 'on' : ''}" data-mig="cfg-mode">
           <span class="mig-cb">${MIG.useCfg ? '<span data-ic="check" data-size="13"></span>' : ''}</span>
           <div class="mig-row-b"><b>个性化设置</b><i>主题、字体、字号、提醒、工具栏等偏好，不含密码</i></div>
-        </div>
-      </div>`;
+        </div>`}
+      </div>
+      ${csvMode ? `<div class="mig-warn">CSV 文件不加密，无需输入密钥即可重新导入，安全性较低，不推荐用于存放隐私物品。</div>` : ''}`;
   }else if(st === 'target'){
     const ex = MIG.tab === 'export';
     h = `<div class="mig-title">${ex ? '导出目标' : '导入来源'}</div>
@@ -4932,34 +4959,59 @@ function migRender(){
           <div class="mig-row-b"><b>浏览…</b><i>${ex ? '手动选择保存位置' : '手动选择文件'}</i></div>
         </button>
       </div>`;
+  }else if(st === 'key'){
+    const nm = MIG.fileName || (pendingImportFile ? pendingImportFile.name : '已选择的文件');
+    h = `<div class="mig-key-wrap">
+      <div class="mig-title">输入恢复密钥</div>
+      <div class="mig-sub">已选择：${esc(nm)}<br>共 25 位，只使用 2-9 与部分字母；可以在第一个输入格用输入法的「粘贴」功能，密钥会自动识别并填满</div>
+      <div class="mig-key">
+        <div class="krow" id="migKeyRow"></div>
+        <p class="k-hint">输满 25 位后，点下面的箭头恢复</p>
+      </div>
+    </div>`;
   }else if(st === 'done'){
     const ex = MIG.doneKind === 'export';
+    const csvDone = ex && MIG.mode === 'csv';
     h = `<div class="mig-done">
       <div class="mig-check"><span data-ic="check" data-size="36"></span></div>
       <div class="mig-done-t">${ex ? '导出完成' : '导入完成'}</div>
-      <div class="mig-done-s">${ex ? '已成功完成导出。' : '已成功完成导入。'}${ex ? '<br>文件已保存到下载目录，恢复时用同一把密钥。' : ''}</div>
+      <div class="mig-done-s">${ex ? '已成功完成导出。' : '已成功完成导入。'}${csvDone ? '<br>CSV 文件已保存，可以直接用 Excel / WPS 打开。' : (ex ? '<br>文件已保存到下载目录，恢复时用同一把密钥。' : '')}</div>
     </div>`;
   }
   body.innerHTML = h;
   body.scrollTop = 0;
   hydrateIcons(body);
+  if(st === 'key'){
+    migKeyCells = [];
+    bindKeyGrid($('#migKeyRow'), migKeyCells, migKeyChanged, migRestore);
+    setTimeout(()=>{ try{ migKeyCells[0].focus(); }catch(e){} }, 200);
+  }
   migFooter();
+}
+
+function migKeyChanged(){
+  const go = $('#migGo');
+  if(go) go.disabled = migKeyValue().length !== KEY_LEN;
 }
 
 function migNext(){
   if(MIG.step === 'welcome'){ lsSet(MIG_WELCOME_KEY, '1'); MIG.step = 'home'; migRender(); return; }
   if(MIG.step === 'home'){
-    if(MIG.mode === 'legacy'){ migPickLegacy(); return; }
-    if(MIG.mode === 'csv'){ migPickCsv(); return; }
+    if(MIG.tab === 'import' && MIG.mode === 'legacy'){ migPickLegacy(); return; }
+    if(MIG.tab === 'import' && MIG.mode === 'csv'){ migPickCsv(); return; }
     MIG.step = 'select'; migRender(); return;
   }
-  if(MIG.step === 'select'){ MIG.step = 'target'; migRender(); return; }
+  if(MIG.step === 'select'){
+    if(MIG.tab === 'export' && MIG.mode === 'csv' && !MIG.useItems){ toast('先勾选要导出的物品'); return; }
+    MIG.step = 'target'; migRender(); return;
+  }
 }
 
 function migBack(){
   if(MIG.step === 'home'){ MIG.step = 'welcome'; migRender(); return; }
   if(MIG.step === 'select'){ MIG.step = 'home'; migRender(); return; }
   if(MIG.step === 'target'){ MIG.step = 'select'; migRender(); return; }
+  if(MIG.step === 'key'){ MIG.step = 'target'; migKeyCells = []; migRender(); return; }
 }
 
 function migFinish(kind){
@@ -4990,6 +5042,7 @@ function migSaveCfg(){
 
 async function migDoExport(){
   const ex = MIG.tab === 'export';
+  if(MIG.mode === 'csv'){ await migExportCsv(); return; }
   if(!MIG.useItems && !MIG.useCfg && !MIG.useTrash){ toast('先选一样要导出的内容'); return; }
   if(MIG.useCfg){
     const n = migSaveCfg();
@@ -5001,6 +5054,109 @@ async function migDoExport(){
     window.migAfterExport = ()=> migFinish('export');
     openKeyModal(items);
     return;
+  }
+  migFinish('export');
+}
+
+/* 旧版未加密 JSON / CSV：点下一步后选文件，选完直接导入 */
+function migPickLegacy(){
+  let inp = document.getElementById('migLegacy');
+  if(!inp){
+    inp = document.createElement('input');
+    inp.type = 'file'; inp.id = 'migLegacy'; inp.accept = '.json,.txt,application/json';
+    inp.style.display = 'none';
+    document.body.appendChild(inp);
+    inp.addEventListener('change', async ev => {
+      const f = ev.target.files[0];
+      ev.target.value = '';
+      if(!f) return;
+      if(window.LocNoteV113) await window.LocNoteV113.importLegacy(f);
+      else toast('导入组件未就绪');
+    });
+  }
+  inp.click();
+}
+function migPickCsv(){
+  let inp = document.getElementById('migCsv');
+  if(!inp){
+    inp = document.createElement('input');
+    inp.type = 'file'; inp.id = 'migCsv'; inp.accept = '.csv,text/csv';
+    inp.style.display = 'none';
+    document.body.appendChild(inp);
+    inp.addEventListener('change', async ev => {
+      const f = ev.target.files[0];
+      ev.target.value = '';
+      if(!f) return;
+      if(window.LocNoteV113) await window.LocNoteV113.importCSV(f);
+      else toast('导入组件未就绪');
+    });
+  }
+  inp.click();
+}
+
+/* 数据迁移窗口内的「输入恢复密钥」→ 恢复备份 */
+async function migRestore(){
+  if(!cryptoOK()) return toast('当前浏览器不支持解密，请用 Chrome / Edge 打开');
+  if(!pendingImportFile) return toast('请先选择备份文件');
+  const clean = migKeyValue();
+  if(clean.length !== KEY_LEN) return toast('恢复密钥必须是完整的 25 位');
+  try{
+    const text = await pendingImportFile.text();
+    const parts = text.trim().split(/\s*\n\s*/);
+    if(parts[0] !== MAGIC || parts.length !== 4) throw new Error('not valid');
+    const salt = unb64(parts[1]);
+    const iv = unb64(parts[2]);
+    const cipher = unb64(parts[3]);
+    const key = await deriveBackupKey(clean, salt);
+    const plain = await crypto.subtle.decrypt({ name:'AES-GCM', iv }, key, cipher);
+    const data = JSON.parse(new TextDecoder().decode(plain));
+    if(!data || !Array.isArray(data.items)) throw new Error('broken');
+    const applied = await x5applyRestore(data);
+    if(!applied) return;
+    pendingImportFile = null;
+    MIG.fileName = '';
+    migKeyCells = [];
+    migFinish('import');
+  }catch(e){
+    console.error(e);
+    toast('恢复失败：密钥不对，或文件已损坏');
+  }
+}
+
+/* 导出 CSV：不加密，可用 Excel / WPS 打开 */
+function migCsvCell(v){
+  const t = String(v == null ? '' : v);
+  return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+async function migExportCsv(){
+  const items = migPickedItems();
+  if(!items.length){ toast('没有可导出的物品'); return; }
+  const lines = [['名称','位置','分类','备注','标签'].map(migCsvCell).join(',')];
+  for(const it of items){
+    const locked = isLocked(it);
+    const row = [
+      it.name || '',
+      locked ? '' : (it.location || ''),
+      it.category || '未分类',
+      locked ? '' : (it.remark || ''),
+      locked ? '' : (Array.isArray(it.tags) ? it.tags.join(' ') : '')
+    ];
+    lines.push(row.map(migCsvCell).join(','));
+  }
+  const csv = '\uFEFF' + lines.join('\r\n') + '\r\n';
+  const blob = new Blob([csv], { type:'text/csv;charset=utf-8' });
+  const name = `LocNote物品_${migStamp()}.csv`;
+  if(window.LocNoteV113 && window.LocNoteV113.saveBlob){
+    await window.LocNoteV113.saveBlob(name, blob);
+  }else{
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=> URL.revokeObjectURL(a.href), 5000);
+    toast('已开始下载：' + name);
   }
   migFinish('export');
 }
@@ -5023,6 +5179,7 @@ $('#migClose').onclick = migClose;
 $('#migGo').onclick = ()=>{
   if(MIG.step === 'done'){ migClose(); return; }
   if(MIG.step === 'target') return;
+  if(MIG.step === 'key'){ migRestore(); return; }
   migNext();
 };
 $('#migBack').onclick = migBack;
@@ -5111,11 +5268,10 @@ $('#migFile').addEventListener('change', async e=>{
   if(!f) return;
   if(/\.json$/i.test(f.name)){ await migApplyCfgFile(f); return; }
   pendingImportFile = f;
-  $('#restoreFile').textContent = '已选择：' + f.name;
-  clearKey();
-  window.migAfterImport = ()=> migFinish('import');
-  $('#restoreModal').classList.add('open');
-  setTimeout(()=>{ try{ keyCells[0].focus(); }catch(_){} }, 300);
+  MIG.fileName = f.name;
+  migKeyCells = [];
+  MIG.step = 'key';
+  migRender();
 });
 
 document.querySelectorAll('img.lg-light').forEach(im=>{ im.src = LOGO_LIGHT; });
@@ -6077,7 +6233,9 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.1_1 表示 1.1.1 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.1.3';
-const BUILD_REV = 6;
+const BUILD_REV = 7;
+/* 构建日期 yyyymmdd：关于页点版本号时显示的完整版本用 */
+const BUILD_DATE = '20261217';
 /* 版本号格式：vx.x.x_x，主版本与修复序号之间用下划线 */
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '_' + BUILD_REV : '');
 const baseVer = v => String(v || '').split(/[_-]/)[0];
@@ -6129,7 +6287,15 @@ const CHANGELOG = [
         { sub:'关于', type:'优化', text:'关于页顶部改成直接展示当前版本的完整更新内容，历史版本继续在下面的「更新日志」里折叠；原来那排带彩色图标的快捷入口卡片已经去掉。' },
         { sub:'数据迁移', type:'优化', text:'数据迁移的图标换成双向箭头的线条图标，一眼看出是「搬来搬去」。' },
         { sub:'数据迁移', type:'优化', text:'导入 / 导出先选一种方式再点下一步：选中会打勾、卡片一样高，没选时下面的箭头是灰的、点不动。LocNote 那一项也补上了图标。' },
-        { sub:'提醒', type:'修复', text:'同一版 x.x.x 的 _x 修订装好后再打开不会弹更新说明了，只有 x.x.x 主号变化才提醒。' }
+        { sub:'提醒', type:'修复', text:'同一版 x.x.x 的 _x 修订装好后再打开不会弹更新说明了，只有 x.x.x 主号变化才提醒。' },
+        { sub:'设置', type:'修复', text:'设置搜索框点进去会多出一个系统自带的小 ×，现在只保留右侧圆形的清除按钮。' },
+        { sub:'数据迁移', type:'优化', text:'每次进入数据迁移都先停在欢迎页，点下一步才到导入 / 导出。' },
+        { sub:'数据迁移', type:'修复', text:'「LocNote 早期内测版」和「CSV 表格」导入选中后点下一步没反应，现在会弹出文件选择并真正导入。' },
+        { sub:'数据迁移', type:'新增', text:'导出新增 CSV 文件，可以用 Excel / WPS 打开；CSV 不加密、无需密钥就能重新导入，界面上有小字提醒安全性较低、不推荐。' },
+        { sub:'数据迁移', type:'优化', text:'导入备份时输入恢复密钥改在数据迁移窗口内完成，不再弹出独立的密钥窗口。' },
+        { sub:'关于', type:'优化', text:'关于页顶部的版本号默认显示 v1.1.3，点一下显示完整版本号 v1.1.3_7_20261217，再点一下恢复。' },
+        { sub:'关于', type:'优化', text:'关于页按设备显示入口：安卓端只显示「检查更新」，网页端只显示「下载 Android 版」。' },
+        { sub:'小N助手', type:'新增', text:'盘点报告保存后可以导出成图片，图片按「在库」「不在」分类列出每件物品的名称；点取消或导出，都会在小N助手的聊天记录里发一条盘点小结，同样带上在库与不在的物品名称。' }
       ]},
       { cat:'修复', items:[
         { sub:'看图', type:'修复', text:'长按图片会自动保存：这是旧版本留下的长按手势，这次已经去掉，保存请用工具栏的下载按钮。' },
@@ -6727,11 +6893,22 @@ document.addEventListener('visibilitychange', ()=>{ if(document.hidden && scanSt
   const v = $('#verNum');
   if(v) v.textContent = PLATFORM_LABEL + ' v' + APP_VERSION;
   const vb = $('#verNumBig');
-  if(vb) vb.textContent = 'v' + APP_VERSION;
+  if(vb){
+    const brief = 'v' + baseVer(APP_VERSION);
+    const full = 'v' + APP_VERSION + '_' + BUILD_DATE;
+    let detailed = false;
+    const paint = ()=>{ vb.textContent = detailed ? full : brief; };
+    paint();
+    const flip = ()=>{ detailed = !detailed; paint(); };
+    vb.addEventListener('click', flip);
+    vb.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip(); } });
+  }
   if(IS_ANDROID){
     const item = $('#apkItem');
     if(item) item.remove();
   }else{
+    const upd = $('#updItem');
+    if(upd) upd.remove();
     const btn = $('#btnDownloadApk');
     if(btn) btn.onclick = ()=> $('#dlModal').classList.add('open');
   }
@@ -7903,6 +8080,116 @@ function x5startInv(){
   x5renderInv();
   openSheet($('#invSheet'));
 }
+function x5invReportText(r){
+  const inNames = (r.hereList || []).map(i=> i.name || '未命名');
+  const outNames = (r.missing || []).map(i=> i.name || '未命名');
+  let t = `盘点完成：共 ${r.total} 件，在库 ${r.ok} 件，不在 ${r.missing.length} 件。`;
+  t += `\n在库（${inNames.length} 件）：${inNames.length ? inNames.join('、') : '无'}`;
+  t += `\n不在（${outNames.length} 件）：${outNames.length ? outNames.join('、') : '无'}`;
+  return t;
+}
+
+async function x5invPoster(r){
+  try{
+    const W = 720, PAD = 48, CW = W - PAD * 2;
+    const inList = (r.hereList || []).map(i=> i.name || '未命名');
+    const outList = (r.missing || []).map(i=> i.name || '未命名');
+    const F = '"OPPO Sans", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    const secH = n => 46 + Math.max(1, Math.ceil(n / 2)) * 42;
+    const H = 48 + 180 + 24 + 112 + 26 + secH(inList.length) + 20 + secH(outList.length) + 78;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const c = cv.getContext('2d');
+    const rr = (x, y, w, h, rad)=>{
+      if(c.roundRect){ c.beginPath(); c.roundRect(x, y, w, h, rad); }
+      else { c.beginPath(); c.rect(x, y, w, h); }
+    };
+    const clip = (txt, maxW)=>{
+      let t = String(txt || '');
+      if(c.measureText(t).width <= maxW) return t;
+      while(t.length > 1 && c.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+      return t + '…';
+    };
+    const bg = c.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#eef4ff'); bg.addColorStop(1, '#f7fbff');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+
+    c.fillStyle = '#3d7dff'; rr(PAD, 48, CW, 180, 26); c.fill();
+    c.fillStyle = '#fff';
+    c.font = `700 40px ${F}`;
+    c.fillText('LocNote 盘点报告', PAD + 34, 120);
+    c.fillStyle = 'rgba(255,255,255,.92)';
+    c.font = `400 21px ${F}`;
+    const d = new Date();
+    const ds = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    c.fillText('盘点日期 ' + ds, PAD + 34, 160);
+    c.fillText(`共 ${r.total} 件 · 在库 ${r.ok} 件 · 不在 ${r.missing.length} 件`, PAD + 34, 196);
+
+    const gap = 12, bw = (CW - gap * 2) / 3;
+    const cells = [
+      ['物品总数', r.total, '#3d7dff'],
+      ['在库', r.ok, '#1f9d67'],
+      ['不在', r.missing.length, '#d65e4f']
+    ];
+    cells.forEach((it, i)=>{
+      const x = PAD + i * (bw + gap), y = 48 + 180 + 24;
+      c.fillStyle = '#ffffff'; rr(x, y, bw, 112, 20); c.fill();
+      c.fillStyle = it[2];
+      c.font = `700 44px ${F}`;
+      c.fillText(String(it[1]), x + 22, y + 64);
+      c.fillStyle = '#7c8899';
+      c.font = `400 19px ${F}`;
+      c.fillText(it[0], x + 22, y + 94);
+    });
+
+    let y = 48 + 180 + 24 + 112 + 26;
+    const drawSec = (title, color, list)=>{
+      c.fillStyle = color;
+      c.beginPath(); c.arc(PAD + 9, y + 20, 7, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#18212e';
+      c.font = `700 24px ${F}`;
+      c.fillText(`${title}（${list.length} 件）`, PAD + 26, y + 28);
+      if(!list.length){
+        c.font = `400 20px ${F}`;
+        c.fillStyle = '#96a1b1';
+        c.fillText('无', PAD + 10, y + 46 + 26);
+      }else{
+        const colW = CW / 2;
+        c.font = `400 20px ${F}`;
+        list.forEach((nm, i)=>{
+          const col = i % 2, row = Math.floor(i / 2);
+          const tx = PAD + 10 + col * colW, ty = y + 46 + row * 42 + 26;
+          c.fillStyle = color;
+          c.fillText('·', tx, ty);
+          c.fillStyle = '#2e3a4b';
+          c.fillText(clip(nm, colW - 34), tx + 16, ty);
+        });
+      }
+      return y + secH(list.length);
+    };
+    y = drawSec('在库', '#1f9d67', inList);
+    y += 20;
+    y = drawSec('不在', '#d65e4f', outList);
+
+    c.fillStyle = '#8b95a7';
+    c.font = `400 17px ${F}`;
+    c.fillText('LocNote · 东西放在哪儿，一直记在这台设备上', PAD, H - 42);
+
+    const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+    if(!blob){ toast('生成盘点图片失败'); return; }
+    if(window.LocNoteV113 && window.LocNoteV113.saveBlob){
+      await window.LocNoteV113.saveBlob('LocNote盘点报告_' + Date.now() + '.png', blob);
+    }else{
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'LocNote盘点报告.png';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+  }catch(err){
+    console.error('[invPoster]', err);
+    toast('生成盘点图片失败');
+  }
+}
+
 function x5renderInv(){
   if(!x5inv) return;
   const t = x5inv.items[x5inv.idx];
@@ -8368,15 +8655,37 @@ function x5init(){
         at: x5today(),
         total: x5inv.items.length,
         ok: x5inv.items.filter(i=> i.state === 'in').length,
-        missing: x5inv.items.filter(i=> i.state === 'out').map(i=> ({ id:i.id, name:i.name, loc:i.loc }))
+        missing: x5inv.items.filter(i=> i.state === 'out').map(i=> ({ id:i.id, name:i.name, loc:i.loc })),
+        hereList: x5inv.items.filter(i=> i.state === 'in').map(i=> ({ id:i.id, name:i.name, loc:i.loc }))
       };
-      try{ localStorage.setItem(K_INV, JSON.stringify(r)); }catch(err){}
+      x5inv.report = r;
+      try{ localStorage.setItem(K_INV, JSON.stringify({ at:r.at, total:r.total, ok:r.ok, missing:r.missing })); }catch(err){}
+      $('#invBody').innerHTML = `<div class="inv-done">
+        <div class="inv-check-s"><span data-ic="check" data-size="26"></span></div>
+        <div class="inv-done-t">盘点报告已保存</div>
+        <div class="inv-sub">要把这份报告导出成图片吗？</div>
+        <div class="x-btns" style="justify-content:center;margin-top:18px"><button class="x-btn" id="invExport">导出图片</button><button class="x-btn ghost" id="invCancel">取消</button></div>
+      </div>`;
+      hydrateIcons($('#invBody'));
+      return;
+    }
+    if(e.target.closest('#invExport')){
+      const r = x5inv && x5inv.report;
+      if(!r) return;
       closeSheets();
-      aiBot(`盘点完成：共 ${r.total} 件，在库 ${r.ok} 件，不在 ${r.missing.length} 件。`);
+      aiBot(x5invReportText(r));
+      await x5invPoster(r);
+      return;
+    }
+    if(e.target.closest('#invCancel')){
+      const r = x5inv && x5inv.report;
+      if(!r) return;
+      closeSheets();
+      aiBot(x5invReportText(r));
       toast('盘点结果已保存');
       return;
     }
-    if(e.target.closest('#invAgain')){ x5inv.idx = 0; x5inv.items.forEach(i=> i.state = ''); x5renderInv(); }
+    if(e.target.closest('#invAgain')){ x5inv.idx = 0; x5inv.items.forEach(i=> i.state = ''); x5inv.report = null; x5renderInv(); }
   });
 
   /* 小N助手：快捷指令 / 拍照 / 批量 */
