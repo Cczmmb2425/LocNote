@@ -460,6 +460,10 @@ input,textarea{scroll-margin-bottom:88px}
 .hs-row:last-child{border-bottom:none}
 .hs-k{color:var(--muted)}
 .hs-v{color:var(--fg);font-weight:600;max-width:62%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-v.ver-tap{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;padding:4px 10px;margin:-4px -10px;border-radius:999px;transition:background .16s,color .16s}
+.hs-v.ver-tap:active{background:rgba(77,95,119,.12)}
+.hs-v.ver-tap.detailed{color:var(--primary)}
+html[data-mode="dark"] .hs-v.ver-tap:active{background:rgba(159,178,204,.14)}
 /* 关于：软件更新式（鸿蒙风） */
 .hm-banner{position:relative;overflow:hidden;margin:2px 0 14px;padding:40px 20px 36px;border-radius:24px;text-align:center;
   background:linear-gradient(155deg,#dfe9fb 0%,#eef4fe 46%,#e4ecfb 100%)}
@@ -473,6 +477,14 @@ input,textarea{scroll-margin-bottom:88px}
 .hm-card.hide,.hm-banner.hide{display:none!important}
 .hm-h{font-size:16px;font-weight:700;color:var(--text);letter-spacing:.2px;margin:0 2px 9px}
 #curLog{margin-top:2px}
+.hm-sum{display:block;width:100%;text-align:left;border:none;background:transparent;padding:0 0 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hm-sum .log-hl{margin:0;background:transparent;padding:0;border-radius:0}
+.hm-chev{display:flex;align-items:center;justify-content:center;margin-top:2px;color:#b9c6d8;opacity:.9;transition:transform .2s ease,color .2s ease}
+.hm-sum[aria-expanded="true"] .hm-chev{transform:rotate(180deg);color:var(--primary)}
+html[data-mode="dark"] .hm-chev{color:#7d8ea5}
+.hm-detail{padding:2px 2px 10px;animation:migRise .2s ease both}
+.hm-detail .log-cat{margin:2px 0 5px}
+.hm-detail .log-cat + .log-cat{margin-top:12px}
 .hm-log .log-cat{margin:12px 0 5px;font-size:12.2px;font-weight:700;color:var(--text);opacity:.72;letter-spacing:.4px}
 .hm-log .log-cat:first-child{margin-top:2px}
 .hm-log .log-li{font-size:12.8px;line-height:1.75;color:var(--muted);margin-bottom:5px}
@@ -1296,7 +1308,9 @@ html[data-mode="dark"] .mig-expand{background:rgba(150,185,240,.16);color:#a8c3e
 .mig-go[disabled]{opacity:.32;box-shadow:none}
 .mig-back{width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center}
 .mig-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;animation:migRise .28s ease both}
-.mig-check{width:76px;height:76px;border-radius:50%;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;animation:migPop .42s cubic-bezier(.2,1.5,.4,1) both}
+.mig-check{width:76px;height:76px;border:none;padding:0;border-radius:50%;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 10px 22px rgba(0,0,0,.12);transition:transform .16s,box-shadow .16s;animation:migPop .42s cubic-bezier(.2,1.5,.4,1) both}
+.mig-check:active{transform:scale(.92);box-shadow:0 5px 14px rgba(0,0,0,.12)}
+.mig-done-hint{font-size:11.5px;color:var(--muted);opacity:.85}
 .mig-done-t{font-size:19px;font-weight:750}
 .mig-done-s{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7;max-width:380px}
 .mig-ver{font-size:11.5px;color:var(--muted);margin-top:12px;letter-spacing:.3px}
@@ -1510,7 +1524,9 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
 .chk-row.on .chk-box{background:var(--primary);border-color:var(--primary)}
 .chk-n{flex:1;min-width:0;font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chk-l{font-size:12px;color:var(--muted);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chk-pad{padding:12px 4px 2px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between}
+.chk-pad{padding:12px 4px 2px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chk-all{font-size:12px;font-weight:600;color:var(--primary);background:var(--primary-soft);border:none;border-radius:999px;padding:5px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none}
+.chk-all:active{opacity:.7}
 .tag-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .tag-pill{font-size:11px;line-height:1.5;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
 .tag-pill.on{background:var(--primary);color:#fff;border-color:var(--primary)}
@@ -2013,7 +2029,7 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
       <div class="set-page-title">关于与更新</div>
       <div class="hm-banner" data-search-hide="1">
         <div class="hm-brand">LocNote</div>
-        <div class="hm-bver" id="verNumBig" role="button" tabindex="0" title="点击查看详细版本号">v1.1.3</div>
+        <div class="hm-bver" id="verNumBig" role="button" tabindex="0" title="点击查看详细版本号">v1.2.0</div>
       </div>
       <div class="hm-card" data-search-hide="1" data-key="本次更新 benci gengxin 新功能 版本详情 banben xiangqing 更新日志 rizhi">
         <div class="hm-h">本次更新 · v<span id="curLogVer"></span></div>
@@ -2021,7 +2037,7 @@ html[data-mode="dark"] .tb-row{background:#1d2530}
       </div>
       <div class="set-item" data-key="关于 guanyu gy 版本 banben bb 开发者 kaifazhe kfz 信息 xinxi">
         <div class="hs-rows" style="margin-top:0;border-top:none">
-          <div class="hs-row"><span class="hs-k">版本号</span><span class="hs-v" id="verNum">v1.0.9</span></div>
+          <div class="hs-row"><span class="hs-k">版本号</span><span class="hs-v ver-tap" id="verNum" role="button" tabindex="0" title="点击查看详细版本号">v1.2.0</span></div>
           <div class="hs-row"><span class="hs-k">存储方式</span><span class="hs-v">本机离线存储</span></div>
           <div class="hs-row"><span class="hs-k">开发者</span><span class="hs-v">Cczmmb_2425</span></div>
         </div>
@@ -2986,6 +3002,15 @@ function chkToggle(id){
   lsSet(CHK_KEY, JSON.stringify([...set]));
   renderList();
 }
+function chkAllToggle(on){
+  const set = chkSet();
+  filtered().forEach(it=>{
+    const k = String(it.id);
+    if(on) set.add(k); else set.delete(k);
+  });
+  lsSet(CHK_KEY, JSON.stringify([...set]));
+  renderList();
+}
 function currentLayout(){
   const v = lsGet(LAYOUT_KEY);
   return (v === 'list' || v === 'grid1' || v === 'check') ? v : 'grid2';
@@ -3049,7 +3074,8 @@ function renderList(){
   if(lay === 'check'){
     const done = chkSet();
     const got = list.filter(i=> done.has(String(i.id))).length;
-    box.innerHTML = `<div class="chk-pad"><span>共 ${list.length} 件</span><span>已核对 ${got} / ${list.length}</span></div>`
+    const allOn = list.length > 0 && got === list.length;
+    box.innerHTML = `<div class="chk-pad"><span>共 ${list.length} 件 · 已核对 ${got} / ${list.length}</span><button type="button" class="chk-all" data-chkall="${allOn ? 'none' : 'all'}">${allOn ? '取消全选' : '全选'}</button></div>`
       + list.map(it=>{
         const on = done.has(String(it.id));
         const loc = isLocked(it) ? '位置已加密' : (it.location || '未填位置');
@@ -4883,9 +4909,10 @@ function migRender(){
     </div>`;
   }else if(st === 'home'){
     const ex = MIG.tab === 'export';
-    const modes = [{ k:'ln', icon:'box', t:`LocNote ${APP_VERSION.split('_')[0]}`, d: ex ? '导出成可以再次导入的迁移文件（需要恢复密钥）' : '从 LocNote 迁移文件恢复到本机' }];
+    const lnTitle = ex ? `LocNote ${APP_VERSION.split('_')[0]}` : 'LocNote 1.1.x+';
+    const modes = [{ k:'ln', icon:'box', t:lnTitle, d: ex ? '导出成可以再次导入的迁移文件（需要恢复密钥）' : '从 LocNote 迁移文件恢复到本机' }];
     if(!ex){
-      modes.push({ k:'legacy', icon:'clock', t:'LocNote 早期内测版', d:'1.0.3 及更早的未加密 JSON，没有恢复密钥' });
+      modes.push({ k:'legacy', icon:'clock', t:'LocNote Beta', d:'早期内测版导出的未加密 JSON（1.0.3 及更早），没有恢复密钥' });
       modes.push({ k:'csv', icon:'list', t:'CSV 表格', d:'Excel / 表格导出的 CSV，按列对应导入' });
     }else{
       modes.push({ k:'csv', icon:'list', t:'CSV 表格', d:'导出成 CSV 文件，可用 Excel / WPS 打开' });
@@ -4973,9 +5000,9 @@ function migRender(){
     const ex = MIG.doneKind === 'export';
     const csvDone = ex && MIG.mode === 'csv';
     h = `<div class="mig-done">
-      <div class="mig-check"><span data-ic="check" data-size="36"></span></div>
+      <button type="button" class="mig-check" data-mig="finish" aria-label="完成并关闭数据迁移" title="点击完成并关闭">${ic('check', 36)}</button>
       <div class="mig-done-t">${ex ? '导出完成' : '导入完成'}</div>
-      <div class="mig-done-s">${ex ? '已成功完成导出。' : '已成功完成导入。'}${csvDone ? '<br>CSV 文件已保存，可以直接用 Excel / WPS 打开。' : (ex ? '<br>文件已保存到下载目录，恢复时用同一把密钥。' : '')}</div>
+      <div class="mig-done-s">${ex ? '已成功完成导出。' : '已成功完成导入。'}${csvDone ? '<br>CSV 文件已保存，可以直接用 Excel / WPS 打开。' : (ex ? '<br>文件已保存到下载目录，恢复时用同一把密钥。' : '')}<br><span class="mig-done-hint">点击上方的大勾表示完成，关闭数据迁移工具</span></div>
     </div>`;
   }
   body.innerHTML = h;
@@ -5188,6 +5215,7 @@ $('#migBody').addEventListener('click', async e=>{
   const el = e.target.closest ? e.target.closest('[data-mig]') : null;
   if(!el) return;
   const act = el.dataset.mig;
+  if(act === 'finish'){ migClose(); return; }
   if(act === 'tab'){ MIG.tab = el.dataset.tab; MIG.mode = ''; migRender(); return; }
   if(act === 'mode'){ MIG.mode = el.dataset.mode; migRender(); return; }
   if(act === 'pick-format'){ MIG.step = 'select'; migRender(); return; }
@@ -6232,10 +6260,10 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    版本 / 更新提醒 / 首次引导 / 通知
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.1_1 表示 1.1.1 的第 1 次修复；修复序号为 0 时省略后缀 */
-const BASE_VERSION = '1.1.3';
-const BUILD_REV = 7;
+const BASE_VERSION = '1.2.0';
+const BUILD_REV = 1;
 /* 构建日期 yyyymmdd：关于页点版本号时显示的完整版本用 */
-const BUILD_DATE = '20261217';
+const BUILD_DATE = '20261218';
 /* 版本号格式：vx.x.x_x，主版本与修复序号之间用下划线 */
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '_' + BUILD_REV : '');
 const baseVer = v => String(v || '').split(/[_-]/)[0];
@@ -6253,6 +6281,21 @@ if(IS_ANDROID) document.documentElement.classList.add('is-android');
 /* 第一个版本只写 release（显示「LocNote 正式发布」）；之后的版本写 intro 简介 +
    groups 分类分点，每条 type 为「新增」「调整」或「修复」：新增写加了什么，调整写原样+为什么改，修复写原来错在哪。 */
 const CHANGELOG = [
+  {
+    v:'1.2.0', date:'2026-12-18', beta:false,
+    highlight:'版本号点一下就能看完整版本；数据迁移的导入名称更清楚，最后一页的大勾点一下就关闭；清单布局支持全选 / 取消全选；关于页的本次更新默认只看亮点摘要，点箭头再展开全文。',
+    groups:[
+      { cat:'新增', items:[
+        { sub:'清单', type:'新增', hot:true, text:'清单布局顶部新增「全选 / 取消全选」按钮：可以一次勾选当前清单里的所有物品，也能一键清空核对状态，恢复原来的样子。' },
+        { sub:'关于', type:'优化', hot:true, text:'「本次更新」默认只显示更新亮点摘要和一个浅色向下箭头，点一下才展开本次更新内容，再点一次收起。' }
+      ]},
+      { cat:'优化', items:[
+        { sub:'关于', type:'优化', hot:true, text:'关于与更新顶部的版本号，以及应用信息里的版本号，默认都显示 v1.2.0；点一下变成完整版本号 v1.2.0_1_20261218，再点一下恢复。' },
+        { sub:'数据迁移', type:'优化', hot:true, text:'数据迁移导入的两项名称改了：LocNote 早期内测版改为 LocNote Beta，LocNote 1.1.3 改为 LocNote 1.1.x+。' },
+        { sub:'数据迁移', type:'优化', hot:true, text:'数据迁移最后一页的大勾现在可以点击：点一下表示完成，并直接关闭数据迁移工具。' }
+      ]}
+    ]
+  },
   {
     v:'1.1.3', date:'2026-12-14', beta:false,
     highlight:'照片能双指放大、左右滑动翻页了；搜索可以按时间、借出和标签筛；回收站能自己定清理时间，还多了概览、清单模式和 CSV 导入。',
@@ -6890,19 +6933,24 @@ document.addEventListener('visibilitychange', ()=>{ if(document.hidden && scanSt
 
 /* ---------------- 设备端 / 下载入口 ---------------- */
 (function(){
-  const v = $('#verNum');
-  if(v) v.textContent = PLATFORM_LABEL + ' v' + APP_VERSION;
-  const vb = $('#verNumBig');
-  if(vb){
+  /* 版本号默认显示 vx.x.x，点一下显示 vx.x.x_x_yyyymmdd，再点一下恢复 */
+  const bindVerSwitch = el => {
+    if(!el) return;
     const brief = 'v' + baseVer(APP_VERSION);
     const full = 'v' + APP_VERSION + '_' + BUILD_DATE;
     let detailed = false;
-    const paint = ()=>{ vb.textContent = detailed ? full : brief; };
+    const paint = ()=>{
+      el.textContent = detailed ? full : brief;
+      el.classList.toggle('detailed', detailed);
+      el.setAttribute('aria-pressed', detailed ? 'true' : 'false');
+    };
     paint();
     const flip = ()=>{ detailed = !detailed; paint(); };
-    vb.addEventListener('click', flip);
-    vb.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip(); } });
-  }
+    el.addEventListener('click', flip);
+    el.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip(); } });
+  };
+  bindVerSwitch($('#verNumBig'));
+  bindVerSwitch($('#verNum'));
   if(IS_ANDROID){
     const item = $('#apkItem');
     if(item) item.remove();
@@ -6921,7 +6969,29 @@ function renderAboutUpdates(){
   const cv = $('#curLogVer');
   if(cv) cv.textContent = APP_VERSION;
   const cl = $('#curLog');
-  if(cl) cl.innerHTML = cur ? logBodyHTML(cur) : '';
+  if(cl){
+    if(!cur){ cl.innerHTML = ''; }
+    else{
+      const sum = cur.highlight || cur.intro || '点一下查看本次更新内容';
+      const detail = cur.release
+        ? `<div class="log-release">${esc(cur.release)}</div>`
+        : ((cur.intro && cur.intro !== sum ? `<p class="log-intro">${esc(cur.intro)}</p>` : '') + logItemsHTML(cur));
+      const chev = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg>';
+      cl.innerHTML = `<button type="button" class="hm-sum" data-curlog-toggle aria-expanded="false">
+          <span class="log-hl"><b>✨ 本次更新亮点：</b>${esc(sum)}</span>
+          <span class="hm-chev">${chev}</span>
+        </button>
+        <div class="hm-detail" hidden>${detail}</div>`;
+      const btn = cl.querySelector('[data-curlog-toggle]');
+      const det = cl.querySelector('.hm-detail');
+      if(btn && det){
+        btn.addEventListener('click', ()=>{
+          det.hidden = !det.hidden;
+          btn.setAttribute('aria-expanded', det.hidden ? 'false' : 'true');
+        });
+      }
+    }
+  }
   const box = $('#verHist');
   if(box){
     box.innerHTML = CHANGELOG.map((c,i)=> `
@@ -9879,6 +9949,13 @@ document.addEventListener('click', e => {
 
 /* 清单打勾（捕获阶段拦截，避免打开详情） */
 document.addEventListener('click', e => {
+  const a = e.target.closest('[data-chkall]');
+  if(a){
+    e.stopPropagation();
+    e.preventDefault();
+    chkAllToggle(a.dataset.chkall === 'all');
+    return;
+  }
   const r = e.target.closest('[data-chk]');
   if(!r) return;
   e.stopPropagation();
