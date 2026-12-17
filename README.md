@@ -9,26 +9,6 @@
 - 短链（推荐）：https://locnote.298.run
 - 稳定版（GitHub Pages）：https://cczmmb2425.github.io/LocNote/
 
-## 📱 界面预览
-
-<p align="center">
-  <img src="screenshots/01-cover.webp" width="300" alt="LocNote 封面">
-</p>
-
-<p align="center">
-  <img src="screenshots/02-add-item.webp" width="300" alt="新增物品：拍照 + 文字 + GPS 记录">
-  <img src="screenshots/03-security.webp" width="300" alt="本地加密：物品锁与备份密钥">
-</p>
-
-<p align="center">
-  <img src="screenshots/04-manage.webp" width="300" alt="批量管理与位置历史记录">
-  <img src="screenshots/05-theme.webp" width="300" alt="深浅色模式与主题色">
-</p>
-
-<p align="center">
-  <img src="screenshots/06-try.webp" width="300" alt="立即尝试 LocNote">
-</p>
-
 ## ✨ 功能
 
 - 物品录入、照片上传、GPS 位置记录
