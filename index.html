@@ -1308,8 +1308,6 @@ html[data-mode="dark"] .mig-expand{background:rgba(150,185,240,.16);color:#a8c3e
 .mig-go[disabled]{opacity:.32;box-shadow:none}
 .mig-back{width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center}
 .mig-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;animation:migRise .28s ease both}
-.mig-check{width:76px;height:76px;border:none;padding:0;border-radius:50%;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 10px 22px rgba(0,0,0,.12);transition:transform .16s,box-shadow .16s;animation:migPop .42s cubic-bezier(.2,1.5,.4,1) both}
-.mig-check:active{transform:scale(.92);box-shadow:0 5px 14px rgba(0,0,0,.12)}
 .mig-done-hint{font-size:11.5px;color:var(--muted);opacity:.85}
 .mig-done-t{font-size:19px;font-weight:750}
 .mig-done-s{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7;max-width:380px}
@@ -4891,9 +4889,18 @@ function migClose(){
 function migFooter(){
   const go = $('#migGo'), back = $('#migBack');
   const st = MIG.step;
-  back.style.display = (st === 'welcome' || st === 'done') ? 'none' : 'flex';
-  go.style.display = st === 'done' ? 'none' : 'flex';
-  go.disabled = st === 'target' || (st === 'home' && !MIG.mode) || (st === 'key' && migKeyValue().length !== KEY_LEN);
+  const done = st === 'done';
+  back.style.display = (st === 'welcome' || done) ? 'none' : 'flex';
+  go.style.display = 'flex';
+  go.disabled = done ? false : (st === 'target' || (st === 'home' && !MIG.mode) || (st === 'key' && migKeyValue().length !== KEY_LEN));
+  go.setAttribute('aria-label', done ? '完成并关闭数据迁移' : '下一步');
+  const icEl = go.querySelector('[data-ic]');
+  const wantIc = done ? 'check' : 'right';
+  if(icEl && icEl.dataset.ic !== wantIc){
+    const sz = done ? 24 : 20;
+    icEl.dataset.ic = wantIc; icEl.dataset.size = String(sz); icEl.dataset.done = '1';
+    icEl.innerHTML = ic(wantIc, sz);
+  }
 }
 
 function migRender(){
@@ -5000,9 +5007,8 @@ function migRender(){
     const ex = MIG.doneKind === 'export';
     const csvDone = ex && MIG.mode === 'csv';
     h = `<div class="mig-done">
-      <button type="button" class="mig-check" data-mig="finish" aria-label="完成并关闭数据迁移" title="点击完成并关闭">${ic('check', 36)}</button>
       <div class="mig-done-t">${ex ? '导出完成' : '导入完成'}</div>
-      <div class="mig-done-s">${ex ? '已成功完成导出。' : '已成功完成导入。'}${csvDone ? '<br>CSV 文件已保存，可以直接用 Excel / WPS 打开。' : (ex ? '<br>文件已保存到下载目录，恢复时用同一把密钥。' : '')}<br><span class="mig-done-hint">点击上方的大勾表示完成，关闭数据迁移工具</span></div>
+      <div class="mig-done-s">${ex ? '已成功完成导出。' : '已成功完成导入。'}${csvDone ? '<br>CSV 文件已保存，可以直接用 Excel / WPS 打开。' : (ex ? '<br>文件已保存到下载目录，恢复时用同一把密钥。' : '')}<br><span class="mig-done-hint">点击下方的勾表示完成，关闭数据迁移工具</span></div>
     </div>`;
   }
   body.innerHTML = h;
@@ -6261,9 +6267,9 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.1_1 表示 1.1.1 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.2.0';
-const BUILD_REV = 1;
+const BUILD_REV = 2;
 /* 构建日期 yyyymmdd：关于页点版本号时显示的完整版本用 */
-const BUILD_DATE = '20261218';
+const BUILD_DATE = '20261219';
 /* 版本号格式：vx.x.x_x，主版本与修复序号之间用下划线 */
 const APP_VERSION = BASE_VERSION + (BUILD_REV ? '_' + BUILD_REV : '');
 const baseVer = v => String(v || '').split(/[_-]/)[0];
@@ -6283,7 +6289,7 @@ if(IS_ANDROID) document.documentElement.classList.add('is-android');
 const CHANGELOG = [
   {
     v:'1.2.0', date:'2026-12-18', beta:false,
-    highlight:'版本号点一下就能看完整版本；数据迁移的导入名称更清楚，最后一页的大勾点一下就关闭；清单布局支持全选 / 取消全选；关于页的本次更新默认只看亮点摘要，点箭头再展开全文。',
+    highlight:'版本号点一下就能看完整版本；数据迁移的导入名称更清楚，最后一页的勾点一下就关闭；清单布局支持全选 / 取消全选；关于页的本次更新默认只看亮点摘要，点箭头再展开全文。',
     groups:[
       { cat:'新增', items:[
         { sub:'清单', type:'新增', hot:true, text:'清单布局顶部新增「全选 / 取消全选」按钮：可以一次勾选当前清单里的所有物品，也能一键清空核对状态，恢复原来的样子。' },
@@ -6292,7 +6298,7 @@ const CHANGELOG = [
       { cat:'优化', items:[
         { sub:'关于', type:'优化', hot:true, text:'关于与更新顶部的版本号，以及应用信息里的版本号，默认都显示 v1.2.0；点一下变成完整版本号 v1.2.0_1_20261218，再点一下恢复。' },
         { sub:'数据迁移', type:'优化', hot:true, text:'数据迁移导入的两项名称改了：LocNote 早期内测版改为 LocNote Beta，LocNote 1.1.3 改为 LocNote 1.1.x+。' },
-        { sub:'数据迁移', type:'优化', hot:true, text:'数据迁移最后一页的大勾现在可以点击：点一下表示完成，并直接关闭数据迁移工具。' }
+        { sub:'数据迁移', type:'优化', hot:true, text:'数据迁移最后一页的勾和「下一步」按钮同款：同一个位置、同样大小的主色圆形，图标换成勾，点一下表示完成并关闭数据迁移工具。' }
       ]}
     ]
   },
