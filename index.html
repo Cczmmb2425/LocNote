@@ -490,6 +490,27 @@ html[data-mode="dark"] .hm-chev{color:#7d8ea5}
 .hm-log .log-li{font-size:12.8px;line-height:1.75;color:var(--muted);margin-bottom:5px}
 .hm-log .log-hl{margin-bottom:2px}
 html[data-mode="dark"] .hm-log .log-li{color:#98a4b6}
+/* 更新日志：版本详情 + 亮点功能 */
+.hm-sect{font-size:12.2px;font-weight:700;color:var(--text);opacity:.72;letter-spacing:.4px;margin:16px 0 6px}
+.hm-sect:first-child{margin-top:2px}
+.hm-intro{margin:0;font-size:13px;line-height:1.85;color:var(--muted);white-space:pre-line}
+.hm-hot{display:flex;align-items:center;gap:9px;margin:16px 0 8px}
+.hm-hot-ic{width:29px;height:29px;border-radius:9px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.hm-hot b{font-size:15px;font-weight:750;color:var(--text);letter-spacing:.2px}
+.hm-mod{font-size:12.8px;font-weight:700;color:var(--text);margin:13px 0 4px}
+.hm-mod:first-of-type{margin-top:4px}
+.hm-li{display:flex;gap:5px;margin:0 0 6px;font-size:12.8px;line-height:1.8;color:var(--muted)}
+.hm-li .hm-n{flex:none;font-variant-numeric:tabular-nums;opacity:.85}
+.hm-li>span:last-child{flex:1;min-width:0}
+html[data-mode="dark"] .hm-intro,html[data-mode="dark"] .hm-li{color:#98a4b6}
+html[data-mode="dark"] .hm-sum .log-hl{color:#c3cddb}
+html[data-mode="dark"] .hm-sum .log-hl b{color:#9dc4ff}
+html[data-mode="dark"] .hm-mod{color:#e6ecf4}
+html[data-mode="dark"] .hm-hot b{color:#e6ecf4}
+html[data-mode="dark"] .hm-hot-ic{background:rgba(var(--primary-rgb),.16)}
+.vr-body .hm-sum{padding:4px 0 9px}
+.vr-d .log-beta{margin-left:6px}
+
 html[data-mode="dark"] .hm-banner{background:linear-gradient(155deg,#1b2740 0%,#1a2a44 46%,#17243c 100%)}
 html[data-mode="dark"] .hm-brand{color:#eaf1ff}
 html[data-mode="dark"] .hm-bver{color:#9fb2cc}
@@ -6267,7 +6288,7 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.1_1 表示 1.1.1 的第 1 次修复；修复序号为 0 时省略后缀 */
 const BASE_VERSION = '1.2.0';
-const BUILD_REV = 2;
+const BUILD_REV = 3;
 /* 构建日期 yyyymmdd：关于页点版本号时显示的完整版本用 */
 const BUILD_DATE = '20261219';
 /* 版本号格式：vx.x.x_x，主版本与修复序号之间用下划线 */
@@ -6288,303 +6309,353 @@ if(IS_ANDROID) document.documentElement.classList.add('is-android');
    groups 分类分点，每条 type 为「新增」「调整」或「修复」：新增写加了什么，调整写原样+为什么改，修复写原来错在哪。 */
 const CHANGELOG = [
   {
-    v:'1.2.0', date:'2026-12-18', beta:false,
-    highlight:'版本号点一下就能看完整版本；数据迁移的导入名称更清楚，最后一页的勾点一下就关闭；清单布局支持全选 / 取消全选；关于页的本次更新默认只看亮点摘要，点箭头再展开全文。',
+    v:'1.2.0', date:'2026-12-19', beta:false,
+    intro:'亲爱的用户，通过本次更新，清单可以一键全选核对；数据迁移的名称更清楚，最后一页的勾点一下就能关闭；更新日志也照系统「软件更新」的样子重排，默认只看亮点，点开才看全文。新版本将为您带来更顺手的整理体验，推荐您进行更新。',
+    highlight:'清单支持全选 / 取消全选；版本号点一下看完整版本；数据迁移的勾和「下一步」同款；更新日志照系统「软件更新」重排并支持折叠；_x 修订不再弹更新说明。',
     groups:[
-      { cat:'新增', items:[
-        { sub:'清单', type:'新增', hot:true, text:'清单布局顶部新增「全选 / 取消全选」按钮：可以一次勾选当前清单里的所有物品，也能一键清空核对状态，恢复原来的样子。' },
-        { sub:'关于', type:'优化', hot:true, text:'「本次更新」默认只显示更新亮点摘要和一个浅色向下箭头，点一下才展开本次更新内容，再点一次收起。' }
+      { cat:'清单', items:[
+        { text:'清单布局顶部新增「全选 / 取消全选」按钮，一次勾选当前清单里的全部物品，也能一键清空核对状态、恢复原来的样子（清单布局 › 顶部按钮）' }
       ]},
-      { cat:'优化', items:[
-        { sub:'关于', type:'优化', hot:true, text:'关于与更新顶部的版本号，以及应用信息里的版本号，默认都显示 v1.2.0；点一下变成完整版本号 v1.2.0_1_20261218，再点一下恢复。' },
-        { sub:'数据迁移', type:'优化', hot:true, text:'数据迁移导入的两项名称改了：LocNote 早期内测版改为 LocNote Beta，LocNote 1.1.3 改为 LocNote 1.1.x+。' },
-        { sub:'数据迁移', type:'优化', hot:true, text:'数据迁移最后一页的勾和「下一步」按钮同款：同一个位置、同样大小的主色圆形，图标换成勾，点一下表示完成并关闭数据迁移工具。' }
+      { cat:'数据迁移', items:[
+        { text:'导入的两项名称更清楚：LocNote 早期内测版改为 LocNote Beta，LocNote 1.1.3 改为 LocNote 1.1.x+（设置 › 数据迁移 › 导入）' },
+        { text:'最后一页的勾改成和「下一步」同款：同一个位置、同样大小的主色圆形，图标换成勾，点一下表示完成并关闭数据迁移工具（设置 › 数据迁移 › 最后一页）' }
+      ]},
+      { cat:'关于与更新', items:[
+        { text:'版本号默认显示 v1.2.0，点一下变成完整版本号，再点一下恢复（设置 › 关于与更新 › 顶部版本号；应用信息里的版本号同样可以点）' },
+        { text:'「本次更新」默认只显示更新亮点摘要和一个浅色向下箭头，点一下才展开全文，再点一次收起（设置 › 关于与更新）' },
+        { text:'「更新日志」也支持同样的折叠：每个版本先显示亮点摘要，点箭头再展开版本详情与亮点功能（设置 › 关于与更新 › 更新日志）' },
+        { text:'更新日志按系统「软件更新」的版式重排：开头一段版本详情，下面按模块分条编号（同上）' },
+        { text:'同一版 x.x.x 的 _x 修订装好后不再弹更新说明，只有 x.x.x 主号变化才提醒（设置 › 提醒 › 版本更新提醒）' }
       ]}
     ]
   },
   {
     v:'1.1.3', date:'2026-12-14', beta:false,
-    highlight:'照片能双指放大、左右滑动翻页了；搜索可以按时间、借出和标签筛；回收站能自己定清理时间，还多了概览、清单模式和 CSV 导入。',
+    intro:'亲爱的用户，通过本次更新，照片可以双指放大、左右滑动翻页；搜索能按时间、借出和标签筛选；回收站可以自己定清理时间，还多了概览、清单模式和 CSV 导入。新版本将为您带来更顺手的查找与整理体验，推荐您进行更新。',
+    highlight:'照片双指缩放与滑动翻页；搜索支持时间 / 借出 / 标签筛选；回收站可自定义清理时间；新增概览、清单模式与 CSV 导入。',
     groups:[
-      { cat:'新增', items:[
-        { sub:'看图', type:'新增', hot:true, text:'图片预览支持双指缩放，放大后可以拖动看细节，双击也能快速放大。' },
-        { sub:'看图', type:'新增', hot:true, text:'同一件物品有多张照片时，左右滑动就能翻到下一张。' },
-        { sub:'搜索', type:'新增', hot:true, text:'筛选换成搜索框下面一排下拉：时间、借出、是否已取走、标签，选完立即生效，也能一键清空。' },
-        { sub:'搜索', type:'新增', text:'记住最近搜过的词，点一下就能再搜一次。筛选和搜索历史都能在设置 › 功能里单独关闭。' },
-        { sub:'整理', type:'新增', hot:true, text:'标签：一件物品可以同时打「易碎」「贵重」「备用」多个标签，和固定归属的分类分开，也能按标签筛。' },
-        { sub:'整理', type:'新增', hot:true, text:'清单模式：一行一件，点一下打勾，顶部显示已核对多少件，适合盘点。' },
-        { sub:'数据', type:'新增', hot:true, text:'回收站可以自己选自动清理时间：1 小时、5 小时、1 天、7 天、30 天、1 年，或者按小时自定义。' },
-        { sub:'数据', type:'新增', text:'回收站里的东西也能一起导出备份，换设备时不用怕丢。' },
-        { sub:'数据', type:'新增', text:'支持导入 CSV 表格，从 Excel 或别的表格软件把物品清单搬过来。' },
-        { sub:'数据', type:'新增', text:'数据迁移多了一个来源：LocNote 早期内测版导出的未加密 JSON。1.0.4 及以后的备份本来就能正常导入，不用换这个入口。' },
-        { sub:'概览', type:'新增', hot:true, text:'设置里新增「概览」：物品总数、分类数量、已借出、已取走一眼看清，还能生成一张统计海报分享。' },
-        { sub:'扫一扫', type:'新增', hot:true, text:'网页端第一次扫码前会先说明：数据只存在当前浏览器/网页打开方式里，换个浏览器就看不到，需要搬家可以直接跳去数据迁移。' },
-        { sub:'关于', type:'新增', hot:true, text:'关于页照系统「软件更新」的样子重做：顶上渐变大字带版本号，下面直接是这个版本更新了什么；历史版本不再弹窗，页内点开就能翻。' },
+      { cat:'看图', items:[
+        { text:'图片预览支持双指缩放，放大后可以拖动看细节，双击也能快速放大（物品详情 › 点开照片）' },
+        { text:'同一件物品有多张照片时，左右滑动就能翻到下一张（同上）' },
+        { text:'图片下面的工具栏之前偶尔点不到，现在稳住了，按钮位置也往上抬了一点，不再贴着手势条' },
+        { text:'缩放和拖动改成按屏幕刷新率重绘，滑动和放大不再一顿一顿的' },
+        { text:'长按图片自动保存的旧手势已经去掉，保存请用工具栏的下载按钮' }
       ]},
-      { cat:'优化', items:[
-        { sub:'看图', type:'修复', hot:true, text:'图片下面的工具栏之前偶尔点不到，现在稳住了，按钮位置也往上抬了一点，不再贴着手势条。' },
-        { sub:'看图', type:'修复', text:'缩放和拖动改成按屏幕刷新率重绘，滑动和放大不再一顿一顿的。' },
-        { sub:'下载', type:'优化', hot:true, text:'导出文件、保存的图片和生成的海报都会真正存进下载目录，不会只留在缓存里；安卓端可以在设置 › 安全与数据 › 下载位置里换目录。' },
-        { sub:'下载', type:'优化', text:'设置里的「下载 Android 版」现在会弹出 GitHub 和夸克网盘两个渠道的窗口，和更新提醒里的一致。' },
-        { sub:'界面', type:'优化', text:'二维码下面加了一层白色圆角底板，深色模式下也能清楚扫出来。' },
-        { sub:'界面', type:'调整', text:'数据迁移换了图标，不再像返回按钮；导入导出的格式列表也去掉了多余的多选框。' },
-        { sub:'界面', type:'调整', text:'数据迁移里逐件勾选物品时不再整页刷新，点一下只变那一行。' },
-        { sub:'界面', type:'优化', text:'首页右上角的布局按钮现在也能切到清单模式，列表、小卡片、大卡片、清单四种视图轮着来。' },
-        { sub:'界面', type:'修复', hot:true, text:'分类标签下面的投影不再被裁成一条直线，标签行和筛选行之间的大片空白也收窄了。' },
-        { sub:'字体', type:'优化', hot:true, text:'默认字体换成 OPPO Sans，字形更清爽；设置 › 外观与主题 › 字体 里还能换回系统字体或别的字体。' },
-        { sub:'关于', type:'优化', text:'关于页重新归类：应用信息、更新与下载、更新日志、协议与隐私与开源；反馈建议挪到「下载 Android 版」下面，去掉网盘提示和「新功能探索」按钮。' },
-        { sub:'关于', type:'优化', text:'关于页顶部改成直接展示当前版本的完整更新内容，历史版本继续在下面的「更新日志」里折叠；原来那排带彩色图标的快捷入口卡片已经去掉。' },
-        { sub:'数据迁移', type:'优化', text:'数据迁移的图标换成双向箭头的线条图标，一眼看出是「搬来搬去」。' },
-        { sub:'数据迁移', type:'优化', text:'导入 / 导出先选一种方式再点下一步：选中会打勾、卡片一样高，没选时下面的箭头是灰的、点不动。LocNote 那一项也补上了图标。' },
-        { sub:'提醒', type:'修复', text:'同一版 x.x.x 的 _x 修订装好后再打开不会弹更新说明了，只有 x.x.x 主号变化才提醒。' },
-        { sub:'设置', type:'修复', text:'设置搜索框点进去会多出一个系统自带的小 ×，现在只保留右侧圆形的清除按钮。' },
-        { sub:'数据迁移', type:'优化', text:'每次进入数据迁移都先停在欢迎页，点下一步才到导入 / 导出。' },
-        { sub:'数据迁移', type:'修复', text:'「LocNote 早期内测版」和「CSV 表格」导入选中后点下一步没反应，现在会弹出文件选择并真正导入。' },
-        { sub:'数据迁移', type:'新增', text:'导出新增 CSV 文件，可以用 Excel / WPS 打开；CSV 不加密、无需密钥就能重新导入，界面上有小字提醒安全性较低、不推荐。' },
-        { sub:'数据迁移', type:'优化', text:'导入备份时输入恢复密钥改在数据迁移窗口内完成，不再弹出独立的密钥窗口。' },
-        { sub:'关于', type:'优化', text:'关于页顶部的版本号默认显示 v1.1.3，点一下显示完整版本号 v1.1.3_7_20261217，再点一下恢复。' },
-        { sub:'关于', type:'优化', text:'关于页按设备显示入口：安卓端只显示「检查更新」，网页端只显示「下载 Android 版」。' },
-        { sub:'小N助手', type:'新增', text:'盘点报告保存后可以导出成图片，图片按「在库」「不在」分类列出每件物品的名称；点取消或导出，都会在小N助手的聊天记录里发一条盘点小结，同样带上在库与不在的物品名称。' }
+      { cat:'搜索', items:[
+        { text:'筛选换成搜索框下面一排下拉：时间、借出、是否已取走、标签，选完立即生效，也能一键清空（首页 › 搜索框下方）' },
+        { text:'记住最近搜过的词，点一下就能再搜一次；筛选和搜索历史都能在设置里单独关闭（设置 › 功能）' }
       ]},
-      { cat:'修复', items:[
-        { sub:'看图', type:'修复', text:'长按图片会自动保存：这是旧版本留下的长按手势，这次已经去掉，保存请用工具栏的下载按钮。' },
-        { sub:'更新', type:'修复', hot:true, text:'版本提醒不灵：现在一律按 x.x.x 比较，主版本号变了就提醒，_x 修订不再打扰；设置里也不再提供版本提醒开关。' }
+      { cat:'整理', items:[
+        { text:'标签：一件物品可以同时打「易碎」「贵重」「备用」多个标签，和固定归属的分类分开，也能按标签筛选' },
+        { text:'清单模式：一行一件，点一下打勾，顶部显示已核对多少件，适合盘点（首页右上角布局按钮）' }
+      ]},
+      { cat:'数据', items:[
+        { text:'回收站可以自己选自动清理时间：1 小时、5 小时、1 天、7 天、30 天、1 年，或者按小时自定义（设置 › 回收站）' },
+        { text:'回收站里的东西也能一起导出备份，换设备时不用怕丢（数据迁移 › 导出）' },
+        { text:'支持导入 CSV 表格，从 Excel 或别的表格软件把物品清单搬过来（数据迁移 › 导入 › CSV 表格）' },
+        { text:'数据迁移多了一个来源：LocNote 早期内测版导出的未加密 JSON；1.0.4 及以后的备份本来就能正常导入，不用换这个入口' }
+      ]},
+      { cat:'概览', items:[
+        { text:'设置里新增「概览」：物品总数、分类数量、已借出、已取走一眼看清，还能生成一张统计海报分享（设置 › 概览）' }
+      ]},
+      { cat:'扫一扫', items:[
+        { text:'网页端第一次扫码前会先说明：数据只存在当前浏览器 / 网页打开方式里，换个浏览器就看不到，需要搬家可以直接跳去数据迁移（首页 › 扫一扫）' }
+      ]},
+      { cat:'下载', items:[
+        { text:'导出文件、保存的图片和生成的海报都会真正存进下载目录，不会只留在缓存里；安卓端可以换目录（设置 › 安全与数据 › 下载位置）' },
+        { text:'设置里的「下载 Android 版」会弹出 GitHub 和夸克网盘两个渠道的窗口，和更新提醒里的一致' }
+      ]},
+      { cat:'界面与布局', items:[
+        { text:'二维码下面加了一层白色圆角底板，深色模式下也能清楚扫出来' },
+        { text:'数据迁移换了双向箭头的线条图标，一眼看出是「搬来搬去」；导入 / 导出的格式列表去掉了多余的多选框' },
+        { text:'数据迁移里逐件勾选物品时不再整页刷新，点一下只变那一行' },
+        { text:'首页右上角的布局按钮现在也能切到清单模式，列表、小卡片、大卡片、清单四种视图轮着来' },
+        { text:'分类标签下面的投影不再被裁成一条直线，标签行和筛选行之间的大片空白也收窄了' }
+      ]},
+      { cat:'字体', items:[
+        { text:'默认字体换成 OPPO Sans，字形更清爽；还能换回系统字体或别的字体（设置 › 外观与主题 › 字体）' }
+      ]},
+      { cat:'关于与更新', items:[
+        { text:'关于页重新归类：应用信息、更新与下载、更新日志、协议与隐私与开源；反馈建议挪到「下载 Android 版」下面，去掉网盘提示和「新功能探索」按钮' },
+        { text:'关于页顶部改成直接展示当前版本的完整更新内容，历史版本继续在下面的「更新日志」里折叠' },
+        { text:'关于页照设备显示入口：安卓端只显示「检查更新」，网页端只显示「下载 Android 版」' }
+      ]},
+      { cat:'设置', items:[
+        { text:'设置搜索框点进去会多出一个系统自带的小 ×，现在只保留右侧圆形的清除按钮' }
+      ]},
+      { cat:'小N助手', items:[
+        { text:'盘点报告保存后可以导出成图片，图片按「在库」「不在」分类列出每件物品的名称；点取消或导出，都会在聊天记录里发一条盘点小结，同样带上在库与不在的物品名称（小N助手 › 盘点）' }
+      ]},
+      { cat:'提醒', items:[
+        { text:'版本提醒不灵的问题修好了：一律按 x.x.x 比较，主版本号变了就提醒，_x 修订不再打扰（设置 › 提醒 › 版本更新提醒）' }
       ]}
     ]
   },
   {
     v:'1.1.2', date:'2026-12-14', beta:false,
-    highlight:'备份改成「数据迁移」，导入导出像向导一样一步步来；设置项全部改成卡片分类，盘点也换成卡片。',
-    items:[
-      { type:'新增', text:'新增「数据迁移」：分导入、导出两个入口，先选要迁移的内容（物品或个性化设置），再选文件位置，最后给出完成提示。' },
-      { type:'新增', text:'导出时可以只带走一部分物品：展开物品清单逐件勾选，也能一键全选。' },
-      { type:'新增', text:'数据迁移首次打开会先进欢迎页，之后直接进主界面。' },
-      { type:'优化', text:'设置里所有项目改成卡片式分类，同类设置收在一张卡片里，更好找。' },
-      { type:'优化', text:'智能盘点改成卡片展示：一件物品一张卡，切换时有卡片动画，结束后用卡片小结在库与不在的数量。' },
-      { type:'调整', text:'原「导出备份」入口更名为「数据迁移」，加密恢复密钥的规则不变。' }
+    intro:'亲爱的用户，通过本次更新，备份改成「数据迁移」，导入导出像向导一样一步步来；设置项全部改成卡片分类，智能盘点也换成卡片。推荐您进行更新。',
+    highlight:'备份改为「数据迁移」，导入导出按向导推进；设置与智能盘点改成卡片式。',
+    groups:[
+      { cat:'数据迁移', items:[
+        { text:'新增「数据迁移」：分导入、导出两个入口，先选要迁移的内容（物品或个性化设置），再选文件位置，最后给出完成提示（设置 › 数据迁移）' },
+        { text:'导出时可以只带走一部分物品：展开物品清单逐件勾选，也能一键全选（数据迁移 › 导出 › 选择物品）' },
+        { text:'数据迁移首次打开会先进欢迎页，之后直接进主界面' },
+        { text:'原「导出备份」入口更名为「数据迁移」，加密恢复密钥的规则不变' }
+      ]},
+      { cat:'界面与设置', items:[
+        { text:'设置里所有项目改成卡片式分类，同类设置收在一张卡片里，更好找' },
+        { text:'智能盘点改成卡片展示：一件物品一张卡，切换时有卡片动画，结束后用卡片小结在库与不在的数量（小N助手 › 盘点）' }
+      ]}
     ]
   },
   {
     v:'1.1.1', date:'2026-12-14', beta:false,
-    highlight:'安卓端换上线条图标，小N助手输入框跟着键盘抬起，顶部状态栏与底部手势条都不再挡内容。',
-    items:[
-      { type:'新增', text:'安卓端补齐小N助手对话、物品二维码与扫码、定制工具栏、更新日志与字体大小。' },
-      { type:'优化', text:'所有图标换成线条图标并打包进安装包，不再依赖表情符号。' },
-      { type:'优化', text:'键盘弹出时只抬升小N助手的输入框，其他页面的输入框和内容保持原位，不再整页上移。' },
-      { type:'优化', text:'顶部避开状态栏、底部避开手势条，两条系统栏区域用页面当前底色填充，深色浅色都不再出现白色空条。' },
-      { type:'优化', text:'页面切换、弹层、列表与悬浮按钮的过渡动画统一手感。' },
-      { type:'优化', text:'版本号格式改为 vx.x.x_x，主版本与修复序号之间使用下划线。' },
-      { type:'调整', text:'修复号（_x）的更新默认不再提醒，只有版本号前三位变化才提醒；两个开关合并到「设置 - 提醒 - 版本更新提醒」，可分别打开。' },
-      { type:'修复', text:'修复部分机型顶部标题被状态栏压住、底部按钮贴着手势条点不到的问题。' }
+    intro:'亲爱的用户，通过本次更新，安卓端换上线条图标，小N助手的输入框跟着键盘抬起，系统状态栏与手势条都不再挡内容。推荐您进行更新。',
+    highlight:'安卓端线条图标；输入框只抬自身；顶部避开状态栏、底部避开手势条。',
+    groups:[
+      { cat:'安卓端', items:[
+        { text:'补齐小N助手对话、物品二维码与扫码、定制工具栏、更新日志与字体大小' },
+        { text:'所有图标换成线条图标并打包进安装包，不再依赖表情符号' },
+        { text:'顶部避开状态栏、底部避开手势条，两条系统栏区域用页面当前底色填充，深色浅色都不再出现白色空条' },
+        { text:'部分机型顶部标题被状态栏压住、底部按钮贴着手势条点不到的问题修好了' }
+      ]},
+      { cat:'界面与交互', items:[
+        { text:'键盘弹出时只抬升小N助手的输入框，其他页面的输入框和内容保持原位，不再整页上移' },
+        { text:'页面切换、弹层、列表与悬浮按钮的过渡动画统一手感' }
+      ]},
+      { cat:'版本与提醒', items:[
+        { text:'版本号格式改为 vx.x.x_x，主版本与修复序号之间使用下划线' },
+        { text:'修复号（_x）的更新默认不再提醒，只有版本号前三位变化才提醒；两个开关合并到「设置 › 提醒 › 版本更新提醒」，可分别打开' }
+      ]}
     ]
   },
   {
     v:'1.1.0', date:'2026-12-13', beta:false,
-    highlight:'新增版本检查与更新提醒，并修复了一些已知问题。',
-    items:[
-      { type:'新增', text:'新增《用户服务协议》与《隐私政策》，首次启动须同意后方可使用，可在「关于与更新」中查阅或撤回同意。' },
-      { type:'新增', text:'新增「定制工具栏」，可查看按钮用途、调整顺序与隐藏入口，并支持恢复默认布局。' },
-      { type:'新增', text:'新增版本检查：安卓端启动时与线上最新版本比对，可选择立即更新（GitHub 或夸克网盘）、稍后或不再提醒；设置中亦可手动检查更新。' },
-      { type:'优化', text:'精简设置项说明文字，去除口语化表述。' },
-      { type:'优化', text:'工具栏排序改为上移、下移按钮，修复手机端无法拖动排序的问题。' },
-      { type:'优化', text:'提醒项拆分为「更新软件」与「更新内容提醒」，分别控制新版本提醒与更新后内容提示。' },
-      { type:'优化', text:'同意协议页、暂不同意页与首页之间加入过渡动画。' },
-      { type:'优化', text:'「＋」按钮位置选项改为左侧靠左、右侧靠右，默认靠右。' },
-      { type:'修复', text:'修复了一些已知问题。' },
-      { type:'新增', text:'提醒中新增大版本更新与小版本更新两个开关，可分别控制是否接收新功能版本和修复版本的提醒。' },
-      { type:'其他', text:'Android 安装包包名变更为 com.github.cczmmb2425.locnote。' }
+    intro:'亲爱的用户，通过本次更新，首次启动需要先同意《用户服务协议》与《隐私政策》，并新增了定制工具栏与版本检查，安卓安装包也换了新包名。推荐您进行更新。',
+    highlight:'新增协议同意、定制工具栏与版本检查；安装包包名变更。',
+    groups:[
+      { cat:'协议与工具栏', items:[
+        { text:'新增《用户服务协议》与《隐私政策》，首次启动须同意后方可使用，可在「关于与更新」中查阅或撤回同意' },
+        { text:'新增「定制工具栏」，可查看按钮用途、调整顺序与隐藏入口，并支持恢复默认布局（设置 › 外观与交互 › 定制工具栏）' },
+        { text:'工具栏排序改为上移、下移按钮，修复手机端无法拖动排序的问题' }
+      ]},
+      { cat:'更新与提醒', items:[
+        { text:'新增版本检查：安卓端启动时与线上最新版本比对，可选择立即更新（GitHub 或夸克网盘）、稍后或不再提醒；设置中亦可手动检查更新（设置 › 关于与更新 › 检查更新）' },
+        { text:'提醒项拆分为「更新软件」与「更新内容提醒」，分别控制新版本提醒与更新后内容提示' },
+        { text:'提醒中新增大版本更新与小版本更新两个开关，可分别控制是否接收新功能版本和修复版本的提醒' }
+      ]},
+      { cat:'界面', items:[
+        { text:'「＋」按钮位置选项改为左侧靠左、右侧靠右，默认靠右（设置 › 外观与交互）' },
+        { text:'同意协议页、暂不同意页与首页之间加入过渡动画' },
+        { text:'精简设置项说明文字，去除口语化表述' }
+      ]},
+      { cat:'其他', items:[
+        { text:'Android 安装包包名变更为 com.github.cczmmb2425.locnote' },
+        { text:'修复了一些已知问题' }
+      ]}
     ]
   },
   {
     v:'1.0.9', date:'2026-12-11', beta:false,
-    highlight:'首页支持扫一扫，扫物品二维码就能直接打开对应的物品。',
-    items:[
-      { type:'新增', text:'支持扫一扫：首页右上角扫码直接打开对应物品，只认 LocNote 生成的二维码' },
-      { type:'新增', text:'关于页显示当前设备与版本号，网页版还可下载 Android 安装包' },
-      { type:'优化', text:'调整首页上下留白，首屏内容更贴近屏幕边缘' },
-      { type:'优化', text:'调整设置分类，安全与隐私并入关于与更新' },
-      { type:'优化', text:'优化扫一扫界面：取景框改为圆角，新增手电筒开关，去掉来回移动的扫描线' },
-      { type:'优化', text:'提升安卓端输入体验：高处的输入框不再整页上移，只有会被键盘挡住的才抬升' },
-      { type:'优化', text:'调整顶部标题栏为半透明磨砂，滚动时内容从下方透出' },
-      { type:'修复', text:'修复浏览器与微信内打开时顶栏上方多出一条空白的问题' },
-      { type:'修复', text:'修复扫描 LocNote 物品码时识别不灵敏、有时没有反应的问题' },
-      { type:'修复', text:'修复恢复密钥无法粘贴的问题，在第一个输入格用输入法粘贴即可自动填满' },
-      { type:'其他', text:'下线密钥窗口自带的粘贴按钮，改为输入格下方的小字提示' }
+    intro:'亲爱的用户，通过本次更新，首页支持扫一扫，扫物品二维码就能直接打开对应的物品；同时整理了设置分类与首页留白。推荐您进行更新。',
+    highlight:'首页支持扫一扫，扫码直达对应物品。',
+    groups:[
+      { cat:'本版改动', items:[
+        { text:'支持扫一扫：首页右上角扫码直接打开对应物品，只认 LocNote 生成的二维码（首页 › 扫一扫）' },
+        { text:'优化扫一扫界面：取景框改为圆角，新增手电筒开关，去掉来回移动的扫描线' },
+        { text:'关于页显示当前设备与版本号，网页版还可下载 Android 安装包' },
+        { text:'调整设置分类，安全与隐私并入关于与更新' },
+        { text:'调整首页上下留白，首屏内容更贴近屏幕边缘' },
+        { text:'调整顶部标题栏为半透明磨砂，滚动时内容从下方透出' },
+        { text:'提升安卓端输入体验：高处的输入框不再整页上移，只有会被键盘挡住的才抬升' },
+        { text:'修复浏览器与微信内打开时顶栏上方多出一条空白的问题' },
+        { text:'修复扫描 LocNote 物品码时识别不灵敏、有时没有反应的问题' },
+        { text:'修复恢复密钥无法粘贴的问题，在第一个输入格用输入法粘贴即可自动填满' },
+        { text:'下线密钥窗口自带的粘贴按钮，改为输入格下方的小字提示' }
+      ]}
     ]
   },
   {
     v:'1.0.8', date:'2026-12-08', beta:false,
-    items:[
-      { type:'新增', text:'支持 Android 可安装版：网页封装成 App，断网也能打开、记录和导出备份，更新提醒里可直接下载' },
-      { type:'优化', text:'安装包内的页面与网页版同步更新，版本号统一' }
+    intro:'亲爱的用户，通过本次更新，LocNote 有了 Android 可安装版，断网也能打开、记录和导出备份。推荐您进行更新。',
+    highlight:'新增 Android 可安装版，断网也能用。',
+    groups:[
+      { cat:'本版改动', items:[
+        { text:'支持 Android 可安装版：网页封装成 App，断网也能打开、记录和导出备份，更新提醒里可直接下载' },
+        { text:'安装包内的页面与网页版同步更新，版本号统一' }
+      ]}
     ]
   },
   {
     v:'1.0.7', date:'2026-12-05', beta:false,
-    items:[
-      { type:'新增', text:'支持导出设置备份：主题、字体、字号、开关等个性化配置可单独备份，不含物品与密码' },
-      { type:'优化', text:'导入备份时支持在密钥输入格粘贴' },
-      { type:'优化', text:'提升启动速度与字体加载，字体下载时显示主题色进度条' },
-      { type:'优化', text:'分享给朋友改为直接复制文案，内容更简洁并带 emoji' },
-      { type:'优化', text:'物品二维码按当前打开的网址生成，扫码回到同一个站点' },
-      { type:'其他', text:'下线 Beta 版机制' }
+    intro:'亲爱的用户，通过本次更新，个性化设置可以单独导出备份，物品二维码改为按当前网址生成，启动与字体加载也更快了。推荐您进行更新。',
+    highlight:'设置可单独备份；二维码跟随当前站点；启动更快。',
+    groups:[
+      { cat:'本版改动', items:[
+        { text:'支持导出设置备份：主题、字体、字号、开关等个性化配置可单独备份，不含物品与密码（设置 › 备份 › 导出设置）' },
+        { text:'导入备份时支持在密钥输入格粘贴' },
+        { text:'提升启动速度与字体加载，字体下载时显示主题色进度条' },
+        { text:'物品二维码按当前打开的网址生成，扫码回到同一个站点' },
+        { text:'分享给朋友改为直接复制文案，内容更简洁并带 emoji' },
+        { text:'下线 Beta 版机制' }
+      ]}
     ]
   },
   {
     v:'1.0.6', date:'2026-12-03', beta:false,
-    intro:'久等了！\nLocNote v1.0.6 正式版 今日正式推出🥳！',
+    intro:'亲爱的用户，LocNote v1.0.6 正式版今日推出：字体、字号与提醒设置集中到一处，按钮与输入框统一成药丸形，物品锁的几处绕过路径也全部堵上。推荐您进行更新。',
+    highlight:'字体 / 字号设置上线；按钮统一药丸形；物品锁绕过路径全部修复。',
     groups:[
-      { cat:'提醒', items:[
-        { type:'调整', text:'小N助手的「首次提示」和「隐藏 Beta 常驻提示」原来散在助手和功能里，找个开关要翻两处，统一收进「提醒」分类' }
+      { cat:'字体与排版', items:[
+        { text:'字体设置：可选 Inter + 苹方、思源黑体、OPPO Sans、MiSans、HarmonyOS Sans，也可以跟随系统或上传自己的字体文件；默认跟随系统，选中某个字体时才去下载，按钮上直接显示下载进度（设置 › 外观与主题 › 字体）' },
+        { text:'字体管理：字体标题右边加了「管理」，下载过的字体可以多选一起删掉，删完从本机清干净' },
+        { text:'字号设置：四档滑块，旁边一段文字预览，拖到哪一档都能当场看到实际效果' },
+        { text:'字体不再预先塞进页面：打开时先用系统字体，页面从 4MB 瘦回 300 多 KB；中文字体按字集切片，只取用到的部分' },
+        { text:'字体切了没反应的问题修好了：原来只把字体名写进样式，手机没装就悄悄回落到系统字体，现在每个字体都真实加载、选中即生效' }
       ]},
-      { cat:'外观与排版', items:[
-        { type:'调整', text:'设置里每个小页面原来是一下子切过去，现在加了轻微的淡入上滑过渡，进出层级更连贯' },
-        { type:'调整', text:'按钮和输入框原来圆角大小不一、还带方角，改成统一的药丸形，只有一个图标的按钮改成正圆' },
-        { type:'调整', text:'字体设置：可选 Inter + 苹方、思源黑体、OPPO Sans、MiSans、HarmonyOS Sans，也可以跟随系统或上传自己的字体文件；默认跟随系统，选中某个字体时才去下载，按钮上直接显示下载进度，下载失败会提示检查网络' },
-        { type:'新增', text:'字体管理：字体标题右边加了「管理」，下载过的字体可以多选一起删掉，删完从本机清干净' },
-        { type:'修复', text:'字体切了没反应：原来只是把字体名写进样式，手机上没装这个字体就悄悄回落到系统字体；现在每个字体都真实加载，选中就强制生效' },
-        { type:'调整', text:'字体不再预先塞进页面：打开时先用系统字体，页面从 4MB 瘦回 300 多 KB，进工具更快；OPPO Sans、HarmonyOS Sans 这些改成点一下再下载，中文字体按字集切片，只取用到的部分' },
-        { type:'新增', text:'字号设置：四档滑块，旁边一段文字预览，拖到哪一档都能当场看到实际效果' }
-      ]},
-      { cat:'输入体验', items:[
-        { type:'修复', text:'小N助手的输入框弹出键盘后被抬得过高，输入区离键盘空出一大截；重新按实际键盘高度贴边，其他面板的留白也不再重复叠加' }
+      { cat:'外观与交互', items:[
+        { text:'按钮和输入框原来圆角大小不一、还带方角，改成统一的药丸形，只有一个图标的按钮改成正圆' },
+        { text:'设置里每个小页面加了轻微的淡入上滑过渡，进出层级更连贯' },
+        { text:'提醒设置集中：小N助手的「首次提示」和「隐藏 Beta 常驻提示」统一收进「提醒」分类（设置 › 提醒）' },
+        { text:'「智能盘点」开关挪到设置 › 小N助手，和助手能力放在一起' }
       ]},
       { cat:'安全与隐私', items:[
-        { type:'新增', text:'设置里新增「安全与隐私」页：说明数据全部留在本机，底部「相关设置」可以直接跳到小N助手' },
-        { type:'修复', text:'物品锁存在绕过路径：手势解锁、详情里的锁按钮、批量删除、回收站彻底删除、到期提醒打开详情，原来都能跳过密码，现在全部强制验证；加锁物品在盘点、回收站和卡片备注里也不再显示位置与备注' },
-        { type:'修复', text:'详情页右上角的锁按钮被写成了 56px，比旁边的编辑按钮大一圈，改回和编辑按钮一样的 38px' },
-        { type:'修复', text:'详情里点套装关联的另一件物品会直接切过去，加锁的那件也不验证密码，现在会先要求验证' }
+        { text:'设置里新增「安全与隐私」页：说明数据全部留在本机，底部「相关设置」可以直接跳到小N助手' },
+        { text:'物品锁存在绕过路径：手势解锁、详情里的锁按钮、批量删除、回收站彻底删除、到期提醒打开详情，原来都能跳过密码，现在全部强制验证；加锁物品在盘点、回收站和卡片备注里也不再显示位置与备注' },
+        { text:'详情里点套装关联的另一件物品会直接切过去、加锁的那件也不验证密码，现在会先要求验证' },
+        { text:'详情页右上角的锁按钮被写成了 56px，比旁边的编辑按钮大一圈，改回和编辑按钮一样的 38px' }
+      ]},
+      { cat:'输入体验', items:[
+        { text:'小N助手的输入框弹出键盘后被抬得过高，重新按实际键盘高度贴边，其他面板的留白也不再重复叠加' }
       ]},
       { cat:'关于与分享', items:[
-        { type:'新增', text:'关于页加上开源仓库地址和开源协议（MIT），代码公开可查' },
-        { type:'新增', text:'新增「分享给朋友」：调起系统分享，把 LocNote 和下载地址一起发出去' }
-      ]},
-      { cat:'细节', items:[
-        { type:'新增', text:'首页最下方加了一行浅色的「2026 LocNote」署名' },
-        { type:'调整', text:'小N助手里的居中大标题前补上 ✨，跟首页入口的图标对得上' },
-        { type:'调整', text:'「智能盘点」的开关原来在功能里，跟助手的能力放在一起更顺手，挪到设置 › 小N助手' },
-        { type:'调整', text:'物品二维码原来写的是当前打开地址，换个入口打开就变了；改成按通道固定，正式版写 GitHub Pages 地址，Beta 写预览地址' }
+        { text:'关于页加上开源仓库地址和开源协议（MIT），代码公开可查' },
+        { text:'新增「分享给朋友」：调起系统分享，把 LocNote 和下载地址一起发出去' },
+        { text:'物品二维码改成按通道固定，正式版写 GitHub Pages 地址，不再随打开入口变化' }
       ]},
       { cat:'启动', items:[
-        { type:'新增', text:'打开时如果还在加载资源，会显示「加载中，请坐和放宽」，加载完自动消失' },
-        { type:'调整', text:'打开时会把选中的字体真正加载完才放人进来，加载期间页面不可操作，下面会写明正在准备哪一步、字体下到百分之几；字体加载失败会提示检查网络并先用系统字体打开' }
+        { text:'打开时如果还在加载资源，会显示「加载中，请坐和放宽」，加载完自动消失' },
+        { text:'打开时会把选中的字体真正加载完才放人进来，下面会写明正在准备哪一步、字体下到百分之几；失败会提示检查网络并先用系统字体打开' },
+        { text:'首页最下方加了一行浅色的「2026 LocNote」署名' }
       ]}
     ]
   },
   {
     v:'1.0.5', date:'2026-12-02', beta:true,
-    intro:'这一版重做了首页、设置和主题：首页可以一键切换三种布局，设置改成分层导航，主题色换成莫兰迪色系还能自己取色；同时加了借出归还、套装和回收站。',
+    intro:'亲爱的用户，通过本次更新，首页可以一键切换三种布局，设置改成分层导航，主题色换成莫兰迪色系还能自己取色；同时加入借出归还、套装和回收站。推荐您进行更新。',
+    highlight:'首页三种布局一键切换；设置分层导航；莫兰迪主题色；借出归还、套装与回收站。',
     groups:[
       { cat:'物品信息', items:[
-        { type:'新增', text:'借出与归还：记下借给谁、什么时候借出、约定什么时候还，到期会在打开时提醒，归还后一键结清' },
-        { type:'新增', text:'套装关联：把整套东西绑在一起，在详情页直接看到同套装的其他物品' }
+        { text:'借出与归还：记下借给谁、什么时候借出、约定什么时候还，到期会在打开时提醒，归还后一键结清' },
+        { text:'套装关联：把整套东西绑在一起，在详情页直接看到同套装的其他物品' }
       ]},
       { cat:'小N助手', items:[
-        { type:'新增', text:'自然语言批量录入：一段话里写多件东西，识别成多张草稿，一键全部创建' },
-        { type:'新增', text:'智能盘点：一件件问在不在，最后给出在库 / 不在的盘点小结' },
-        { type:'新增', text:'快捷指令：把常用指令存成胶囊按钮，一点就发出去' }
+        { text:'自然语言批量录入：一段话里写多件东西，识别成多张草稿，一键全部创建' },
+        { text:'智能盘点：一件件问在不在，最后给出在库 / 不在的盘点小结' },
+        { text:'快捷指令：把常用指令存成胶囊按钮，一点就发出去' }
       ]},
       { cat:'数据安全', items:[
-        { type:'新增', text:'增量备份：只导出新增和改动的物品，恢复时合并而不是覆盖' },
-        { type:'新增', text:'备份校验：恢复前校验完整性和内容摘要，文件被改动过会提示' },
-        { type:'新增', text:'回收站：删除的物品保留 7 天，随时可以恢复' }
+        { text:'增量备份：只导出新增和改动的物品，恢复时合并而不是覆盖' },
+        { text:'备份校验：恢复前校验完整性和内容摘要，文件被改动过会提示' },
+        { text:'回收站：删除的物品保留 7 天，随时可以恢复' }
       ]},
       { cat:'界面与交互', items:[
-        { type:'调整', text:'首页原来是固定的两列卡片，名字长、东西多的时候看不全，改成列表 / 小卡片 / 大卡片三种，首页右上角一个小按钮就能切换，设置里也能选' },
-        { type:'新增', text:'卡片手势：在列表和大卡片布局下左滑加锁、右滑直接编辑' },
-        { type:'新增', text:'物品二维码：给单件物品生成离线二维码，打印贴在箱子上扫码即开' },
-        { type:'调整', text:'原来的主题色偏艳，长时间看着累，换成更淡更柔和的莫兰迪色系，另外加了取色器，想要什么颜色自己调' },
-        { type:'调整', text:'设置原来一页铺到底，找一项要翻很久，改成分层导航：主列表点进分类、逐级返回，顶部搜索还能一次搜全部设置项' },
-        { type:'调整', text:'小N助手不再在首页强推入口：只有开启助手时才显示 ✨ 按钮，点「不再提示」入口就直接收起，要用的时候到 设置 › 小N助手 打开' },
-        { type:'修复', text:'设置页大标题贴着搜索框太挤，重新排了间距' },
-        { type:'修复', text:'回收站左上角返回会连设置一起关掉，现在只返回上一层' },
-        { type:'修复', text:'列表和大卡片右滑时看不到「编辑」提示，现在提示浮在屏幕上，左右滑都能看见' },
-        { type:'修复', text:'点日期、颜色这类系统选择控件时整个界面会被抬起，现在不再抬升' },
-        { type:'修复', text:'输入框弹出键盘后，面板整体上移会把标题栏和上方几行顶出屏幕，现在面板本身不动，只让内容区让出键盘的高度，并把正在输入的框滚到键盘上方' },
-        { type:'修复', text:'物品锁能被绕过：手势左滑、详情里的锁按钮、批量删除、回收站彻底删除、到期提醒打开详情，这些入口原来不验密码就能解锁或看到内容，现在统一要验证密码；加锁物品在盘点、回收站和卡片备注里也不再露出位置与备注' }
+        { text:'首页原来是固定的两列卡片，改成列表 / 小卡片 / 大卡片三种，首页右上角一个小按钮就能切换（设置里也能选）' },
+        { text:'卡片手势：在列表和大卡片布局下左滑加锁、右滑直接编辑' },
+        { text:'物品二维码：给单件物品生成离线二维码，打印贴在箱子上扫码即开' },
+        { text:'主题色换成更柔和、更耐看的莫兰迪色系，另外加了取色器，想要什么颜色自己调（设置 › 外观与主题）' },
+        { text:'设置原来一页铺到底，改成分层导航：主列表点进分类、逐级返回，顶部搜索还能一次搜全部设置项' },
+        { text:'小N助手不再在首页强推入口：只有开启助手时才显示 ✨ 按钮，要用时到设置 › 小N助手 打开' },
+        { text:'输入框弹出键盘后，面板本身不再整体上移，只让内容区让出键盘高度，并把正在输入的框滚到键盘上方' },
+        { text:'物品锁能被绕过：手势左滑、详情里的锁按钮、批量删除、回收站彻底删除、到期提醒打开详情，现在统一要验证密码；加锁物品在盘点、回收站和卡片备注里也不再露出位置与备注' },
+        { text:'修复设置页大标题贴着搜索框太挤、回收站返回会连设置一起关掉、右滑看不到「编辑」提示、点系统选择控件时界面被抬起等细节问题' }
       ]}
     ]
   },
   {
     v:'1.0.4', date:'2026-12-01', beta:true,
-    intro:'这一版只改一件事：按钮外形统一。',
+    intro:'亲爱的用户，本次更新只改一件事：按钮外形统一成药丸形，输入框被键盘遮挡时的处理也和小N助手对齐。推荐您进行更新。',
+    highlight:'按钮统一成药丸形，输入框贴键盘处理统一。',
     groups:[
       { cat:'外观', items:[
-        { type:'新增', text:'所有圆角方形按钮统一改为胶囊形（两侧全圆），风格与「加入 Beta」按钮一致' },
-        { type:'修复', text:'部分小按钮边缘偏方，和整体圆润的风格不统一' },
-        { type:'修复', text:'编辑、设置等页面的输入框被输入法遮挡时，改用与小N助手一致的贴键盘方案，不再留出大片空白' }
+        { text:'所有圆角方形按钮统一改为胶囊形（两侧全圆），风格与「加入 Beta」按钮一致' },
+        { text:'部分小按钮边缘偏方的问题修好了，和整体圆润的风格统一' },
+        { text:'编辑、设置等页面的输入框被输入法遮挡时，改用与小N助手一致的贴键盘方案，不再留出大片空白' }
       ]}
     ]
   },
   {
     v:'1.0.3', date:'2026-12-01', beta:true,
-    intro:'这一版主要调交互：按钮位置能自己选，小N助手换成 Tab 加填空，设置页也能搜了。',
+    intro:'亲爱的用户，通过本次更新，按钮位置可以自己选，小N助手换成 Tab 加填空，设置页也能搜了。推荐您进行更新。',
+    highlight:'小N助手改版为 Tab + 填空；新增按钮可选左右；设置支持搜索。',
     groups:[
       { cat:'小N助手', items:[
-        { type:'新增', text:'输入框上方新增「新增物品 / 删除物品 / 查找物品」三个 Tab' },
-        { type:'新增', text:'新增物品改成填空卡：记一下 □ 放在 □，需要/不需要加锁，分在 □ 一类，填完直接创建' },
-        { type:'新增', text:'删除物品要先找到记录并确认；加锁的物品必须验证密码后才能删除' },
-        { type:'新增', text:'直接问「XX 在哪」会先查找并给出卡片，点卡片可看详情；加锁的记录不显示图片和位置' },
-        { type:'修复', text:'去掉了助手里的示例按钮和示例话术，输入框提示改为中性文案' }
+        { text:'输入框上方新增「新增物品 / 删除物品 / 查找物品」三个 Tab' },
+        { text:'新增物品改成填空卡：记一下 □ 放在 □，需要 / 不需要加锁，分在 □ 一类，填完直接创建' },
+        { text:'删除物品要先找到记录并确认；加锁的物品必须验证密码后才能删除' },
+        { text:'直接问「XX 在哪」会先查找并给出卡片，点卡片可看详情；加锁的记录不显示图片和位置' },
+        { text:'去掉了助手里的示例按钮和示例话术，输入框提示改为中性文案' }
       ]},
       { cat:'布局', items:[
-        { type:'新增', text:'「＋」新增按钮改为正圆，可在「设置 › 外观与交互」选择靠左或靠右' },
-        { type:'新增', text:'小N助手入口移到「＋」旁边（屏幕内侧），两者等大，深色模式单独配色' }
+        { text:'「＋」新增按钮改为正圆，可以选择靠左或靠右（设置 › 外观与交互）' },
+        { text:'小N助手入口移到「＋」旁边（屏幕内侧），两者等大，深色模式单独配色' }
       ]},
       { cat:'设置', items:[
-        { type:'新增', text:'设置页顶部搜索框，支持中文、全拼和首字母，例如 ssm 找深色模式' },
-        { type:'新增', text:'设置项按「安全与数据 / 外观与交互 / 小N助手 / 通知 / 关于与更新」大类，下分物品锁、备份、外观、悬浮按钮等子类' },
-        { type:'新增', text:'「关于与更新」新增「重新查看新手引导」，只重播教程，不动数据' },
-        { type:'新增', text:'「流畅度」可选动画优先或性能优先，性能优先会关闭过渡与循环动画' },
-        { type:'新增', text:'「隐藏 Beta 常驻提示」，可隐藏顶部风险条和左下角环境角标' }
+        { text:'设置页顶部搜索框，支持中文、全拼和首字母，例如 ssm 找深色模式' },
+        { text:'设置项按「安全与数据 / 外观与交互 / 小N助手 / 通知 / 关于与更新」大类，下分物品锁、备份、外观、悬浮按钮等子类' },
+        { text:'「关于与更新」新增「重新查看新手引导」，只重播教程，不动数据' },
+        { text:'「流畅度」可选动画优先或性能优先，性能优先会关闭过渡与循环动画' },
+        { text:'「隐藏 Beta 常驻提示」，可隐藏顶部风险条和左下角环境角标' }
       ]},
-      { cat:'修复', items:[
-        { type:'修复', text:'已知问题与细节样式' }
+      { cat:'问题修复', items:[
+        { text:'修复已知问题与细节样式' }
       ]}
     ]
   },
   {
     v:'1.0.2', date:'2026-12-01', beta:true,
-    intro:'这一版先上两个新功能：小N助手和自定义图标，都在 Beta 里试。',
+    intro:'亲爱的用户，通过本次更新，Beta 版先上两个新功能：小N助手和自定义物品图标。推荐您体验后把感受告诉我们。',
+    highlight:'小N助手（Beta）与自定义物品图标上线。',
     groups:[
-      { cat:'本次更新', items:[
-        { type:'新增', text:'小N助手（Beta）：说一句话就能记录物品，本地运行、不上传数据' },
-        { type:'新增', text:'自定义物品图标：内置 emoji 选择库，可自由挑选' },
-        { type:'修复', text:'一些已知问题（如密码提示语缺少空格）' }
+      { cat:'新功能', items:[
+        { text:'小N助手（Beta）：说一句话就能记录物品，本地运行、不上传数据' },
+        { text:'自定义物品图标：内置 emoji 选择库，可自由挑选' },
+        { text:'修复一些已知问题（如密码提示语缺少空格）' }
       ]}
     ]
   },
   {
     v:'1.0.1', date:'2026-11-30',
-    intro:'这次更新以安全修复为主，补上了两处能绕过密码的漏洞，同时加入了新手引导和两类提醒。',
+    intro:'亲爱的用户，本次更新以安全修复为主，补上了两处能绕过密码的漏洞，同时加入新手引导和两类提醒。推荐您进行更新。',
+    highlight:'修复两处绕过密码的漏洞；新增新手引导、版本提醒与备份提醒。',
     groups:[
       { cat:'安全', items:[
-        { type:'修复', text:'批量管理可以在不输入密码的情况下，直接解除已锁物品的锁' },
-        { type:'修复', text:'设置里关闭密码无需验证即可关闭，并顺带解除所有物品锁' },
-        { type:'新增', text:'关闭密码前必须先验证，验证通过后再二次确认并说明会解除全部物品锁' }
+        { text:'批量管理可以在不输入密码的情况下，直接解除已锁物品的锁' },
+        { text:'设置里关闭密码无需验证即可关闭，并顺带解除所有物品锁' },
+        { text:'关闭密码前必须先验证，验证通过后再二次确认并说明会解除全部物品锁' }
       ]},
       { cat:'引导', items:[
-        { type:'新增', text:'首次打开网页时的全屏欢迎页，可以直接进入教程或跳过' },
-        { type:'新增', text:'5 步高亮新手教程，依次介绍搜索、分类、批量管理、添加物品和设置，随时可跳过' }
+        { text:'首次打开网页时的全屏欢迎页，可以直接进入教程或跳过' },
+        { text:'5 步高亮新手教程，依次介绍搜索、分类、批量管理、添加物品和设置，随时可跳过' }
       ]},
       { cat:'提醒', items:[
-        { type:'新增', text:'版本更新提醒：更新后首次打开会弹出本次更新内容，同一版本只提示一次' },
-        { type:'新增', text:'备份提醒：超过 30 天没备份时在页面底部提示，可一键去备份或稍后再说' },
-        { type:'新增', text:'「设置 › 关于 › 更新历史」，可以回看每个版本都改了什么' }
+        { text:'版本更新提醒：更新后首次打开会弹出本次更新内容，同一版本只提示一次' },
+        { text:'备份提醒：超过 30 天没备份时在页面底部提示，可一键去备份或稍后再说' },
+        { text:'「设置 › 关于 › 更新历史」，可以回看每个版本都改了什么' }
       ]},
       { cat:'版本通道', items:[
-        { type:'新增', text:'正式版提供 Beta 招募入口，首次访问展示一次，可加入或永久关闭提示' },
-        { type:'新增', text:'Beta 版顶部常驻风险提示，说明可能出现 Bug、不建议存放重要数据，并提供「去备份」「返回正式版」「提交反馈」' },
-        { type:'新增', text:'「设置 › 关于」新增版本通道、两版对比与一键切换，右下角显示当前环境' }
+        { text:'正式版提供 Beta 招募入口，首次访问展示一次，可加入或永久关闭提示' },
+        { text:'Beta 版顶部常驻风险提示，说明可能出现 Bug、不建议存放重要数据，并提供「去备份」「返回正式版」「提交反馈」' },
+        { text:'「设置 › 关于」新增版本通道、两版对比与一键切换，右下角显示当前环境' }
       ]},
       { cat:'设置', items:[
-        { type:'新增', text:'「通知」分类，统一管理更新提醒和备份提醒' },
-        { type:'新增', text:'更新提醒支持两种力度：只提醒版本号，或提醒版本号和更新内容' },
-        { type:'新增', text:'关闭备份提醒前会再次确认，说明数据丢失的风险需自行承担' }
+        { text:'「提醒」分类统一管理更新提醒和备份提醒' },
+        { text:'更新提醒支持两种力度：只提醒版本号，或提醒版本号和更新内容' },
+        { text:'关闭备份提醒前会再次确认，说明数据丢失的风险需自行承担' }
       ]}
     ]
   },
-  { v:'1.0.0', date:'2026-11-29', release:'LocNote 正式发布', intro:'', groups:[] }
+  { v:'1.0.0', date:'2026-11-29', release:'LocNote 正式发布', intro:'', highlight:'', groups:[] }
 ];
 const SEEN_KEY   = 'item-locator-seen-version';
 const TOUR_KEY   = 'item-locator-tour-done';
@@ -6646,47 +6717,24 @@ $('#nUpdateMode').addEventListener('click', e=>{
 });
 
 /* ---------------- 更新弹窗 ---------------- */
-const LOG_ORDER = ['新增','优化','修复','其他'];
-const LOG_TYPE_MAP = { '新增':'新增', '优化':'优化', '调整':'优化', '修复':'修复', '删除':'其他', '其他':'其他' };
-/* 统一格式：不管是新写的一条一件事，还是老版本的分类写法，都收进固定板块 */
-function logAllItems(cur){
-  const out = [];
-  if(cur.items && cur.items.length){
-    cur.items.forEach(it=> out.push({ type: LOG_TYPE_MAP[it.type] || '其他', text: it.text }));
-  }else{
-    (cur.groups || []).forEach(g=> (g.items || []).forEach(it=> out.push({ type: LOG_TYPE_MAP[it.type] || '其他', text: it.text })));
-  }
-  return out;
-}
-function logItemsHTML(cur){
-  const byType = {};
-  logAllItems(cur).forEach(it=>{ (byType[it.type] = byType[it.type] || []).push(it); });
-  return LOG_ORDER.filter(t=> byType[t]).map(t=> `
-    <div class="log-cat">${esc(t)}</div>
-    ${byType[t].map(it=> `<div class="log-li plain"><span>${esc(it.text)}</span></div>`).join('')}
-  `).join('');
-}
-function logHighlightHTML(cur){
-  return cur.highlight ? `<p class="log-hl"><b>✨ 本次更新亮点：</b>${esc(cur.highlight)}</p>` : '';
-}
-function logBodyHTML(cur){
+/* 更新日志：照系统「软件更新」的版式 —— 版本详情一段话，下面「亮点功能」按模块分条编号 */
+function hmLogHTML(cur){
   if(cur.release) return `<div class="log-release">${esc(cur.release)}</div>`;
-  return logHighlightHTML(cur) + logItemsHTML(cur);
-}
-const LOG_CAT_ICON = { '新增':'plus', '优化':'check', '修复':'shield', '调整':'move', '安全':'shield', '个性化':'settings', '数据':'folder', '性能':'torch' };
-function logGroupsHTML(cur){
-  return (cur.groups || []).map(g=> {
-    const ico = LOG_CAT_ICON[g.cat] ? `<span class="log-ico">${ic(LOG_CAT_ICON[g.cat], 15)}</span>` : '';
-    const bySub = {};
-    (g.items || []).forEach(it=>{ const k = it.sub || ''; (bySub[k] = bySub[k] || []).push(it); });
-    const body = Object.keys(bySub).map(sub=> {
-      const list = bySub[sub].slice().sort((a,b)=> (b.hot ? 1 : 0) - (a.hot ? 1 : 0));
-      return (sub ? `<div class="log-sub">${esc(sub)}</div>` : '')
-        + list.map(it=> `<div class="log-li${it.hot ? ' hot' : ''}">${it.type !== g.cat ? `<b class="log-tag${it.type === '修复' ? ' fix' : (it.type === '调整' ? ' adj' : (it.type === '优化' ? ' opt' : (it.type === '删除' ? ' del' : '')))}">${esc(it.type)}</b>` : ''}<span>${esc(it.text)}</span></div>`).join('');
+  const intro = cur.intro || '';
+  let n = 0;
+  const mods = (cur.groups || []).map(g=>{
+    const lis = (g.items || []).map(it=>{
+      n++;
+      return `<p class="hm-li"><span class="hm-n">${n}.</span><span>${esc(it.text || '')}</span></p>`;
     }).join('');
-    return `<div class="log-cat">${ico}${esc(g.cat)}</div>${body}`;
+    return `<div class="hm-mod">${esc(g.cat || '')}</div>${lis}`;
   }).join('');
+  return `${intro ? `<div class="hm-sect">版本详情</div><p class="hm-intro">${esc(intro)}</p>` : ''}
+    <div class="hm-hot"><span class="hm-hot-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6L4.7 9.8l4.6-1.7L11 3.5z"/><path d="M18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8L18 15z"/></svg></span><b>亮点功能</b></div>
+    ${mods || '<p class="hm-li"><span class="hm-n">1.</span><span>本版以细节优化与问题修复为主。</span></p>'}`;
 }
+function logBodyHTML(cur){ return hmLogHTML(cur); }
+const HM_CHEV = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg>';
 function apkEntryHTML(){
   if(IS_ANDROID) return '';
   return `<a class="up-apk" href="${APK_RELEASE_URL}" target="_blank" rel="noopener">
@@ -6713,18 +6761,22 @@ function maybeShowUpdate(){
   if(IS_FIRST_RUN){ lsSet(SEEN_KEY, APP_VERSION); return false; }
   const seenV = lsGet(SEEN_KEY);
   if(seenV === APP_VERSION) return false;
-  // 回退到更低的版本号时不再弹更新说明
-  if(seenV){
-    const a = baseVer(seenV).split('.').map(n=>parseInt(n,10)||0);
-    const b = baseVer(APP_VERSION).split('.').map(n=>parseInt(n,10)||0);
-    let cmp = 0;
-    for(let i=0;i<Math.max(a.length,b.length);i++){ const x=a[i]||0, y=b[i]||0; if(x!==y){ cmp = x>y ? 1 : -1; break; } }
-    // 只在 x.x.x 变大时弹更新说明；同一 x.x.x 的 _x 修订一律静默，不打扰
-    if(cmp >= 0){ lsSet(SEEN_KEY, APP_VERSION); return false; }
+  if(!seenV){
+    // 没记录过上次版本（清过缓存、换过入口）：第一次不打扰，直接记为已看过
+    lsSet(SEEN_KEY, APP_VERSION);
+    return false;
   }
+  const a = baseVer(seenV).split('.').map(n=>parseInt(n,10)||0);
+  const b = baseVer(APP_VERSION).split('.').map(n=>parseInt(n,10)||0);
+  let cmp = 0;
+  for(let i=0;i<Math.max(a.length,b.length);i++){ const x=a[i]||0, y=b[i]||0; if(x!==y){ cmp = x>y ? 1 : -1; break; } }
+  // 只在 x.x.x 变大时考虑弹更新说明；同一 x.x.x 的 _x 修订一律静默
+  if(cmp >= 0){ lsSet(SEEN_KEY, APP_VERSION); return false; }
   const cur = CHANGELOG.find(c=> c.v === baseVer(APP_VERSION));
   if(cur && cur.release){ lsSet(SEEN_KEY, APP_VERSION); return false; }
   if(getNotify().update){
+    // 只要弹出来就算看过，避免没点按钮就退出、下次又弹一次
+    lsSet(SEEN_KEY, APP_VERSION);
     renderUpdateModal();
     return true;
   }
@@ -6979,15 +7031,11 @@ function renderAboutUpdates(){
     if(!cur){ cl.innerHTML = ''; }
     else{
       const sum = cur.highlight || cur.intro || '点一下查看本次更新内容';
-      const detail = cur.release
-        ? `<div class="log-release">${esc(cur.release)}</div>`
-        : ((cur.intro && cur.intro !== sum ? `<p class="log-intro">${esc(cur.intro)}</p>` : '') + logItemsHTML(cur));
-      const chev = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg>';
       cl.innerHTML = `<button type="button" class="hm-sum" data-curlog-toggle aria-expanded="false">
           <span class="log-hl"><b>✨ 本次更新亮点：</b>${esc(sum)}</span>
-          <span class="hm-chev">${chev}</span>
+          <span class="hm-chev">${HM_CHEV}</span>
         </button>
-        <div class="hm-detail" hidden>${detail}</div>`;
+        <div class="hm-detail" hidden>${hmLogHTML(cur)}</div>`;
       const btn = cl.querySelector('[data-curlog-toggle]');
       const det = cl.querySelector('.hm-detail');
       if(btn && det){
@@ -7001,12 +7049,29 @@ function renderAboutUpdates(){
   const box = $('#verHist');
   if(box){
     box.innerHTML = CHANGELOG.map((c,i)=> `
-      <button class="vr-row" data-ver="${i}">
-        <span class="vr-v">v${esc(c.v)}</span>
-        <span class="vr-d">${esc(c.date)}</span>
-        <span class="vr-ar">›</span>
-      </button>
-      <div class="vr-body" data-verb="${i}" hidden>${logBodyHTML(c)}</div>`).join('');
+      <div class="vr-item">
+        <button class="vr-row" data-ver="${i}" aria-expanded="false">
+          <span class="vr-v">v${esc(c.v)}</span>
+          <span class="vr-d">${esc(c.date)}${c.beta ? '<span class="log-beta">Beta</span>' : ''}</span>
+          <span class="vr-ar">›</span>
+        </button>
+        <div class="vr-body" data-verb="${i}" hidden>
+          <button type="button" class="hm-sum" data-vr-sum aria-expanded="false">
+            <span class="log-hl"><b>✨ 亮点：</b>${esc(c.highlight || '点一下查看本版更新内容')}</span>
+            <span class="hm-chev">${HM_CHEV}</span>
+          </button>
+          <div class="hm-detail" data-vrdet hidden>${hmLogHTML(c)}</div>
+        </div>
+      </div>`).join('');
+    box.querySelectorAll('[data-vr-sum]').forEach(btn=>{
+      btn.addEventListener('click', ev=>{
+        ev.stopPropagation();
+        const det = btn.parentElement.querySelector('[data-vrdet]');
+        if(!det) return;
+        det.hidden = !det.hidden;
+        btn.setAttribute('aria-expanded', det.hidden ? 'false' : 'true');
+      });
+    });
   }
 }
 try{ renderAboutUpdates(); }catch(e){}
@@ -7014,7 +7079,11 @@ document.addEventListener('click', e=>{
   const v = e.target.closest('[data-ver]');
   if(v){
     const body = $('[data-verb="' + v.dataset.ver + '"]');
-    if(body){ body.hidden = !body.hidden; v.classList.toggle('on', !body.hidden); }
+    if(body){
+      body.hidden = !body.hidden;
+      v.classList.toggle('on', !body.hidden);
+      v.setAttribute('aria-expanded', body.hidden ? 'false' : 'true');
+    }
   }
 }, true);
 
