@@ -2511,7 +2511,136 @@ html[data-mode="dark"] #editFoot{background:transparent;border-top-color:transpa
 .chip.on .chip-emo-dot{opacity:1;border-color:#fff}
 html[data-mode="dark"] .chip-emo-dot{border-color:#8e9cb1}
 html[data-mode="dark"] .chip.on .chip-emo-dot{border-color:#fff}
+
+/* ================================================================
+   v1.4.0
+   ================================================================ */
+/* 确认对话框：标题与两个按钮上方的文字区居中 */
+#confirmModal .weui-dialog__hd{text-align:center;padding:4px 4px 8px}
+#confirmModal .weui-dialog__bd{text-align:center;padding:0 12px 14px;line-height:1.65;color:var(--weui-FG-1)}
+
+/* 首页工具条：位置 / 标签 / 筛选 / 快捷 */
+.v14bar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 0 12px;margin-top:-2px}
+.v14bar::-webkit-scrollbar{display:none;width:0;height:0}
+.v14bar .fx-chip{flex:none;white-space:nowrap}
+.v14bar .fx-chip .i{vertical-align:-3px;margin-right:4px}
+body.batch-on .v14bar{display:none}
+
+/* 位置层级 */
+.lv-row{display:flex;gap:8px;margin-top:12px}
+.lv-cell{flex:1;min-width:0}
+.lv-cell .lv-tag{display:block;font-size:11px;color:var(--muted);margin:0 0 5px 3px;line-height:1.2}
+.lv-cell .input{height:44px;font-size:13.5px;width:100%;border-radius:13px;
+  background:var(--bg);padding:0 12px;box-sizing:border-box}
+.lv-hint{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+
+/* 日期提醒 */
+.date-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.date-row .dr-k{flex:0 0 70px;font-size:13.5px;color:var(--text)}
+.date-row .dr-v{flex:1;min-width:0}
+.date-row .dr-v .input{height:44px;font-size:13.5px;width:100%;border-radius:13px;
+  background:var(--bg);padding:0 12px;box-sizing:border-box}
+.date-row .dr-clear{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--muted);
+  display:flex;align-items:center;justify-content:center}
+
+/* 位置浏览 */
+.loc-tree{margin-top:6px}
+.loc-node{border-bottom:1px solid var(--line)}
+.loc-node:last-child{border-bottom:none}
+.loc-row{display:flex;align-items:center;gap:10px;padding:11px 2px}
+.loc-row .lr-ic{width:26px;height:26px;flex:none;border-radius:9px;background:var(--bg);color:var(--primary-3);
+  display:flex;align-items:center;justify-content:center}
+.loc-row .lr-b{flex:1;min-width:0}
+.loc-row .lr-n{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loc-row .lr-d{font-size:11.5px;color:var(--muted);margin-top:1px}
+.loc-row .lr-c{font-size:12px;color:var(--muted);flex:none}
+.loc-kids{padding:0 0 6px 36px}
+.loc-kid{display:flex;align-items:center;gap:8px;padding:9px 0;font-size:13.5px}
+.loc-kid .lk-d{width:5px;height:5px;border-radius:50%;background:var(--primary);opacity:.55;flex:none}
+.loc-kid .lk-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loc-kid .lk-c{font-size:11.5px;color:var(--muted)}
+.loc-sub{padding:2px 0 8px 14px}
+.loc-sub .loc-kid{font-size:12.5px;color:var(--fg-1)}
+.loc-crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px;font-size:12.5px;color:var(--muted)}
+.loc-crumb b{color:var(--text);font-weight:600}
+.loc-crumb .sep{opacity:.5}
+
+/* 标签 */
+.tag-pill.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;margin-right:5px;vertical-align:1px;opacity:.9}
+.tg-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.tg-row:last-child{border-bottom:none}
+.tg-dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(0,0,0,.04)}
+.tg-b{flex:1;min-width:0}
+.tg-n{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg-c{font-size:11.5px;color:var(--muted);margin-top:1px}
+.tg-act{display:flex;gap:6px;flex:none}
+.tg-mini{font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--bg);color:var(--text)}
+.tg-colors{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.tg-sw{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.tg-sw.on{box-shadow:0 0 0 2px var(--primary)}
+
+/* 到期徽标 */
+.badge.exp{top:auto;bottom:8px;left:8px;right:auto;background:rgba(240,168,60,.95);color:#fff}
+.badge.exp.over{background:rgba(239,75,92,.96)}
+.due-sec{margin-top:14px}
+.due-sec-t{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 2px}
+.due-sec-t i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+.due-sec.late{color:#e0554f}
+.due-sec.soon{color:#c98a22}
+.due-sec.maint{color:#4a6da8}
+
+/* 快照 */
+.snap-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.snap-row:last-child{border-bottom:none}
+.snap-b{flex:1;min-width:0}
+.snap-t{font-size:13.5px;font-weight:600}
+.snap-d{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* 快捷录入 */
+.qa-box{margin-top:4px}
+.qa-line{display:flex;align-items:center;gap:8px}
+.qa-line .input{flex:1;min-width:0;height:48px;border-radius:14px;background:var(--bg);
+  padding:0 14px;font-size:14.5px;box-sizing:border-box}
+.qa-line .qa-add{flex:none;width:52px;height:48px;border-radius:14px;background:var(--primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(var(--primary-rgb),.28)}
+.qa-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qa-chip{font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--bg);color:var(--text)}
+.qa-chip.on{background:var(--primary);color:#fff}
+.qa-list{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+.qa-item{display:flex;align-items:center;gap:10px;padding:9px 0}
+.qa-item .qi-t{flex:1;min-width:0;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qa-item .qi-l{font-size:11.5px;color:var(--muted);flex:none;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qa-item .qi-del{flex:none;color:var(--muted);font-size:16px;padding:0 4px}
+
+/* 高级筛选：块 */
+.flt-block{margin-top:16px}
+.flt-t{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 8px}
+.flt-row{display:flex;flex-wrap:wrap;gap:8px}
+.flt-chip{font-size:12.5px;padding:7px 13px;border-radius:999px;background:var(--bg);color:var(--text)}
+.flt-chip.on{background:var(--primary);color:#fff}
+.flt-foot{display:flex;gap:10px;margin-top:22px}
+.flt-foot .btn{flex:1}
+.flt-count{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* 标签着色：颜色与底色由脚本写成行内样式 */
 </style>
+<script>
+/* v1.4.0 前置占位：真实实现在页面末尾注入，这里先给出安全默认值，
+   保证应用首次渲染时不会因为找不到新函数而报错。 */
+window.V14_SCHEMA = 2;
+window.v14ExpInfo = function(){ return { due:'', dueDays:null, maint:'', maintDays:null }; };
+window.v14PathFromForm = function(){ return []; };
+window.v14FillLocForm = function(){};
+window.v14FillDates = function(){};
+window.v14TagPill = function(t){ return '<span class="tag-pill">' + t + '</span>'; };
+window.v14TagChip = window.v14TagPill;
+window.v14MigrateRows = function(rows){ return rows; };
+window.v14InLoc = function(){ return true; };
+window.v14SplitLoc = function(){ return []; };
+window.v14DateModal = function(){};
+window.v14MaintDone = function(){};
+window.v14CopyItem = function(){};
+</script>
 </head>
 <body>
 
@@ -2582,6 +2711,14 @@ html[data-mode="dark"] .chip.on .chip-emo-dot{border-color:#fff}
     <div class="hist-row" id="histRow"></div>
   </div>
 
+  <div class="v14bar" id="v14bar">
+    <button class="fx-chip" id="v14Loc"><span class="i14" data-ic="pin" data-size="14"></span>位置</button>
+    <button class="fx-chip" id="v14Tag"><span class="i14" data-ic="tag" data-size="14"></span>标签</button>
+    <button class="fx-chip" id="v14Flt"><span class="i14" data-ic="checks" data-size="14"></span>筛选</button>
+    <button class="fx-chip" id="v14Quick"><span class="i14" data-ic="plus" data-size="14"></span>快捷录入</button>
+    <button class="fx-chip" id="v14Due"><span class="i14" data-ic="clock" data-size="14"></span>到期</button>
+  </div>
+
   <main class="grid" id="list"></main>
   <div class="empty weui-msg" id="empty">
     <div class="weui-msg__icon-area"><span class="big" data-ic="folder" data-size="54"></span></div>
@@ -2650,8 +2787,15 @@ html[data-mode="dark"] .chip.on .chip-emo-dot{border-color:#fff}
 
     <div class="field">
       <label>存放位置（文字描述）</label>
-      <input class="input" id="fLoc" placeholder="如：书房第二层书架" maxlength="40" list="locList" autocomplete="off">
+      <input class="input" id="fLoc" placeholder="如：家 / 客厅 / 电视柜抽屉" maxlength="60" list="locList" autocomplete="off">
       <datalist id="locList"></datalist>
+      <div class="lv-row">
+        <div class="lv-cell"><span class="lv-tag">一级</span><input class="input" id="fLoc1" placeholder="家" maxlength="12" list="locL1" autocomplete="off"></div>
+        <div class="lv-cell"><span class="lv-tag">二级</span><input class="input" id="fLoc2" placeholder="客厅" maxlength="12" list="locL2" autocomplete="off"></div>
+        <div class="lv-cell"><span class="lv-tag">三级</span><input class="input" id="fLoc3" placeholder="电视柜" maxlength="12" list="locL3" autocomplete="off"></div>
+      </div>
+      <datalist id="locL1"></datalist><datalist id="locL2"></datalist><datalist id="locL3"></datalist>
+      <div class="lv-hint">分层填会按「家 / 客厅 / 电视柜」拼成上面的位置；也可以只写上面一格，随便写。分层后首页可以按位置一层层找。</div>
     </div>
 
     <div class="field">
@@ -2699,6 +2843,25 @@ html[data-mode="dark"] .chip.on .chip-emo-dot{border-color:#fff}
       <label>标签（可多个，用空格或逗号分隔）</label>
       <input class="input" id="fTags" placeholder="如：易碎 贵重 备用" maxlength="40" autocomplete="off">
       <div class="tag-wrap" id="tagPick"></div>
+      <button class="link-row" id="btnTagMgr" style="margin-top:10px;padding:0">
+        <span data-ic="tag" data-size="16"></span><span class="lr-t">管理标签（改颜色、重命名、合并）</span><span class="lr-ar">›</span>
+      </button>
+    </div>
+
+    <div class="field">
+      <label>日期提醒（可不填，本机离线提醒）</label>
+      <div class="date-row">
+        <span class="dr-k">到期日</span>
+        <div class="dr-v"><input class="input" id="fExpire" type="date"></div>
+        <button type="button" class="dr-clear" id="fExpireClear" aria-label="清空到期日">✕</button>
+      </div>
+      <div class="date-row">
+        <span class="dr-k">下次维护</span>
+        <div class="dr-v"><input class="input" id="fMaint" type="date"></div>
+        <button type="button" class="dr-clear" id="fMaintClear" aria-label="清空维护日">✕</button>
+      </div>
+      <div class="tag-wrap" id="dateQuick"></div>
+      <div class="lv-hint">到期日适合药品、食品、证件、保修；下次维护适合电池、滤芯、保养。首页与「到期清单」会提前提示。</div>
     </div>
 
     <div class="field">
@@ -2887,6 +3050,15 @@ html[data-mode="dark"] .chip.on .chip-emo-dot{border-color:#fff}
           <button class="n-opt" data-bkmode="full">全量备份</button>
           <button class="n-opt" data-bkmode="inc">增量备份</button>
         </div>
+        <p class="x-hint" id="lastBkHint">还没有导出过备份。</p>
+      </div>
+      <div class="set-item" data-key="自动快照 zidong kuaizhao zdkz 找回 zhaohui 误删 wushan 本机 benji 快照 kuaizhao">
+        <div class="switch-row">
+          <div><div class="t">本机自动快照</div><div class="d">每天首次打开自动留一份文字快照，最多 5 份</div></div>
+          <div class="switch on" id="snapSwitch"></div>
+        </div>
+        <button class="btn btn-ghost" id="btnSnap" style="margin-top:10px">查看与找回快照</button>
+        <p class="x-hint" id="snapHint">快照只存在本机，不含照片，用于改错或误删时找回。</p>
       </div>
       <div class="set-item" data-key="回收站 huishouzhan hsz 恢复 huifu 误删 wushan 删除 shanchu">
         <div class="switch-row">
@@ -3084,6 +3256,10 @@ html[data-mode="dark"] .chip.on .chip-emo-dot{border-color:#fff}
   <div class="sheet-body">
     <div class="weui-information-bar weui-information-bar_tips-weak" id="trashHint" style="margin-bottom:10px">删除的物品到期自动清除。</div>
     <div class="fx-row" id="trashTtlRow"></div>
+    <div class="x-btns" id="trashBulk" style="margin:12px 0 2px">
+      <button class="x-btn ghost" id="trashRestoreAll">全部恢复</button>
+      <button class="x-btn ghost" id="trashClear">清空回收站</button>
+    </div>
     <div id="trashList" style="margin-top:6px"></div>
   </div>
 </div>
@@ -3153,7 +3329,7 @@ html[data-mode="dark"] .chip.on .chip-emo-dot{border-color:#fff}
 <div class="modal" id="dueModal">
   <div class="modal-card" style="text-align:left">
     <h3 style="text-align:center">到期提醒</h3>
-    <p class="sub" style="text-align:center">借出与归还</p>
+    <p class="sub" style="text-align:center">借出未还、到期日与下次维护</p>
     <div id="dueList" style="margin-top:10px;max-height:320px;overflow:auto"></div>
     <button class="btn btn-ghost" data-xclose style="margin-top:14px">关闭</button>
   </div>
@@ -3941,17 +4117,24 @@ if($('#catChips')){
   window.addEventListener('orientationchange', ()=> setTimeout(syncChipsFade, 260));
 }
 function matchKeyword(it, k){
-  const text = [it.name, it.location, it.remark, it.category].filter(Boolean).join(' ');
+  const text = [it.name, it.location, it.remark, it.category,
+    Array.isArray(it.tags) ? it.tags.join(' ') : '',
+    Array.isArray(it.locPath) ? it.locPath.join(' ') : ''
+  ].filter(Boolean).join(' ');
   if(text.toLowerCase().indexOf(k) > -1) return true;      // 直接按文字匹配
   const py = textPY(text);                                  // 再按拼音匹配
   return py.full.indexOf(k) > -1 || py.ini.indexOf(k) > -1;
 }
 function filtered(){
-  const k = state.keyword.trim().toLowerCase().replace(/\s+/g, '');
+  const raw = state.keyword.trim().toLowerCase();
+  const tokens = raw.split(/\s+/).filter(Boolean);
   const f = (window.__fxState || { time:'all', loan:'any', taken:'any', tags:[] });
   const now = Date.now(), day = 86400000;
+  const exp = f.exp || 'any';
+  const locQ = f.loc || '';
   return state.items.filter(it=>{
     if(state.category !== '全部' && (it.category || '未分类') !== state.category) return false;
+    if(locQ && !v14InLoc(it, locQ)) return false;
     if(f.time !== 'all'){
       const d = now - (it.createdAt || it.updatedAt || 0);
       if(f.time === 'today' && d > day) return false;
@@ -3961,14 +4144,28 @@ function filtered(){
     }
     if(f.loan === 'yes' && !it.loan) return false;
     if(f.loan === 'no' && it.loan) return false;
+    if(f.loan === 'over'){
+      const l = it.loan;
+      if(!l || !l.due) return false;
+      const dd = x5daysLeft(l.due);
+      if(dd === null || dd >= 0) return false;
+    }
     if(f.taken === 'yes' && !it.away) return false;
     if(f.taken === 'no' && it.away) return false;
+    if(exp !== 'any'){
+      const e = v14ExpInfo(it);
+      const hasAny = !!(e.due || e.maint);
+      if(exp === 'has' && !hasAny) return false;
+      if(exp === 'none' && hasAny) return false;
+      if(exp === 'soon' && !((e.dueDays !== null && e.dueDays >= 0 && e.dueDays <= 14) || (e.maintDays !== null && e.maintDays >= 0 && e.maintDays <= 14))) return false;
+      if(exp === 'over' && !((e.dueDays !== null && e.dueDays < 0) || (e.maintDays !== null && e.maintDays < 0))) return false;
+    }
     if(f.tags && f.tags.length){
       const tg = Array.isArray(it.tags) ? it.tags : [];
       if(!f.tags.every(x=> tg.indexOf(x) >= 0)) return false;
     }
-    if(!k) return true;
-    return matchKeyword(it, k);
+    if(!tokens.length) return true;
+    return tokens.every(t=> matchKeyword(it, t));
   }).sort((a,b)=> (b.updatedAt || 0) - (a.updatedAt || 0));
 }
 function parseTags(v){
@@ -4031,11 +4228,14 @@ function x5rowHtml(it){
   const picked = state.batch && state.sel.has(String(it.id));
   const pick = state.batch ? `<div class="pick${picked ? ' on' : ''}">${ic('check', 13)}</div>` : '';
   const loan = x5loan(it) ? `<span class="badge loan" style="position:static;margin-left:6px;padding:1px 7px">借出</span>` : '';
+  const rr = v14ExpInfo(it);
+  const expNote = (!locked && rr.dueDays !== null && rr.dueDays <= 14)
+    ? `<span class="badge exp${rr.dueDays < 0 ? ' over' : ''}" style="position:static;margin-left:6px;padding:1px 7px">${rr.dueDays < 0 ? '已过期' : (rr.dueDays === 0 ? '今天到期' : rr.dueDays + ' 天到期')}</span>` : '';
   return `<div class="lrow${state.batch ? ' picking' : ''}${picked ? ' sel' : ''}" data-id="${it.id}">
     ${pick}
     <div class="lt${locked ? ' locked' : ''}">${photo}</div>
     <div class="lb">
-      <div class="ln">${esc(it.name)}${loan}</div>
+      <div class="ln">${esc(it.name)}${loan}${expNote}</div>
       <div class="ll">${locked ? ic('lock', 12) : ic('pin', 12)}<span>${esc(locText)}</span></div>
       ${sub ? `<div class="ls">${esc(sub)}</div>` : ''}
     </div>
@@ -4086,24 +4286,28 @@ function renderList(){
       ? `<span class="cat-emoji">${ic('lock', 30)}</span>`
       : (hasPhoto ? `<img src="${it.photos[0]}" alt="" loading="lazy">` : `<span class="ph">${itemIcon(it)}</span>`);
     const catBadge = (it.category && it.category !== '未分类') ? `<span class="badge cat">${esc(it.category)}</span>` : '';
-    const gpsBadge = (!locked && it.geo) ? `<span class="badge gps">GPS</span>` : '';
+    const gpsBadge = (!locked && it.geo && !expSoon) ? `<span class="badge gps">GPS</span>` : '';
     const loan = x5loan(it);
     const loanD = loan && loan.due ? x5daysLeft(loan.due) : null;
     const loanBadge = loan ? `<span class="badge loan${loanD !== null && loanD <= 0 ? ' over' : ''}">借出</span>` : '';
+    const expI = v14ExpInfo(it);
+    const expSoon = expI.dueDays !== null && expI.dueDays <= 14;
+    const expBadge = (!locked && expSoon)
+      ? `<span class="badge exp${expI.dueDays < 0 ? ' over' : ''}">${expI.dueDays < 0 ? '已过期' : (expI.dueDays === 0 ? '今到期' : expI.dueDays + '天到期')}</span>` : '';
     const locText = locked ? '位置已加密' : (it.location || (it.geo ? 'GPS 坐标已记录' : '未填位置'));
     const picked = state.batch && state.sel.has(String(it.id));
     const pick = state.batch ? `<div class="pick${picked ? ' on' : ''}">${ic('check', 13)}</div>` : '';
     const setName = it.setId ? x5setName(it.setId) : '';
     const extra = (!locked && it.remark) ? esc(it.remark) : (lay === 'grid1' ? fmtTime(it.updatedAt || it.createdAt) : '');
     const tgs = (!locked && Array.isArray(it.tags)) ? it.tags.slice(0, 4) : [];
-    const tagHtml = tgs.length ? `<div class="tag-wrap">${tgs.map(t=> `<span class="tag-pill">${esc(t)}</span>`).join('')}</div>` : '';
+    const tagHtml = tgs.length ? `<div class="tag-wrap">${tgs.map(t=> v14TagPill(t)).join('')}</div>` : '';
     const awayHtml = (!locked && it.away) ? `<span class="badge cat" style="background:var(--warn);color:#fff">已取走</span>` : '';
     const detail = (extra ? `<div class="c-extra">${extra}</div>` : '')
       + tagHtml
       + (setName ? `<div class="c-set">${ic('folder', 11)} ${esc(setName)}</div>` : '');
     return `<div class="card${state.batch ? ' picking' : ''}${picked ? ' sel' : ''}" data-id="${it.id}" data-hint="">
       ${pick}
-      <div class="thumb${locked ? ' locked' : ''}">${photo}${catBadge}${gpsBadge}${loanBadge}${awayHtml}</div>
+      <div class="thumb${locked ? ' locked' : ''}">${photo}${catBadge}${gpsBadge}${loanBadge}${awayHtml}${expBadge}</div>
       <div class="body">
         <div class="name">${esc(it.name)}</div>
         <div class="loc${locked ? ' locked' : ''}">${locked ? ic('lock', 12) : ic('pin', 12)}<span>${esc(locText)}</span></div>
@@ -4441,7 +4645,7 @@ function renderDetail(item){
 
   const tags = [
     item.category && item.category !== '未分类' ? `<span class="tag">${catEmoji(item.category)} ${esc(item.category)}</span>` : '',
-    (item.tags || []).filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join(''),
+    (item.tags || []).filter(Boolean).map(t => v14TagChip(t)).join(''),
     item.geo ? `<span class="tag gps">含 GPS 坐标</span>` : '',
     isLocked(item) ? `<span class="tag locktag">${ic('lock', 12)} 已加锁</span>` : ''
   ].filter(Boolean).join('');
@@ -4543,6 +4747,7 @@ function openEdit(item, granted){
   $('#editTitle').textContent = item ? '编辑物品' : '新增物品';
   $('#fName').value = item ? item.name : '';
   $('#fLoc').value = item ? item.location : '';
+  try{ v14FillLocForm(item); v14FillDates(item); }catch(e){ console.warn('[v14 form]', e); }
   $('#fRemark').value = item ? (item.remark || '') : '';
   $('#fTags').value = item && Array.isArray(item.tags) ? item.tags.join(' ') : '';
   state.draftAway = !!(item && item.away);
@@ -4636,6 +4841,9 @@ async function saveItem(){
       id: state.editing || (Date.now() + '_' + Math.random().toString(36).slice(2,7)),
       name,
       location: loc,
+      locPath: v14PathFromForm(loc),
+      expire: $('#fExpire') ? ($('#fExpire').value || '') : '',
+      maint: $('#fMaint') ? ($('#fMaint').value || '') : '',
       category: state.draftCat,
       icon: state.draftIcon || '',
       remark: $('#fRemark').value.trim(),
@@ -4645,9 +4853,12 @@ async function saveItem(){
       updatedAt: Date.now(),
       setId: state.draftSet || '',
       tags: parseTags($('#fTags').value),
-      away: !!state.draftAway
+      away: !!state.draftAway,
+      sv: V14_SCHEMA
     };
     if(old && old.loan) data.loan = old.loan;
+    if(old && Array.isArray(old.loans) && old.loans.length) data.loans = old.loans.slice(0, 40);
+    if(old && Array.isArray(old.maintLog) && old.maintLog.length) data.maintLog = old.maintLog.slice(0, 40);
     if(state.draftLockMode === true || state.draftLockMode === false) data.lock = state.draftLockMode;
     else if(old && (old.lock === true || old.lock === false)) data.lock = old.lock;
 
@@ -7367,10 +7578,10 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    版本 / 更新提醒 / 首次引导 / 通知
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.1_1 表示 1.1.1 的第 1 次修复；修复序号为 0 时省略后缀 */
-const BASE_VERSION = '1.3.1';
+const BASE_VERSION = '1.4.0';
 const BUILD_REV = 0;   /* 已取消修订号：版本号不再带 _x 后缀 */
 /* 构建日期 yyyymmdd：关于页点版本号时显示的完整版本用 */
-const BUILD_DATE = '20261220';   /* 安装包构建日期，与版本号无关 */
+const BUILD_DATE = '20261227';   /* 安装包构建日期，与版本号无关 */
 /* 版本号格式：vx.x.x_x，主版本与修复序号之间用下划线 */
 const APP_VERSION = BASE_VERSION;   /* 只保留主版本 x.x.x */
 const baseVer = v => String(v || '').split(/[_-]/)[0];
@@ -7388,6 +7599,33 @@ if(IS_ANDROID) document.documentElement.classList.add('is-android');
 /* 第一个版本只写 release（显示「LocNote 正式发布」）；之后的版本写 intro 简介 +
    groups 分类分点，每条 type 为「新增」「调整」或「修复」：新增写加了什么，调整写原样+为什么改，修复写原来错在哪。 */
 const CHANGELOG = [
+  {
+    v:'1.4.0', date:'2026-12-27', beta:false,
+    intro:'这次把「位置」做成了层级：家 → 房间 → 柜子，一层层点进去就能找到东西。物品还可以设到期日和下次维护，借出超期、东西到期、该维护的都会集中提醒。回收站、导入和备份也一起变稳了。',
+    highlight:'位置分三级可逐层浏览；到期日与维护日提醒；导入遇到同一件可跳过 / 覆盖 / 都保留；本机自动快照；标签可改色与合并；快捷录入。',
+    groups:[
+      { cat:'新增', items:[
+        { text:'存放位置可以分三级填写（如 家 / 客厅 / 电视柜），首页「位置」入口能一层层点进去看，只显示这一层的物品（首页 · 记录物品）' },
+        { text:'物品可以设「到期日」和「下次维护」，快到期的会在首页卡片上标出来（首页 · 记录物品）' },
+        { text:'到期清单不再只管借出：借出超期、东西到期、该维护的，都按「已超期 / 快到期」列出来（设置 › 提醒）' },
+        { text:'标签可以改颜色、改名、合并，列表和详情里按颜色显示（记录物品 · 标签管理）' },
+        { text:'新增「快捷录入」：只填名称和位置就能连着记，常用的位置、分类点一下带上（首页工具条）' },
+        { text:'新增「筛选」面板：分类、位置、借出、到期、取走、标签可以一起用，并显示筛出多少件（首页工具条）' },
+        { text:'新增本机自动快照：每天首次打开自动留一份，最多 5 份，改错或误删时可以在设置里找回（设置 › 安全与数据）' },
+        { text:'批量管理可以一次改位置、一次加标签（首页 · 批量管理）' },
+        { text:'详情页可以直接「复制一件」，也可以只看借出历史（物品详情）' }
+      ]},
+      { cat:'优化', items:[
+        { text:'搜索可以用空格分词，多个词要同时满足；标签和位置层级也一起参与搜索（首页搜索）' },
+        { text:'回收站每一件都显示删除时间、原位置和剩余保留时间，可以全部恢复或清空（设置 › 回收站）' },
+        { text:'从备份导入遇到同一件东西时，可以先选「跳过 / 覆盖 / 都保留」，不再一律覆盖（数据迁移）' },
+        { text:'数据加了版本号，旧数据打开时自动补齐新字段，不用手动处理（全应用）' }
+      ]},
+      { cat:'修复', items:[
+        { text:'确认对话框里，两个按钮上方的文字没有对齐，现在统一居中（各处的确认弹窗）' }
+      ]}
+    ]
+  },
   {
     v:'1.3.1', date:'2026-12-20', beta:false,
     intro:'这次主要是把「导出」这件事做扎实：导出的文件都是加密的，设置也不再单独存成明文；带物品锁的数据要先验证锁才能导出。另外首页分类多了「未分类」。',
@@ -7742,8 +7980,9 @@ function hmLogHTML(cur){
     }).join('');
     return `<div class="hm-mod">${esc(g.cat || '')}</div>${lis}`;
   }).join('');
-  return `${intro ? `<div class="hm-sect">版本详情</div><p class="hm-intro">${esc(intro)}</p>` : ''}
-    <div class="hm-hot"><span class="hm-hot-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6L4.7 9.8l4.6-1.7L11 3.5z"/><path d="M18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8L18 15z"/></svg></span><b>亮点功能</b></div>
+  return `<div class="hm-hot"><span class="hm-hot-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6L4.7 9.8l4.6-1.7L11 3.5z"/><path d="M18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8L18 15z"/></svg></span><b>✨ 本次更新亮点</b></div>
+    ${cur.highlight ? `<p class="hm-intro" style="margin:6px 0 12px">${esc(cur.highlight)}</p>` : ''}
+    ${intro ? `<div class="hm-sect">版本详情</div><p class="hm-intro">${esc(intro)}</p>` : ''}
     ${mods || '<p class="hm-li"><span class="hm-n">1.</span><span>本版以细节优化与问题修复为主。</span></p>'}`;
 }
 function logBodyHTML(cur){ return hmLogHTML(cur); }
@@ -8991,7 +9230,13 @@ function x5dueList(){
   const out = [];
   x5live().forEach(it=>{
     const l = x5loan(it);
-    if(l && l.due){ const d = x5daysLeft(l.due); if(d !== null && d <= 3) out.push({ it, kind:'loan', days:d, due:l.due }); }
+    if(l && l.due){
+      const d = x5daysLeft(l.due);
+      if(d !== null && d <= 3) out.push({ it, kind:'loan', days:d, due:l.due, label:'约定归还' });
+    }
+    const e = v14ExpInfo(it);
+    if(e.dueDays !== null && e.dueDays <= 14) out.push({ it, kind:'expire', days:e.dueDays, due:e.due, label:'到期日' });
+    if(e.maintDays !== null && e.maintDays <= 7) out.push({ it, kind:'maint', days:e.maintDays, due:e.maint, label:'下次维护' });
   });
   return out.sort((a,b)=> a.days - b.days);
 }
@@ -9032,7 +9277,9 @@ function x5renderTrash(){
   const ttl = trashTtlHours();
   $('#trashCount').textContent = list.length ? `${list.length} 件` : '空';
   const hint = $('#trashHint');
-  if(hint) hint.textContent = `删除的物品保留 ${ttlText(ttl)}，到期自动清除。`;
+  if(hint) hint.textContent = `删除的物品保留 ${ttlText(ttl)}，到期自动清除；恢复后回到原来的分类与位置。`;
+  const bulk = $('#trashBulk');
+  if(bulk) bulk.style.display = list.length ? 'flex' : 'none';
   if(!list.length){
     $('#trashList').innerHTML = `<div class="x-empty">回收站是空的<br><span>删除的物品会在这里保留 ${ttlText(ttl)}</span></div>`;
     return;
@@ -9040,12 +9287,19 @@ function x5renderTrash(){
   $('#trashList').innerHTML = list.map(it=>{
     const leftH = Math.max(0, ttl - Math.floor((Date.now() - (it.deletedAt || 0)) / 3600000));
     const left = leftH >= 48 ? Math.floor(leftH / 24) + ' 天' : Math.max(1, leftH) + ' 小时';
-    return `<div class="tr-row">
+    const delAt = it.deletedAt ? new Date(it.deletedAt) : null;
+    const delTxt = delAt ? `${delAt.getFullYear()}-${String(delAt.getMonth()+1).padStart(2,'0')}-${String(delAt.getDate()).padStart(2,'0')} ${String(delAt.getHours()).padStart(2,'0')}:${String(delAt.getMinutes()).padStart(2,'0')}` : '未知时间';
+    const locTxt = isLocked(it) ? '位置已加密' : (it.location || '未填位置');
+    const catTxt = it.category && it.category !== '未分类' ? it.category : '未分类';
+    return `<div class="tr-row" style="align-items:flex-start">
       <div class="tr-i">${itemIcon(it)}</div>
       <div class="tr-b"><div class="tr-n">${esc(it.name)}</div>
-        <div class="tr-d">${isLocked(it) ? '位置已加密' : esc(it.location || '未填位置')} · 剩余 ${left}</div></div>
-      <button class="x-btn" data-restore="${esc(it.id)}">恢复</button>
-      <button class="x-btn ghost" data-purge="${esc(it.id)}">彻底删除</button>
+        <div class="tr-d">${esc(locTxt)} · ${esc(catTxt)}</div>
+        <div class="tr-d">删除于 ${esc(delTxt)} · 剩余 ${left}</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;flex:none">
+        <button class="x-btn" data-restore="${esc(it.id)}">恢复</button>
+        <button class="x-btn ghost" data-purge="${esc(it.id)}">彻底删除</button>
+      </div>
     </div>`;
   }).join('');
 }
@@ -9140,17 +9394,89 @@ async function x5applyRestore(data){
   const when = data.exportedAt ? new Date(data.exportedAt).toLocaleString() : '未知时间';
 
   if(!isInc){
-    const ok = await askConfirm({
-      title: '恢复备份',
-      message: `备份里有 ${data.items.length} 件物品，导出于 ${when}。\n\n${sumOk ? '校验通过。' : '注意：校验值不一致，文件可能被改动过。'}\n恢复将清空当前的 ${x5live().length} 件物品并写入备份内容，确定继续吗？`,
-      okText: '覆盖并恢复'
-    });
-    if(!ok) return false;
-    await storeClear();
-    for(const it of data.items) if(it && it.id && it.name) await storePut(it);
-    for(const t of trashRows) await storePut(Object.assign({}, t, { deletedAt: t.deletedAt || Date.now() }));
+    const cur = x5live();
+    const curIds = new Set(cur.map(i=> String(i.id)));
+    const rows = data.items.filter(it=> it && it.id && it.name);
+    const conflicts = rows.filter(it=> curIds.has(String(it.id)));
+    const fresh = rows.filter(it=> !curIds.has(String(it.id)));
+    let policy = 'replace';
+
+    if(conflicts.length){
+      let pick = null;
+      if(typeof window.weuiActionSheet === 'function'){
+        pick = await window.weuiActionSheet({
+          title: `有 ${conflicts.length} 件和本机是同一件（同 ID），怎么处理？`,
+          cancelText: '取消导入',
+          items: [
+            { label:`跳过这 ${conflicts.length} 件，只导入新的 ${fresh.length} 件`, value:'skip' },
+            { label:`用备份覆盖这 ${conflicts.length} 件，其余保持不动`, value:'over' },
+            { label:`都保留：冲突的再加 ${conflicts.length} 件副本`, value:'both' }
+          ]
+        });
+      }else{
+        pick = await askConfirm({
+          title:'发现重复物品',
+          message:`有 ${conflicts.length} 件和本机重复。\n确定＝用备份覆盖这些物品；取消＝放弃导入。`,
+          okText:'覆盖重复项'
+        }) ? 'over' : null;
+      }
+      if(!pick) return false;
+      policy = pick;
+    }else{
+      const ok = await askConfirm({
+        title: '恢复备份',
+        message: `备份里有 ${rows.length} 件物品，导出于 ${when}。\n\n${sumOk ? '校验通过。' : '注意：校验值不一致，文件可能被改动过。'}\n这次导入的 ${rows.length} 件在本机都不存在，会直接加进来，不会删掉现有数据。`,
+        okText: '导入',
+        danger: false
+      });
+      if(!ok) return false;
+      policy = 'skip';
+    }
+
+    let added = fresh.length, replaced = 0, skipped = 0;
+    if(policy === 'replace'){
+      const sure = await askConfirm({
+        title: '覆盖并恢复',
+        message: `将清空当前的 ${cur.length} 件物品，再写入备份的 ${rows.length} 件。\n回收站里的 ${trashRows.length} 件也会一起写入。\n\n此操作不可撤销，建议先导出一次当前数据。`,
+        okText: '覆盖并恢复'
+      });
+      if(!sure) return false;
+      await storeClear();
+      for(const it of rows) await storePut(Object.assign({}, it, { sv: V14_SCHEMA }));
+      for(const t of trashRows) await storePut(Object.assign({}, t, { deletedAt: t.deletedAt || Date.now(), sv: V14_SCHEMA }));
+      await reload();
+      toast(`已恢复 ${rows.length} 件物品` + (trashRows.length ? `，回收站 ${trashRows.length} 件` : ''));
+      return true;
+    }
+
+    for(const it of fresh){
+      try{ await storePut(Object.assign({}, it, { sv: V14_SCHEMA })); }catch(e){ added--; }
+    }
+    if(policy === 'over'){
+      for(const it of conflicts){
+        const old = x5find(it.id);
+        const merged = Object.assign({}, old, it, { sv: V14_SCHEMA });
+        if(old && Array.isArray(old.photos) && old.photos.length && !(it.photos && it.photos.length)) merged.photos = old.photos;
+        await storePut(merged);
+        replaced++;
+      }
+    }else if(policy === 'both'){
+      for(const it of conflicts){
+        const copy = Object.assign({}, it, {
+          id: Date.now() + '_' + Math.random().toString(36).slice(2,7),
+          name: it.name,
+          createdAt: it.createdAt || Date.now(),
+          updatedAt: Date.now(),
+          sv: V14_SCHEMA
+        });
+        await storePut(copy);
+        replaced++;
+      }
+    }else{
+      skipped = conflicts.length;
+    }
     await reload();
-    toast(`已恢复 ${data.items.length} 件物品` + (trashRows.length ? `，回收站 ${trashRows.length} 件` : ''));
+    toast(`导入完成：新增 ${added} 件` + (replaced ? `，${policy === 'both' ? '副本' : '覆盖'} ${replaced} 件` : '') + (skipped ? `，跳过 ${skipped} 件` : ''));
     return true;
   }
 
@@ -9442,6 +9768,19 @@ function x5detailExtra(it){
       <div class="x-row"><div class="x-v x-mut">把整套东西绑在一起，找其中一件就能看到整套</div></div></div>`;
   }
 
+  h += `<div class="x-card"><div class="x-h"><span>日期提醒</span><button class="x-mini" data-x5="dates">设置</button></div>`;
+  const eI = v14ExpInfo(it);
+  if(!eI.due && !eI.maint){
+    h += `<div class="x-row"><div class="x-v x-mut">还没设日期。药品、食品、证件可以设到期日；电池、滤芯、保养可以设下次维护。</div></div>`;
+  }
+  if(eI.due){
+    h += `<div class="x-row"><div class="x-k">到期日</div><div class="x-v">${esc(eI.due)} ${eI.dueDays < 0 ? `<b class="x-warn">已过期 ${-eI.dueDays} 天</b>` : (eI.dueDays === 0 ? '<b class="x-warn">就是今天</b>' : `<span class="x-mut">还剩 ${eI.dueDays} 天</span>`)}</div></div>`;
+  }
+  if(eI.maint){
+    h += `<div class="x-row"><div class="x-k">下次维护</div><div class="x-v">${esc(eI.maint)} ${eI.maintDays < 0 ? `<b class="x-warn">已超期 ${-eI.maintDays} 天</b>` : (eI.maintDays === 0 ? '<b class="x-warn">就是今天</b>' : `<span class="x-mut">还剩 ${eI.maintDays} 天</span>`)}</div></div>`;
+  }
+  h += `<div class="x-btns">${eI.maint ? '<button class="x-btn" data-x5="maintdone">维护完成</button>' : ''}<button class="x-btn ghost" data-x5="dates">${(eI.due || eI.maint) ? '修改日期' : '设到期日 / 维护'}</button><button class="x-btn ghost" data-x5="copy">复制一件</button></div></div>`;
+
   h += `<div class="x-card"><div class="x-h"><span>二维码与图片</span></div>
     <div class="x-btns">
       <button class="x-btn" data-x5="qr">生成二维码</button>
@@ -9495,6 +9834,9 @@ function x5bindDetail(item){
     if(act === 'return') x5returnLoan(item);
     if(act === 'set') x5openSet(item);
     if(act === 'qr') x5openQR(item);
+    if(act === 'dates') v14DateModal(item);
+    if(act === 'maintdone') v14MaintDone(item);
+    if(act === 'copy') v14CopyItem(item);
     if(act === 'saveimg'){
       const p = (item.photos || [])[0];
       if(!p) return;
@@ -9676,23 +10018,37 @@ function x5lifeNotify(){
   try{ shown = localStorage.getItem(K_DUE) || ''; }catch(e){}
   if(shown === x5today()) return;
   try{ localStorage.setItem(K_DUE, x5today()); }catch(e){}
-  setTimeout(()=> x5openDue(), 1200);
+  setTimeout(()=>{
+    /* 用户已经在看别的面板时不要突然盖上来，只轻提示一句 */
+    let busy = false;
+    try{ busy = !!(typeof sheetStack !== 'undefined' && sheetStack && sheetStack.length); }catch(e){ busy = false; }
+    if(busy){
+      const cnt = x5dueList().length;
+      if(cnt) toast('有 ' + cnt + ' 件东西快到期，点首页「到期」查看');
+      return;
+    }
+    x5openDue();
+  }, 1200);
 }
 function x5openDue(){
   const due = x5dueList();
   const box = $('#dueList');
-  if(!due.length){ box.innerHTML = `<div class="x-empty">最近没有到期的东西<span>借出未归还的物品会在这里提醒</span></div>`; }
-  else{
-    box.innerHTML = due.map(d=>{
-      const label = '约定归还';
-      const state2 = d.days < 0 ? `已逾期 ${-d.days} 天` : (d.days === 0 ? '就是今天' : `还剩 ${d.days} 天`);
-      return `<div class="tr-row" data-dueid="${esc(d.it.id)}">
-        <div class="tr-i">${itemIcon(d.it)}</div>
-        <div class="tr-b"><div class="tr-n">${esc(d.it.name)}</div>
-        <div class="tr-d">${label} ${esc(d.due)} · ${state2}</div></div>
-        <button class="x-btn" data-dueopen="${esc(d.it.id)}">查看</button>
-      </div>`;
-    }).join('');
+  if(!due.length){
+    box.innerHTML = `<div class="x-empty">最近没有到期的东西<span>借出未归还、到期日、下次维护都会在这里提醒</span></div>`;
+  }else{
+    const late = due.filter(d=> d.days < 0);
+    const soon = due.filter(d=> d.days >= 0);
+    const sec = (cls, title, list)=> list.length ? `<div class="due-sec ${cls}"><div class="due-sec-t"><i></i>${title}（${list.length}）</div>${
+      list.map(d=>{
+        const st = d.days < 0 ? `已逾期 ${-d.days} 天` : (d.days === 0 ? '就是今天' : `还剩 ${d.days} 天`);
+        return `<div class="tr-row" data-dueid="${esc(d.it.id)}">
+          <div class="tr-i">${itemIcon(d.it)}</div>
+          <div class="tr-b"><div class="tr-n">${esc(d.it.name)}</div>
+          <div class="tr-d">${esc(d.label)} ${esc(d.due)} · ${st}</div></div>
+          <button class="x-btn" data-dueopen="${esc(d.it.id)}">查看</button>
+        </div>`;
+      }).join('')}</div>` : '';
+    box.innerHTML = sec('late', '已经超期', late) + sec('soon', '快到期', soon);
   }
   x5open('#dueModal');
 }
@@ -9932,7 +10288,8 @@ function x5init(){
 
 async function reload(){
   try{
-    const rows = await storeAll();
+    let rows = await storeAll();
+    try{ rows = await v14MigrateRows(rows); }catch(e){ console.warn('[sv]', e); }
     state.trash = rows.filter(r=> r && r.deletedAt);
     state.items = rows.filter(r=> r && !r.deletedAt);
   }catch(e){
@@ -10648,6 +11005,9 @@ document.addEventListener('click', e => {
       renderFx(); renderList();
     }
   }, true);
+
+  /* v1.4.0：供外部（位置 / 高级筛选）刷新筛选条并重绘列表 */
+  window.__fxRender = function(){ try{ renderFx(); }catch(e){} try{ renderList(); }catch(e){} };
 })();
 
 /* ---------------- 2. 回收站自动清理 ---------------- */
@@ -11663,6 +12023,1092 @@ window.LocNoteV113 = { saveBlob, makePoster, importCSV, importLegacy, parseCSV, 
   window.addEventListener('load', boot);
 })();
 
+</script>
+<script>
+/* =====================================================================
+   v1.4.0：多级位置 / 到期与维护 / 标签颜色 / 高级筛选 / 快捷录入 /
+            数据版本迁移 / 自动快照 / 回收站增强 / 导入冲突
+   ===================================================================== */
+(function(){
+'use strict';
+
+const V14_SCHEMA = 2;
+window.V14_SCHEMA = V14_SCHEMA;
+
+const K_TAGS = 'item-locator-tag-meta';
+const K_SNAP = 'item-locator-snaps';
+const K_SNAPDAY = 'item-locator-snap-day';
+const K_SNAPON = 'item-locator-snap-on';
+const K_LASTBK = 'item-locator-last-backup';
+const COLORS = ['#7d92b0','#4a9d8e','#c08a4a','#b5707e','#8a7cc0','#5b8fbf','#8f9a4f','#a06f8d','#b56a5a','#6f8f9a'];
+const BACK = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
+
+const pad2 = n => (n < 10 ? '0' + n : '' + n);
+const dayKey = t => { const d = new Date(t || Date.now()); return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); };
+const fmtDay = t => dayKey(t);
+const fmtDT = t => { const d = new Date(t); return dayKey(t) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
+
+/* ===================== 1. 位置层级 ===================== */
+function v14SplitLoc(text){
+  const s = String(text == null ? '' : text).trim();
+  if(!s) return [];
+  return s.split(/\s*(?:\/|／|›|»|\||·|>)\s*/).map(x => x.trim()).filter(Boolean).slice(0, 4);
+}
+function v14ItemPath(it){
+  if(!it) return [];
+  if(Array.isArray(it.locPath) && it.locPath.length) return it.locPath.filter(Boolean).slice(0, 4);
+  return v14SplitLoc(it.location);
+}
+function v14InLoc(it, prefix){
+  if(!prefix) return true;
+  const a = v14ItemPath(it), b = v14SplitLoc(prefix);
+  if(!b.length) return true;
+  if(a.length < b.length) return false;
+  for(let i = 0; i < b.length; i++) if(a[i] !== b[i]) return false;
+  return true;
+}
+function v14PathFromForm(loc){
+  const parts = ['#fLoc1','#fLoc2','#fLoc3'].map(sel => { const el = $(sel); return el ? el.value.trim() : ''; });
+  if(parts.some(Boolean)) return parts.filter(Boolean);
+  return v14SplitLoc(loc);
+}
+function v14ComposeLoc(){
+  const raw = ['#fLoc1','#fLoc2','#fLoc3'].map(sel => { const el = $(sel); return el ? el.value.trim() : ''; });
+  let last = -1;
+  raw.forEach((x, i) => { if(x) last = i; });
+  const parts = raw.slice(0, last + 1).filter(Boolean);
+  const main = $('#fLoc');
+  if(main && parts.length) main.value = parts.join(' / ');
+}
+function v14FillLocLists(){
+  const lv = [[], [], []];
+  const all = [];
+  x5live().forEach(it => {
+    const p = v14ItemPath(it);
+    p.forEach((x, i) => { if(i < 3 && x && lv[i].indexOf(x) < 0) lv[i].push(x); });
+    if(it.location && all.indexOf(it.location) < 0) all.push(it.location);
+  });
+  const put = (sel, arr) => {
+    const el = $(sel);
+    if(el) el.innerHTML = arr.slice(0, 60).map(v => '<option value="' + esc(v) + '"></option>').join('');
+  };
+  put('#locL1', lv[0]); put('#locL2', lv[1]); put('#locL3', lv[2]);
+  put('#locList', all);
+}
+function v14FillLocForm(item){
+  const p = item ? v14ItemPath(item) : [];
+  ['#fLoc1','#fLoc2','#fLoc3'].forEach((sel, i) => {
+    const el = $(sel);
+    if(el){
+      el.value = p[i] || '';
+      el.oninput = v14ComposeLoc;
+    }
+  });
+  v14FillLocLists();
+}
+
+/* ===================== 2. 到期与维护 ===================== */
+function v14DayDiff(dateStr){
+  if(!dateStr) return null;
+  const t = new Date(String(dateStr).slice(0, 10) + 'T00:00:00').getTime();
+  if(isNaN(t)) return null;
+  return Math.round((t - new Date(dayKey() + 'T00:00:00').getTime()) / 86400000);
+}
+function v14ExpInfo(it){
+  const due = it && it.expire ? String(it.expire).slice(0, 10) : '';
+  const maint = it && it.maint ? String(it.maint).slice(0, 10) : '';
+  return { due, dueDays: v14DayDiff(due), maint, maintDays: v14DayDiff(maint) };
+}
+function v14FillDates(item){
+  const ex = $('#fExpire'), mt = $('#fMaint');
+  if(ex) ex.value = item && item.expire ? String(item.expire).slice(0, 10) : '';
+  if(mt) mt.value = item && item.maint ? String(item.maint).slice(0, 10) : '';
+  const q = $('#dateQuick');
+  if(q){
+    q.innerHTML = [['7','1 周'],['30','1 个月'],['90','3 个月'],['180','半年'],['365','1 年']]
+      .map(([d, t]) => '<button type="button" class="tag-pill" data-dateadd="' + d + '">到期 +' + t + '</button>').join('');
+  }
+  const c1 = $('#fExpireClear'), c2 = $('#fMaintClear');
+  if(c1) c1.onclick = () => { if(ex){ ex.value = ''; } };
+  if(c2) c2.onclick = () => { if(mt){ mt.value = ''; } };
+}
+function v14AddDays(d){
+  const base = new Date(dayKey() + 'T00:00:00').getTime() + d * 86400000;
+  return dayKey(base);
+}
+function v14MaintDone(it){
+  const log = Array.isArray(it.maintLog) ? it.maintLog.slice() : [];
+  log.unshift({ at: Date.now(), date: it.maint || '' });
+  x5patchItem(it.id, { maintLog: log.slice(0, 40), maint: '' }).then(() => {
+    toast('已记录维护完成');
+    try{ x5refreshDetail(); }catch(e){}
+  });
+}
+function v14CopyItem(it){
+  const now = Date.now();
+  const copy = Object.assign({}, it, {
+    id: now + '_' + Math.random().toString(36).slice(2, 7),
+    name: (String(it.name || '') + '（副本）').slice(0, 30),
+    createdAt: now, updatedAt: now, sv: V14_SCHEMA,
+    loan: null, loans: []
+  });
+  delete copy.deletedAt;
+  storePut(copy).then(() => reload()).then(() => toast('已复制一件'));
+}
+let dateModalEl = null;
+function v14DateModal(it){
+  if(!dateModalEl){
+    dateModalEl = document.createElement('div');
+    dateModalEl.className = 'modal';
+    dateModalEl.id = 'v14DateModal';
+    dateModalEl.innerHTML =
+      '<div class="modal-card" style="text-align:left;max-width:420px">' +
+        '<h3 style="text-align:center">日期提醒</h3>' +
+        '<p class="sub" style="text-align:center" id="v14dmName">—</p>' +
+        '<div class="date-row"><span class="dr-k">到期日</span><div class="dr-v"><input class="input" type="date" id="v14dmExpire"></div></div>' +
+        '<div class="date-row"><span class="dr-k">下次维护</span><div class="dr-v"><input class="input" type="date" id="v14dmMaint"></div></div>' +
+        '<div class="tag-wrap" id="v14dmQuick"></div>' +
+        '<div class="btn-row" style="margin-top:20px">' +
+          '<button class="btn btn-ghost" data-v14dm="cancel">取消</button>' +
+          '<button class="btn btn-primary" data-v14dm="save">保存</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(dateModalEl);
+    dateModalEl.addEventListener('click', e => {
+      if(e.target === dateModalEl){ dateModalEl.classList.remove('open'); return; }
+      const q = e.target.closest('[data-v14dmq]');
+      if(q){ $('#v14dmExpire').value = v14AddDays(Number(q.dataset.v14dmq) || 0); return; }
+      const b = e.target.closest('[data-v14dm]');
+      if(!b) return;
+      if(b.dataset.v14dm === 'cancel'){ dateModalEl.classList.remove('open'); return; }
+      const id = dateModalEl.dataset.id;
+      const d1 = $('#v14dmExpire').value || '';
+      const d2 = $('#v14dmMaint').value || '';
+      x5patchItem(id, { expire: d1, maint: d2 }).then(() => {
+        dateModalEl.classList.remove('open');
+        toast('日期已保存');
+        try{ x5refreshDetail(); }catch(e){}
+      });
+    });
+  }
+  dateModalEl.dataset.id = it.id;
+  $('#v14dmName').textContent = it.name;
+  $('#v14dmExpire').value = it.expire || '';
+  $('#v14dmMaint').value = it.maint || '';
+  $('#v14dmQuick').innerHTML = [['7','1 周后'],['30','1 个月后'],['90','3 个月后'],['365','1 年后']]
+    .map(([d, t]) => '<button type="button" class="tag-pill" data-v14dmq="' + d + '">' + t + '</button>').join('');
+  dateModalEl.classList.add('open');
+}
+
+/* ===================== 3. 标签 ===================== */
+function v14TagMeta(){
+  const a = x5ls(K_TAGS, []);
+  if(!Array.isArray(a)) return [];
+  return a.filter(x => x && x.name).map(x => ({ name: String(x.name), color: x.color || '' }));
+}
+function v14HashColor(name){
+  const s = String(name || '');
+  let h = 0;
+  for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return COLORS[h % COLORS.length];
+}
+let __tgSig = '', __tgMap = null;
+/* 一次性给所有标签分配颜色：手动设过的优先，剩下的挑没人用的颜色，避免撞色 */
+function v14TagMap(){
+  const meta = v14TagMeta();
+  const names = [];
+  try{
+    (state.items || []).forEach(it => (it.tags || []).forEach(t => { if(t && names.indexOf(t) < 0) names.push(t); }));
+  }catch(e){}
+  meta.forEach(x => { if(names.indexOf(x.name) < 0) names.push(x.name); });
+  names.sort();
+  const sig = names.join('\u0001') + '|' + meta.map(x => x.name + ':' + x.color).join(',');
+  if(sig === __tgSig && __tgMap) return __tgMap;
+  const used = {}, map = {};
+  meta.forEach(x => { if(x.color){ used[x.color] = (used[x.color] || 0) + 1; map[x.name] = x.color; } });
+  names.forEach(n => {
+    if(map[n]) return;
+    const start = Math.max(0, COLORS.indexOf(v14HashColor(n)));
+    let best = COLORS[start], bestN = Infinity;
+    for(let i = 0; i < COLORS.length; i++){
+      const c = COLORS[(start + i) % COLORS.length];
+      const k = used[c] || 0;
+      if(k < bestN){ bestN = k; best = c; if(!k) break; }
+    }
+    map[n] = best; used[best] = (used[best] || 0) + 1;
+  });
+  __tgSig = sig; __tgMap = map;
+  return map;
+}
+function v14TagColor(name){
+  const m = v14TagMap()[String(name)];
+  return m || v14HashColor(name);
+}
+function v14Rgb(hex){
+  const h = String(hex || '').replace('#', '');
+  const n = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  return [parseInt(n.slice(0, 2), 16) || 0, parseInt(n.slice(2, 4), 16) || 0, parseInt(n.slice(4, 6), 16) || 0];
+}
+function v14Rgba(hex, a){
+  const p = v14Rgb(hex);
+  return 'rgba(' + p[0] + ',' + p[1] + ',' + p[2] + ',' + a + ')';
+}
+/* 文字用略深的颜色，小字也看得清 */
+function v14Ink(hex){
+  const p = v14Rgb(hex).map(v => Math.round(v * 0.72));
+  return 'rgb(' + p.join(',') + ')';
+}
+function v14TagPill(t){
+  const c = v14TagColor(t);
+  return '<span class="tag-pill" style="color:' + v14Ink(c) + ';background:' + v14Rgba(c, .18) + '">' + esc(t) + '</span>';
+}
+function v14TagChip(t){
+  const c = v14TagColor(t);
+  return '<span class="tag" style="color:' + v14Ink(c) + ';background:' + v14Rgba(c, .18) + '">' + esc(t) + '</span>';
+}
+function v14TagCounts(){
+  const m = new Map();
+  x5live().forEach(it => (Array.isArray(it.tags) ? it.tags : []).forEach(t => { if(t) m.set(t, (m.get(t) || 0) + 1); }));
+  return [...m.entries()].map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh'));
+}
+
+/* ===================== 4. 数据版本迁移 ===================== */
+async function v14MigrateRows(rows){
+  const out = [], dirty = [];
+  (rows || []).forEach(r => {
+    if(!r || !r.id) return;
+    const before = JSON.stringify(r);
+    const n = Object.assign({}, r);
+    if(typeof n.name !== 'string') n.name = String(n.name == null ? '' : n.name);
+    if(!Array.isArray(n.photos)) n.photos = [];
+    if(!Array.isArray(n.tags)) n.tags = parseTags(n.tags == null ? '' : n.tags);
+    if(typeof n.location !== 'string') n.location = n.location == null ? '' : String(n.location);
+    if(!Array.isArray(n.locPath)) n.locPath = v14SplitLoc(n.location);
+    n.locPath = n.locPath.filter(Boolean).slice(0, 4);
+    if(typeof n.expire !== 'string') n.expire = n.expire ? String(n.expire).slice(0, 10) : '';
+    if(typeof n.maint !== 'string') n.maint = n.maint ? String(n.maint).slice(0, 10) : '';
+    if(!n.category) n.category = '未分类';
+    if(typeof n.away !== 'boolean') n.away = !!n.away;
+    if(typeof n.createdAt !== 'number' || !isFinite(n.createdAt)) n.createdAt = Date.now();
+    if(typeof n.updatedAt !== 'number' || !isFinite(n.updatedAt)) n.updatedAt = n.createdAt;
+    if(n.loan && typeof n.loan !== 'object') n.loan = null;
+    n.sv = V14_SCHEMA;
+    if(JSON.stringify(n) !== before) dirty.push(n);
+    out.push(n);
+  });
+  for(const r of dirty){ try{ await storePut(r); }catch(e){} }
+  if(dirty.length) console.info('[LocNote] 已补齐 ' + dirty.length + ' 条数据的字段');
+  return out;
+}
+
+/* ===================== 5. 通用面板 ===================== */
+function v14Sheet(id, title){
+  let el = document.getElementById(id);
+  if(el) return el;
+  el = document.createElement('div');
+  el.className = 'sheet';
+  el.id = id;
+  el.innerHTML = '<div class="sheet-head"><div class="grabber"></div>' +
+    '<button class="back-btn" data-close aria-label="返回">' + BACK + '</button>' +
+    '<h2>' + esc(title) + '</h2></div>' +
+    '<div class="sheet-body" id="' + id + 'Body"></div>';
+  document.body.appendChild(el);
+  el.querySelector('[data-close]').onclick = () => closeSheet(el);
+  return el;
+}
+function v14Modal(id, html){
+  let el = document.getElementById(id);
+  if(el){ el.innerHTML = html; return el; }
+  el = document.createElement('div');
+  el.className = 'modal';
+  el.id = id;
+  el.innerHTML = html;
+  document.body.appendChild(el);
+  el.addEventListener('click', e => {
+    if(e.target === el || e.target.closest('[data-vclose]')) el.classList.remove('open');
+  });
+  return el;
+}
+
+/* ===================== 6. 位置浏览 ===================== */
+let locCur = [];
+function v14LocTree(){
+  const map = new Map();
+  let noLoc = 0;
+  x5live().forEach(it => {
+    const p = v14ItemPath(it);
+    if(!p.length){ noLoc++; return; }
+    let key = '';
+    p.forEach((seg, i) => {
+      key = key ? key + ' / ' + seg : seg;
+      if(!map.has(key)) map.set(key, { path: p.slice(0, i + 1), name: seg, all: 0, direct: 0 });
+      const n = map.get(key);
+      n.all++;
+      if(i === p.length - 1) n.direct++;
+    });
+  });
+  return { map, noLoc };
+}
+function v14RenderLoc(){
+  const sheet = v14Sheet('v14LocSheet', '按位置找');
+  const box = document.getElementById('v14LocSheetBody');
+  const { map, noLoc } = v14LocTree();
+  const cur = locCur;
+  const f = window.__fxState || {};
+  const active = f.loc || '';
+
+  let html = '<div class="loc-crumb"><button data-locgo="-1">全部</button>';
+  cur.forEach((seg, i) => {
+    html += '<span class="sep">/</span><button data-locgo="' + i + '">' + esc(seg) + '</button>';
+  });
+  html += '</div>';
+
+  const kids = [];
+  map.forEach(n => {
+    if(n.path.length !== cur.length + 1) return;
+    for(let i = 0; i < cur.length; i++) if(n.path[i] !== cur[i]) return;
+    kids.push(n);
+  });
+  kids.sort((a, b) => b.all - a.all || a.name.localeCompare(b.name, 'zh'));
+
+  if(!cur.length && noLoc){
+    html += '<div class="loc-node"><div class="loc-row" data-locnone="1">' +
+      '<div class="lr-ic">' + ic('box', 15) + '</div>' +
+      '<div class="lr-b"><div class="lr-n">未填位置</div><div class="lr-d">只写了名称，还没写位置的物品</div></div>' +
+      '<div class="lr-c">' + noLoc + ' 件</div></div></div>';
+  }
+  if(!kids.length){
+    html += '<div class="x-empty">这一层没有分得更细的位置<span>可以只看这一层，或者回上一层</span></div>';
+  }
+  html += '<div class="loc-tree">' + kids.map(n => {
+    const sub = n.all - n.direct;
+    return '<div class="loc-node"><div class="loc-row" data-locpath="' + esc(n.path.join(' / ')) + '">' +
+      '<div class="lr-ic">' + ic('folder', 15) + '</div>' +
+      '<div class="lr-b"><div class="lr-n">' + esc(n.name) + '</div>' +
+      '<div class="lr-d">' + n.all + ' 件' + (sub ? ' · 其中下级 ' + sub + ' 件' : '') + '</div></div>' +
+      '<div class="lr-c">›</div></div></div>';
+  }).join('') + '</div>';
+
+  const hereCount = cur.length ? x5live().filter(it => v14InLoc(it, cur.join(' / '))).length : 0;
+  html += '<div class="x-btns" style="margin-top:18px">';
+  if(cur.length) html += '<button class="x-btn" data-locsee="1">只看这里的 ' + hereCount + ' 件</button>';
+  if(active) html += '<button class="x-btn ghost" data-locclear="1">清除位置筛选</button>';
+  html += '</div>';
+  if(active) html += '<p class="x-hint">当前只显示：' + esc(active) + '</p>';
+
+  box.innerHTML = html;
+  box.querySelectorAll('[data-locpath]').forEach(el => {
+    el.onclick = () => {
+      locCur = v14SplitLoc(el.dataset.locpath);
+      v14RenderLoc();
+    };
+  });
+  box.querySelectorAll('[data-locgo]').forEach(el => {
+    el.onclick = () => {
+      const i = Number(el.dataset.locgo);
+      locCur = i < 0 ? [] : locCur.slice(0, i + 1);
+      v14RenderLoc();
+    };
+  });
+  const noneEl = box.querySelector('[data-locnone]');
+  if(noneEl) noneEl.onclick = () => {
+    window.__fxState.loc = '';
+    window.__stateNoLoc = true;
+    closeSheet(sheet);
+    v14ApplyLocFilter('');
+    toast('已显示未填位置的物品');
+  };
+  const seeEl = box.querySelector('[data-locsee]');
+  if(seeEl) seeEl.onclick = () => {
+    window.__stateNoLoc = false;
+    v14ApplyLocFilter(cur.join(' / '));
+    closeSheet(sheet);
+  };
+  const clrEl = box.querySelector('[data-locclear]');
+  if(clrEl) clrEl.onclick = () => {
+    window.__stateNoLoc = false;
+    v14ApplyLocFilter('');
+    closeSheet(sheet);
+  };
+}
+function v14ApplyLocFilter(loc){
+  const f = window.__fxState || (window.__fxState = { time:'all', loan:'any', taken:'any', tags:[] });
+  f.loc = loc || '';
+  if(typeof window.__fxRender === 'function') window.__fxRender();
+  else try{ renderList(); }catch(e){}
+  v14PaintBar();
+}
+function v14OpenLoc(){
+  locCur = v14SplitLoc((window.__fxState || {}).loc || '');
+  v14RenderLoc();
+  openSheet(document.getElementById('v14LocSheet'));
+}
+
+/* ===================== 7. 标签管理 ===================== */
+let tagEdit = null;
+function v14OpenTags(){
+  v14Sheet('v14TagSheet', '标签管理');
+  tagEdit = null;
+  v14RenderTags();
+  openSheet(document.getElementById('v14TagSheet'));
+}
+function v14RenderTags(){
+  const box = document.getElementById('v14TagSheetBody');
+  const list = v14TagCounts();
+  let html = '<p class="x-hint" style="margin:0 2px 12px">标签可以改颜色、改名；改成已有的名字就会合并。改完在所有物品上一起生效。</p>';
+  if(!list.length){
+    html += '<div class="x-empty">还没有用过标签<span>在记录物品时填一个标签，这里就会出现</span></div>';
+  }else{
+    html += '<div id="tgList">' + list.map(t => {
+      const c = v14TagColor(t.name);
+      const editing = tagEdit && tagEdit.name === t.name;
+      let row = '<div class="tg-row" data-tg="' + esc(t.name) + '">' +
+        '<span class="tg-dot" style="background:' + c + '"></span>' +
+        '<div class="tg-b"><div class="tg-n">' + esc(t.name) + '</div><div class="tg-c">' + t.count + ' 件物品</div></div>' +
+        '<div class="tg-act">' +
+          '<button class="tg-mini" data-tgact="rename">改名</button>' +
+          '<button class="tg-mini" data-tgact="color">颜色</button>' +
+          '<button class="tg-mini" data-tgact="del">删除</button>' +
+        '</div></div>';
+      if(editing && tagEdit.mode === 'rename'){
+        row += '<div style="padding:0 0 12px"><div class="qa-line">' +
+          '<input class="input" id="tgNewName" maxlength="12" placeholder="新的标签名">' +
+          '<button class="qa-add" id="tgRenameOk" aria-label="确定">' + ic('check', 18) + '</button></div>' +
+          '<p class="x-hint">改成已有的名字＝合并到那个标签。</p></div>';
+      }
+      if(editing && tagEdit.mode === 'color'){
+        row += '<div style="padding:0 0 14px"><div class="tg-colors">' +
+          COLORS.map(col => '<button class="tg-sw' + (col === c ? ' on' : '') + '" data-tgcolor="' + col + '" style="background:' + col + '" aria-label="颜色"></button>').join('') +
+          '</div></div>';
+      }
+      return row;
+    }).join('') + '</div>';
+  }
+  box.innerHTML = html;
+
+  box.querySelectorAll('[data-tgact]').forEach(b => {
+    b.onclick = async () => {
+      const name = b.closest('[data-tg]').dataset.tg;
+      const act = b.dataset.tgact;
+      if(act === 'del'){
+        const ok = await askConfirm({ title:'删除标签', message:'「' + name + '」会从所有物品上移除，物品本身不会删除。', okText:'删除标签' });
+        if(!ok) return;
+        for(const it of x5live()){
+          const tg = Array.isArray(it.tags) ? it.tags : [];
+          if(tg.indexOf(name) < 0) continue;
+          await storePut(Object.assign({}, it, { tags: tg.filter(x => x !== name), updatedAt: Date.now() }));
+        }
+        x5lsSet(K_TAGS, v14TagMeta().filter(x => x.name !== name));
+        await reload();
+        tagEdit = null;
+        v14RenderTags();
+        toast('已删除标签');
+        return;
+      }
+      tagEdit = { name, mode: act };
+      v14RenderTags();
+      if(act === 'rename'){
+        const inp = document.getElementById('tgNewName');
+        if(inp){ inp.value = name; inp.focus(); }
+        const ok = document.getElementById('tgRenameOk');
+        if(ok) ok.onclick = () => v14RenameTag(name, (document.getElementById('tgNewName').value || '').trim());
+      }
+    };
+  });
+  box.querySelectorAll('[data-tgcolor]').forEach(b => {
+    b.onclick = () => {
+      const row = b.closest('[data-tg]');
+      const name = row ? row.dataset.tg : '';
+      const col = b.dataset.tgcolor;
+      const meta = v14TagMeta().filter(x => x.name !== name);
+      meta.push({ name, color: col });
+      x5lsSet(K_TAGS, meta);
+      tagEdit = null;
+      try{ renderList(); }catch(e){}
+      v14RenderTags();
+      toast('颜色已更新');
+    };
+  });
+}
+async function v14RenameTag(oldName, newName){
+  const to = String(newName || '').trim().replace(/[,，]/g, '');
+  if(!to || to === oldName){ return; }
+  const exists = v14TagCounts().some(x => x.name === to);
+  if(exists){
+    const n = x5live().filter(it => (it.tags || []).indexOf(oldName) >= 0).length;
+    const ok = await askConfirm({
+      title: '合并标签',
+      message: '已经有「' + to + '」这个标签。\n合并后，带着「' + oldName + '」的 ' + n + ' 件物品会一起归到「' + to + '」。',
+      okText: '合并'
+    });
+    if(!ok) return;
+  }
+  for(const it of x5live()){
+    const tg = Array.isArray(it.tags) ? it.tags.slice() : [];
+    if(tg.indexOf(oldName) < 0) continue;
+    const next = [];
+    tg.forEach(t => {
+      const v = t === oldName ? to : t;
+      if(next.indexOf(v) < 0) next.push(v);
+    });
+    await storePut(Object.assign({}, it, { tags: next, updatedAt: Date.now() }));
+  }
+  const meta = v14TagMeta().filter(x => x.name !== oldName);
+  if(!meta.some(x => x.name === to)) meta.push({ name: to, color: v14TagColor(oldName) });
+  x5lsSet(K_TAGS, meta);
+  await reload();
+  tagEdit = null;
+  v14RenderTags();
+  toast(exists ? '已合并标签' : '已重命名');
+}
+
+/* ===================== 8. 高级筛选 ===================== */
+function v14OpenFilter(){
+  v14Sheet('v14FilterSheet', '筛选');
+  v14RenderFilter();
+  openSheet(document.getElementById('v14FilterSheet'));
+}
+function v14RenderFilter(){
+  const box = document.getElementById('v14FilterSheetBody');
+  const f = window.__fxState || (window.__fxState = { time:'all', loan:'any', taken:'any', tags:[] });
+  const lvl1 = [];
+  x5live().forEach(it => {
+    const p = v14ItemPath(it);
+    if(p[0] && lvl1.indexOf(p[0]) < 0) lvl1.push(p[0]);
+  });
+  const tags = v14TagCounts();
+  const chip = (group, val, label, on) => '<button class="flt-chip' + (on ? ' on' : '') + '" data-flt="' + group + ':' + esc(val) + '">' + esc(label) + '</button>';
+
+  let html = '';
+  html += '<div class="flt-block"><div class="flt-t">借出</div><div class="flt-row">' +
+    chip('loan', 'any', '全部', f.loan === 'any') +
+    chip('loan', 'no', '没借出', f.loan === 'no') +
+    chip('loan', 'yes', '借出中', f.loan === 'yes') +
+    chip('loan', 'over', '已逾期', f.loan === 'over') + '</div></div>';
+
+  html += '<div class="flt-block"><div class="flt-t">到期与维护</div><div class="flt-row">' +
+    chip('exp', 'any', '不限', (f.exp || 'any') === 'any') +
+    chip('exp', 'soon', '14 天内', f.exp === 'soon') +
+    chip('exp', 'over', '已超期', f.exp === 'over') +
+    chip('exp', 'has', '设了日期', f.exp === 'has') +
+    chip('exp', 'none', '没设日期', f.exp === 'none') + '</div></div>';
+
+  html += '<div class="flt-block"><div class="flt-t">取走状态</div><div class="flt-row">' +
+    chip('taken', 'any', '全部', f.taken === 'any') +
+    chip('taken', 'no', '在存放', f.taken === 'no') +
+    chip('taken', 'yes', '已取走', f.taken === 'yes') + '</div></div>';
+
+  html += '<div class="flt-block"><div class="flt-t">记录时间</div><div class="flt-row">' +
+    chip('time', 'all', '不限', f.time === 'all') +
+    chip('time', 'today', '今天', f.time === 'today') +
+    chip('time', '7d', '7 天内', f.time === '7d') +
+    chip('time', '30d', '30 天内', f.time === '30d') +
+    chip('time', 'old', '更早', f.time === 'old') + '</div></div>';
+
+  if(lvl1.length){
+    html += '<div class="flt-block"><div class="flt-t">位置（第一级）</div><div class="flt-row">' +
+      chip('loc', '', '全部', !f.loc) +
+      lvl1.slice(0, 12).map(v => chip('loc', v, v, f.loc === v)).join('') + '</div></div>';
+  }
+
+  if(tags.length){
+    html += '<div class="flt-block"><div class="flt-t">标签（可多选，要同时满足）</div><div class="flt-row">' +
+      tags.slice(0, 24).map(t => chip('tag', t.name, t.name, (f.tags || []).indexOf(t.name) >= 0)).join('') + '</div></div>';
+  }
+
+  const n = filtered().length;
+  html += '<div class="flt-count">当前能筛出 ' + n + ' 件</div>';
+  html += '<div class="flt-foot"><button class="btn btn-ghost" data-fltreset="1">重置</button>' +
+    '<button class="btn btn-primary" data-fltdone="1">完成</button></div>';
+
+  box.innerHTML = html;
+  box.querySelectorAll('[data-flt]').forEach(b => {
+    b.onclick = () => {
+      const [g, v] = b.dataset.flt.split(':');
+      if(g === 'tag'){
+        const arr = (f.tags || []).slice();
+        const i = arr.indexOf(v);
+        if(i >= 0) arr.splice(i, 1); else arr.push(v);
+        f.tags = arr;
+      }else{
+        f[g] = v;
+      }
+      if(typeof window.__fxRender === 'function') window.__fxRender();
+      v14PaintBar();
+      v14RenderFilter();
+    };
+  });
+  const reset = box.querySelector('[data-fltreset]');
+  if(reset) reset.onclick = () => {
+    f.time = 'all'; f.loan = 'any'; f.taken = 'any'; f.exp = 'any'; f.loc = ''; f.tags = [];
+    if(typeof window.__fxRender === 'function') window.__fxRender();
+    v14PaintBar();
+    v14RenderFilter();
+  };
+  const done = box.querySelector('[data-fltdone]');
+  if(done) done.onclick = () => closeSheet(document.getElementById('v14FilterSheet'));
+}
+
+/* ===================== 9. 快捷录入 ===================== */
+let qaCat = '未分类';
+function v14OpenQuick(){
+  v14Sheet('v14QuickSheet', '快捷录入');
+  v14RenderQuick();
+  openSheet(document.getElementById('v14QuickSheet'));
+  setTimeout(() => { const el = document.getElementById('qaName'); if(el) el.focus(); }, 320);
+}
+function v14RenderQuick(){
+  const box = document.getElementById('v14QuickSheetBody');
+  const recentLoc = [];
+  x5live().slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).forEach(it => {
+    if(it.location && recentLoc.indexOf(it.location) < 0) recentLoc.push(it.location);
+  });
+  const cats = allCategories().filter(c => c !== '全部');
+  const recent = x5live().slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 6);
+
+  let html = '<div class="qa-box">' +
+    '<div class="qa-line"><input class="input" id="qaName" maxlength="30" placeholder="物品名称，如 充电宝" autocomplete="off">' +
+    '<button class="qa-add" id="qaAdd" aria-label="添加">' + ic('plus', 22) + '</button></div>' +
+    '<div class="qa-line" style="margin-top:10px"><input class="input" id="qaLoc" maxlength="60" placeholder="放在哪，可不填" autocomplete="off" list="locList"></div>' +
+    '<p class="x-hint" style="margin-top:8px">回车或点 ＋ 就记下，输入框会清空，可以连着录。位置留上一条会一直保留。</p>';
+
+  if(recentLoc.length){
+    html += '<div class="flt-t" style="margin-top:16px">最近用过的位置</div><div class="qa-chips">' +
+      recentLoc.slice(0, 8).map(v => '<button class="qa-chip" data-qaloc="' + esc(v) + '">' + esc(v) + '</button>').join('') + '</div>';
+  }
+  html += '<div class="flt-t" style="margin-top:16px">分类</div><div class="qa-chips">' +
+    ['未分类'].concat(cats.filter(c => c !== '未分类')).slice(0, 12)
+      .map(c => '<button class="qa-chip' + (c === qaCat ? ' on' : '') + '" data-qacat="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
+
+  if(recent.length){
+    html += '<div class="flt-t" style="margin-top:18px">刚记下的</div><div class="qa-list">' +
+      recent.map(it => '<div class="qa-item"><div class="qi-t">' + esc(it.name) + '</div>' +
+        '<div class="qi-l">' + esc(it.location || '未填位置') + '</div>' +
+        '<button class="qi-del" data-qadel="' + esc(it.id) + '" aria-label="删除">✕</button></div>').join('') +
+      '</div>';
+  }
+  html += '</div>';
+  box.innerHTML = html;
+
+  box.querySelectorAll('[data-qaloc]').forEach(b => {
+    b.onclick = () => { document.getElementById('qaLoc').value = b.dataset.qaloc; };
+  });
+  box.querySelectorAll('[data-qacat]').forEach(b => {
+    b.onclick = () => { qaCat = b.dataset.qacat; v14RenderQuick(); };
+  });
+  box.querySelectorAll('[data-qadel]').forEach(b => {
+    b.onclick = async () => {
+      const it = x5find(b.dataset.qadel);
+      if(!it) return;
+      await x5softDel(it.id);
+      await reload();
+      v14RenderQuick();
+      toast('已移到回收站');
+    };
+  });
+  const add = document.getElementById('qaAdd');
+  if(add) add.onclick = v14QuickAdd;
+  const nameEl = document.getElementById('qaName');
+  if(nameEl) nameEl.onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); v14QuickAdd(); } };
+}
+async function v14QuickAdd(){
+  const nameEl = document.getElementById('qaName');
+  const locEl = document.getElementById('qaLoc');
+  const name = (nameEl.value || '').trim();
+  if(!name){ toast('先写物品名称'); nameEl.focus(); return; }
+  const loc = (locEl.value || '').trim();
+  const now = Date.now();
+  const row = {
+    id: now + '_' + Math.random().toString(36).slice(2, 7),
+    name: name.slice(0, 30),
+    location: loc.slice(0, 60),
+    locPath: v14SplitLoc(loc),
+    category: qaCat || '未分类',
+    icon: '', remark: '', photos: [], geo: null,
+    createdAt: now, updatedAt: now, setId: '', tags: [], away: false,
+    expire: '', maint: '', sv: V14_SCHEMA
+  };
+  try{
+    await storePut(row);
+    await reload();
+    nameEl.value = '';
+    v14RenderQuick();
+    nameEl.focus();
+    toast('已记下「' + row.name + '」');
+  }catch(e){
+    toast('保存失败：' + (e.message || '未知错误'));
+  }
+}
+
+/* ===================== 10. 自动快照 ===================== */
+function v14SnapOn(){ return lsGet(K_SNAPON) !== '0'; }
+function v14SnapList(){
+  const a = x5ls(K_SNAP, []);
+  return Array.isArray(a) ? a.filter(x => x && x.at && Array.isArray(x.items)) : [];
+}
+function v14Strip(it){
+  const o = Object.assign({}, it);
+  o.photos = [];
+  delete o.loan;
+  return o;
+}
+function v14SnapMake(reason){
+  try{
+    const items = x5live().map(v14Strip);
+    if(!items.length) return;
+    const list = v14SnapList();
+    const key = dayKey();
+    if(reason === 'daily' && list.some(x => x.reason === 'daily' && x.day === key)) return;
+    list.unshift({ at: Date.now(), day: key, n: items.length, reason: reason || 'daily', items });
+    const seen = new Set(), out = [];
+    list.forEach(x => {
+      if(x.reason === 'daily'){
+        if(seen.has(x.day)) return;
+        seen.add(x.day);
+      }
+      out.push(x);
+    });
+    let final = out.slice(0, 5);
+    while(final.length > 1 && JSON.stringify(final).length > 700000) final.pop();
+    x5lsSet(K_SNAP, final);
+    if(reason === 'daily') lsSet(K_SNAPDAY, key);
+    v14PaintSnapHint();
+    return true;
+  }catch(e){
+    console.warn('[snap]', e);
+    return false;
+  }
+}
+function v14PaintSnapHint(){
+  const hint = document.getElementById('snapHint');
+  const list = v14SnapList();
+  if(hint){
+    const on = v14SnapOn();
+    hint.textContent = on
+      ? (list.length ? '已有 ' + list.length + ' 份快照，最近一份 ' + fmtDT(list[0].at) : '还没生成快照，下次打开会自动生成。')
+      : '自动快照已关闭，仍可在「查看与找回快照」里手动生成。';
+  }
+  const sw = document.getElementById('snapSwitch');
+  if(sw) sw.classList.toggle('on', v14SnapOn());
+  const lb = document.getElementById('lastBkHint');
+  if(lb){
+    const t = Number(lsGet(K_LASTBK) || 0);
+    lb.textContent = t ? '上次导出备份：' + fmtDT(t) + '（' + Math.max(0, Math.floor((Date.now() - t) / 86400000)) + ' 天前）' : '还没有导出过备份。';
+  }
+}
+function v14OpenSnaps(){
+  v14Sheet('v14SnapSheet', '本机快照');
+  v14RenderSnaps();
+  openSheet(document.getElementById('v14SnapSheet'));
+}
+function v14RenderSnaps(){
+  const box = document.getElementById('v14SnapSheetBody');
+  const list = v14SnapList();
+  let html = '<p class="x-hint" style="margin:0 2px 12px">快照只存在这台设备里，只有文字信息，不含照片。用来在改错或误删时把东西找回来。</p>';
+  html += '<div class="x-btns"><button class="x-btn" data-snapmake="1">现在生成一份</button></div>';
+  if(!list.length){
+    html += '<div class="x-empty">还没有快照<span>开启自动快照后，每天首次打开会留一份</span></div>';
+  }else{
+    html += list.map((s, i) => '<div class="snap-row"><div class="snap-b">' +
+      '<div class="snap-t">' + fmtDT(s.at) + (s.reason === 'daily' ? '' : ' · 手动') + '</div>' +
+      '<div class="snap-d">' + s.n + ' 件物品 · ' + Math.max(1, Math.round(JSON.stringify(s).length / 1024)) + ' KB</div></div>' +
+      '<button class="x-btn" data-snaprestore="' + i + '">找回</button>' +
+      '<button class="x-btn ghost" data-snapdel="' + i + '">删除</button></div>').join('');
+  }
+  box.innerHTML = html;
+  const mk = box.querySelector('[data-snapmake]');
+  if(mk) mk.onclick = () => {
+    if(v14SnapMake('manual')){ v14RenderSnaps(); toast('已生成快照'); }
+    else toast('没有可快照的物品');
+  };
+  box.querySelectorAll('[data-snaprestore]').forEach(b => {
+    b.onclick = () => v14SnapRestore(Number(b.dataset.snaprestore));
+  });
+  box.querySelectorAll('[data-snapdel]').forEach(b => {
+    b.onclick = async () => {
+      const i = Number(b.dataset.snapdel);
+      const ok = await askConfirm({ title:'删除快照', message:'删掉这一份快照，删了就不能用它找回了。', okText:'删除' });
+      if(!ok) return;
+      const list2 = v14SnapList();
+      list2.splice(i, 1);
+      x5lsSet(K_SNAP, list2);
+      v14RenderSnaps();
+      v14PaintSnapHint();
+      toast('已删除快照');
+    };
+  });
+}
+async function v14SnapRestore(i){
+  const snap = v14SnapList()[i];
+  if(!snap) return;
+  const curIds = new Set(x5live().map(x => String(x.id)));
+  const missing = snap.items.filter(x => x && x.id && !curIds.has(String(x.id)));
+  const ok = await askConfirm({
+    title: '从快照找回',
+    message: '这份快照有 ' + snap.n + ' 件物品，其中 ' + missing.length + ' 件现在不在了。\n只会把不在的补回来，不会覆盖或删除现有物品。',
+    okText: missing.length ? '找回 ' + missing.length + ' 件' : '知道了',
+    danger: false
+  });
+  if(!ok || !missing.length) return;
+  for(const it of missing){
+    try{ await storePut(Object.assign({}, it, { sv: V14_SCHEMA, photos: [] })); }catch(e){}
+  }
+  await reload();
+  v14RenderSnaps();
+  toast('已找回 ' + missing.length + ' 件');
+}
+
+/* ===================== 11. 首页工具条 ===================== */
+function v14PaintBar(){
+  const f = window.__fxState || {};
+  const el = id => document.getElementById(id);
+  const loc = f.loc || '';
+  const bar = el('v14bar');
+  if(!bar) return;
+  bar.classList.toggle('hide', !!state.batch);
+  const locB = el('v14Loc');
+  if(locB){
+    locB.classList.toggle('on', !!loc);
+    const label = loc ? loc.split(' / ').slice(-1)[0] : '位置';
+    locB.innerHTML = ic('pin', 14) + '<span style="margin-left:4px">' + esc(label) + '</span>';
+  }
+  const fltB = el('v14Flt');
+  if(fltB){
+    const on = (f.loan && f.loan !== 'any') || (f.taken && f.taken !== 'any') ||
+      (f.time && f.time !== 'all') || (f.exp && f.exp !== 'any') ||
+      (Array.isArray(f.tags) && f.tags.length);
+    fltB.classList.toggle('on', !!on);
+  }
+  const tagB = el('v14Tag');
+  if(tagB){
+    const n = v14TagCounts().length;
+    tagB.innerHTML = ic('tag', 14) + '<span style="margin-left:4px">标签' + (n ? ' ' + n : '') + '</span>';
+  }
+}
+
+/* ===================== 12. 批量操作增强 ===================== */
+function v14BatchLoc(){
+  const list = batchList();
+  if(!list.length) return;
+  const el = v14Modal('v14BatchLocModal',
+    '<div class="modal-card" style="text-align:left">' +
+      '<h3 style="text-align:center">批量改位置</h3>' +
+      '<p class="sub" style="text-align:center" id="v14blSub">把选中的物品放到同一个位置</p>' +
+      '<div class="lv-row" style="margin-top:16px">' +
+        '<div class="lv-cell"><span class="lv-tag">一级</span><input class="input" id="v14bl1" maxlength="12" placeholder="家" list="locL1"></div>' +
+        '<div class="lv-cell"><span class="lv-tag">二级</span><input class="input" id="v14bl2" maxlength="12" placeholder="客厅" list="locL2"></div>' +
+        '<div class="lv-cell"><span class="lv-tag">三级</span><input class="input" id="v14bl3" maxlength="12" placeholder="电视柜" list="locL3"></div>' +
+      '</div>' +
+      '<p class="x-hint">只填第一层也行。留空则不改位置。</p>' +
+      '<div class="btn-row" style="margin-top:18px">' +
+        '<button class="btn btn-ghost" data-vclose="1">取消</button>' +
+        '<button class="btn btn-primary" id="v14blOk">确定</button>' +
+      '</div>' +
+    '</div>');
+  document.getElementById('v14blSub').textContent = '把选中的 ' + list.length + ' 件物品放到同一个位置';
+  ['#v14bl1','#v14bl2','#v14bl3'].forEach(id => { const i = $(id); if(i) i.value = ''; });
+  document.getElementById('v14blOk').onclick = async () => {
+    const parts = ['#v14bl1','#v14bl2','#v14bl3'].map(id => { const i = $(id); return i ? i.value.trim() : ''; }).filter(Boolean);
+    if(!parts.length){ toast('先写一个位置'); return; }
+    const loc = parts.join(' / ');
+    const items = batchList();
+    try{
+      for(const it of items){
+        await storePut(Object.assign({}, it, { location: loc, locPath: parts, updatedAt: Date.now() }));
+      }
+      await reload();
+      el.classList.remove('open');
+      toast('已把 ' + items.length + ' 件改到「' + loc + '」');
+      renderBatchUI(); renderList();
+    }catch(e){ toast('操作失败：' + (e.message || '未知错误')); }
+  };
+  el.classList.add('open');
+}
+function v14BatchTag(){
+  const list = batchList();
+  if(!list.length) return;
+  const tags = v14TagCounts();
+  const el = v14Modal('v14BatchTagModal',
+    '<div class="modal-card" style="text-align:left">' +
+      '<h3 style="text-align:center">批量加标签</h3>' +
+      '<p class="sub" style="text-align:center" id="v14btSub">给选中的物品加上同一个标签</p>' +
+      '<div class="field" style="margin-top:14px"><label>标签（空格或逗号分隔）</label>' +
+        '<input class="input" id="v14btInput" maxlength="40" placeholder="如：搬家用"></div>' +
+      '<div class="qa-chips" id="v14btChips"></div>' +
+      '<div class="btn-row" style="margin-top:18px">' +
+        '<button class="btn btn-ghost" data-vclose="1">取消</button>' +
+        '<button class="btn btn-primary" id="v14btOk">确定</button>' +
+      '</div>' +
+    '</div>');
+  document.getElementById('v14btSub').textContent = '给选中的 ' + list.length + ' 件物品加标签';
+  const inp = document.getElementById('v14btInput');
+  inp.value = '';
+  const chips = document.getElementById('v14btChips');
+  chips.innerHTML = tags.slice(0, 12).map(t => '<button class="qa-chip" data-v14bt="' + esc(t.name) + '">' + esc(t.name) + '</button>').join('');
+  chips.querySelectorAll('[data-v14bt]').forEach(b => {
+    b.onclick = () => {
+      const cur = parseTags(inp.value);
+      const name = b.dataset.v14bt;
+      if(cur.indexOf(name) < 0) cur.push(name);
+      inp.value = cur.join(' ');
+      b.classList.add('on');
+    };
+  });
+  document.getElementById('v14btOk').onclick = async () => {
+    const add = parseTags(inp.value);
+    if(!add.length){ toast('先写一个标签'); return; }
+    const items = batchList();
+    try{
+      for(const it of items){
+        const cur = Array.isArray(it.tags) ? it.tags.slice() : [];
+        add.forEach(t => { if(cur.indexOf(t) < 0) cur.push(t); });
+        await storePut(Object.assign({}, it, { tags: cur, updatedAt: Date.now() }));
+      }
+      await reload();
+      el.classList.remove('open');
+      toast('已给 ' + items.length + ' 件加上标签');
+      renderBatchUI(); renderList();
+    }catch(e){ toast('操作失败：' + (e.message || '未知错误')); }
+  };
+  el.classList.add('open');
+}
+
+/* ===================== 13. 回收站批量 ===================== */
+async function v14TrashRestoreAll(){
+  const list = (state.trash || []).slice();
+  if(!list.length) return;
+  const ok = await askConfirm({ title:'全部恢复', message:'把回收站里的 ' + list.length + ' 件物品全部恢复？', okText:'全部恢复' });
+  if(!ok) return;
+  for(const it of list){
+    const n = Object.assign({}, it);
+    delete n.deletedAt;
+    n.updatedAt = Date.now();
+    await storePut(n);
+  }
+  await reload();
+  x5renderTrash();
+  toast('已恢复 ' + list.length + ' 件');
+}
+async function v14TrashClear(){
+  const list = (state.trash || []).slice();
+  if(!list.length) return;
+  const ok = await askConfirm({
+    title:'清空回收站',
+    message:'会彻底删除 ' + list.length + ' 件物品，删了不能恢复。\n加锁物品需要先验证物品锁。',
+    okText:'彻底删除'
+  });
+  if(!ok) return;
+  const locked = list.filter(it => isLocked(it));
+  const doClear = async () => {
+    for(const it of list){ try{ await storeDel(it.id); }catch(e){} }
+    await reload();
+    x5renderTrash();
+    toast('回收站已清空');
+  };
+  if(locked.length) requestUnlock(doClear, '验证后清空回收站');
+  else doClear();
+}
+
+/* ===================== 14. 启动 ===================== */
+function v14Boot(){
+  const on = (id, ev, fn) => { const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); };
+  on('v14Loc', 'click', v14OpenLoc);
+  on('v14Tag', 'click', v14OpenTags);
+  on('v14Flt', 'click', v14OpenFilter);
+  on('v14Quick', 'click', v14OpenQuick);
+  on('v14Due', 'click', () => { try{ x5openDue(); }catch(e){} });
+
+  on('btnTagMgr', 'click', v14OpenTags);
+  on('btnSnap', 'click', v14OpenSnaps);
+  on('snapSwitch', 'click', () => {
+    const next = !v14SnapOn();
+    lsSet(K_SNAPON, next ? '1' : '0');
+    v14PaintSnapHint();
+    toast(next ? '已开启自动快照' : '已关闭自动快照');
+    if(next) v14SnapMake('daily');
+  });
+  on('trashRestoreAll', 'click', v14TrashRestoreAll);
+  on('trashClear', 'click', v14TrashClear);
+
+  /* 编辑页的日期快捷按钮 */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-dateadd]');
+    if(!b) return;
+    const d = Number(b.dataset.dateadd) || 0;
+    const ex = document.getElementById('fExpire');
+    if(ex) ex.value = v14AddDays(d);
+  }, true);
+
+  /* 批量：分类按钮扩展为 分类 / 位置 / 标签 */
+  const catBtn = document.getElementById('bbCat');
+  if(catBtn){
+    const orig = catBtn.onclick;
+    catBtn.innerHTML = ic('tag', 15) + '修改';
+    catBtn.onclick = async () => {
+      if(!batchList().length) return;
+      let pick = null;
+      if(typeof window.weuiActionSheet === 'function'){
+        pick = await window.weuiActionSheet({
+          title: '批量修改',
+          cancelText: '取消',
+          items: [
+            { label:'改分类', value:'cat' },
+            { label:'改位置', value:'loc' },
+            { label:'加标签', value:'tag' }
+          ]
+        });
+      }
+      if(pick === 'loc') v14BatchLoc();
+      else if(pick === 'tag') v14BatchTag();
+      else if(pick === 'cat' && typeof orig === 'function') orig();
+    };
+  }
+
+  v14PaintBar();
+  v14PaintSnapHint();
+
+  /* 每天首次打开自动快照 */
+  setTimeout(() => {
+    if(!v14SnapOn()) return;
+    if(lsGet(K_SNAPDAY) !== dayKey()) v14SnapMake('daily');
+  }, 2600);
+}
+
+/* 每次重绘后同步工具条状态 */
+const v14OrigRenderAll = renderAll;
+renderAll = function(){
+  const r = v14OrigRenderAll.apply(null, arguments);
+  try{ v14PaintBar(); v14PaintSnapHint(); }catch(e){}
+  return r;
+};
+
+/* 把实现挂到全局，供主程序（表单、列表、详情、迁移）调用 */
+window.V14_SCHEMA = V14_SCHEMA;
+window.v14ExpInfo = v14ExpInfo;
+window.v14PathFromForm = v14PathFromForm;
+window.v14FillLocForm = v14FillLocForm;
+window.v14FillDates = v14FillDates;
+window.v14TagPill = v14TagPill;
+window.v14TagChip = v14TagChip;
+window.v14MigrateRows = v14MigrateRows;
+window.v14InLoc = v14InLoc;
+window.v14SplitLoc = v14SplitLoc;
+window.v14ItemPath = v14ItemPath;
+window.v14DayDiff = v14DayDiff;
+window.v14DateModal = v14DateModal;
+window.v14MaintDone = v14MaintDone;
+window.v14CopyItem = v14CopyItem;
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', v14Boot);
+else v14Boot();
+
+window.v14 = {
+  openLoc: v14OpenLoc, openTags: v14OpenTags, openFilter: v14OpenFilter,
+  openQuick: v14OpenQuick, openSnaps: v14OpenSnaps, snapMake: v14SnapMake,
+  tagColor: v14TagColor, expInfo: v14ExpInfo, inLoc: v14InLoc, path: v14ItemPath
+};
+})();
 </script>
 </body>
 </html>
