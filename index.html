@@ -328,6 +328,16 @@ body.fab-left .ai-fab{left:92px;right:auto}
 }
 .ai-fab:active{transform:scale(.92)}
 .ai-fab[hidden]{display:none}
+/* v1.4.1 长按「＋」进入快捷录入 */
+.fab.lp{transform:scale(.9);box-shadow:0 0 0 7px rgba(var(--primary-rgb),.16),0 12px 26px rgba(var(--primary-rgb),.4)}
+.lp-hint{
+  position:fixed;right:20px;bottom:calc(96px + env(safe-area-inset-bottom));
+  max-width:60vw;padding:7px 13px;border-radius:999px;background:var(--surface);color:var(--muted);
+  font-size:12px;line-height:1.2;white-space:nowrap;box-shadow:0 8px 22px rgba(10,18,30,.16);
+  opacity:0;transform:translateY(6px);transition:opacity .16s,transform .16s;pointer-events:none;z-index:41;
+}
+.lp-hint.on{opacity:1;transform:none}
+body.fab-left .lp-hint{right:auto;left:20px}
 html[data-mode="dark"] .ai-fab{
   background:linear-gradient(140deg,#4a3418,#6b4515 58%,#7d4a12);
   border-color:rgba(255,190,120,.26);
@@ -2715,7 +2725,6 @@ window.v14CopyItem = function(){};
     <button class="fx-chip" id="v14Loc"><span class="i14" data-ic="pin" data-size="14"></span>位置</button>
     <button class="fx-chip" id="v14Tag"><span class="i14" data-ic="tag" data-size="14"></span>标签</button>
     <button class="fx-chip" id="v14Flt"><span class="i14" data-ic="checks" data-size="14"></span>筛选</button>
-    <button class="fx-chip" id="v14Quick"><span class="i14" data-ic="plus" data-size="14"></span>快捷录入</button>
     <button class="fx-chip" id="v14Due"><span class="i14" data-ic="clock" data-size="14"></span>到期</button>
   </div>
 
@@ -6006,7 +6015,10 @@ $('#list').addEventListener('click', e=>{
   else openDetail(item);
 });
 
-$('#btnAdd').onclick = ()=> openEdit(null);
+$('#btnAdd').onclick = ()=>{
+  if(window.__lpFired){ window.__lpFired = false; return; }
+  openEdit(null);
+};
 $('#backdrop').onclick = closeSheets;
 $('#btnSave').onclick = saveItem;
 document.querySelectorAll('.back-btn').forEach(btn=>{ btn.onclick = ()=> closeSheet(btn.closest('.sheet')); });
@@ -7578,10 +7590,10 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    版本 / 更新提醒 / 首次引导 / 通知
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.1_1 表示 1.1.1 的第 1 次修复；修复序号为 0 时省略后缀 */
-const BASE_VERSION = '1.4.0';
+const BASE_VERSION = '1.4.1';
 const BUILD_REV = 0;   /* 已取消修订号：版本号不再带 _x 后缀 */
 /* 构建日期 yyyymmdd：关于页点版本号时显示的完整版本用 */
-const BUILD_DATE = '20261227';   /* 安装包构建日期，与版本号无关 */
+const BUILD_DATE = '20261230';   /* 安装包构建日期，与版本号无关 */
 /* 版本号格式：vx.x.x_x，主版本与修复序号之间用下划线 */
 const APP_VERSION = BASE_VERSION;   /* 只保留主版本 x.x.x */
 const baseVer = v => String(v || '').split(/[_-]/)[0];
@@ -7599,6 +7611,21 @@ if(IS_ANDROID) document.documentElement.classList.add('is-android');
 /* 第一个版本只写 release（显示「LocNote 正式发布」）；之后的版本写 intro 简介 +
    groups 分类分点，每条 type 为「新增」「调整」或「修复」：新增写加了什么，调整写原样+为什么改，修复写原来错在哪。 */
 const CHANGELOG = [
+  {
+    v:'1.4.1', date:'2026-12-30', beta:false,
+    intro:'这次只动了一处入口：按住右下角的「＋」不放，就能连着记好几样东西；单击还是原来的新增。工具条上的「快捷录入」按钮去掉了，首页更清爽。',
+    highlight:'长按「＋」进入快捷录入；工具条去掉「快捷录入」入口；更新后有一次同款小提示。',
+    groups:[
+      { cat:'新增', items:[
+        { text:'长按右下角的「＋」进入快捷录入，可以连着记几件；单击仍然是原来的新增物品（首页）' },
+        { text:'更新到 1.4.1 后第一次打开，会出现一次跟新手引导同款的小提示，说明这个长按操作（首页）' }
+      ]},
+      { cat:'优化', items:[
+        { text:'工具条上的「快捷录入」按钮去掉，入口统一到长按「＋」，工具条更短（首页）' },
+        { text:'首页那一排时间 / 借出 / 取走下拉收进「筛选」面板，工具条和筛选不再重复，首页少一行；「筛选」上会显示选了几项（首页）' }
+      ]}
+    ]
+  },
   {
     v:'1.4.0', date:'2026-12-27', beta:false,
     intro:'这次把「位置」做成了层级：家 → 房间 → 柜子，一层层点进去就能找到东西。物品还可以设到期日和下次维护，借出超期、东西到期、该维护的都会集中提醒。回收站、导入和备份也一起变稳了。',
@@ -8365,7 +8392,7 @@ const TOUR_STEPS = [
   { sel:'#search', title:'搜索物品', text:'输入名称、位置或备注都能搜；也支持拼音和首字母，比如输入 qcys 就能找到「汽车钥匙」。' },
   { sel:'#catChips', title:'分类筛选', text:'点分类快速过滤物品。分类可以在新增物品时自定义，比如「厨房」「露营」。' },
   { sel:'#btnBatch', title:'批量管理', text:'点这个清单图标进入多选模式，一次给多件物品加锁、改分类或删除。' },
-  { sel:'#btnAdd', title:'添加物品', text:'点屏幕下角的「＋」记下名称、位置和照片；开启小N助手后，也能一句话记录。' },
+  { sel:'#btnAdd', title:'添加物品', text:'点屏幕下角的「＋」记下名称、位置和照片，按住不放还能连着快速录入；开启小N助手后，也能一句话记录。' },
   { sel:'#btnBackup', title:'设置', text:'密码、加密备份、主题色、深色模式都在这里。数据不离开这台设备。' }
 ];
 let tourIdx = 0;
@@ -8432,8 +8459,14 @@ document.addEventListener('scroll', ()=>{
   const t = $('#tour');
   if(t && t.classList.contains('open')) layoutTour();
 }, true);
-$('#tourNext').onclick = nextTour;
-$('#tourSkip').onclick = finishTour;
+$('#tourNext').onclick = ()=>{
+  if(window.__lpTipOpen && typeof window.__lpTipClose === 'function'){ window.__lpTipClose(); return; }
+  nextTour();
+};
+$('#tourSkip').onclick = ()=>{
+  if(window.__lpTipOpen && typeof window.__lpTipClose === 'function'){ window.__lpTipClose(); return; }
+  finishTour();
+};
 
 $('#wlStart').onclick = ()=>{
   $('#welcome').classList.remove('open');
@@ -10017,16 +10050,23 @@ function x5lifeNotify(){
   let shown = '';
   try{ shown = localStorage.getItem(K_DUE) || ''; }catch(e){}
   if(shown === x5today()) return;
-  try{ localStorage.setItem(K_DUE, x5today()); }catch(e){}
   setTimeout(()=>{
+    if(window.__lpTipOpen){
+      if(!window.__dueRetry){
+        window.__dueRetry = true;
+        setTimeout(()=>{ window.__dueRetry = false; x5lifeNotify(); }, 9000);
+      }
+      return;
+    }
     /* 用户已经在看别的面板时不要突然盖上来，只轻提示一句 */
     let busy = false;
-    try{ busy = !!(typeof sheetStack !== 'undefined' && sheetStack && sheetStack.length); }catch(e){ busy = false; }
+    try{ busy = !!(typeof sheetStack !== 'undefined' && sheetStack && sheetStack.length) || !!window.__lpTipOpen; }catch(e){ busy = false; }
     if(busy){
       const cnt = x5dueList().length;
       if(cnt) toast('有 ' + cnt + ' 件东西快到期，点首页「到期」查看');
       return;
     }
+    try{ localStorage.setItem(K_DUE, x5today()); }catch(e){}
     x5openDue();
   }, 1200);
 }
@@ -10929,24 +10969,14 @@ function renderFxBody(){
     + '<button class="btn btn-ghost" data-fx="reset:all" style="margin-top:14px">清空筛选</button>';
 }
 
+/* v1.4.1：时间 / 借出 / 取走这些条件统一收进「筛选」面板，首页不再放一排下拉，避免和工具条重复 */
 function renderFx(){
   const wrap = Q('#fxWrap'), row = Q('#fxRow');
   if(!wrap || !row) return;
   const useHist = histEnabled() && histGet().length > 0;
-  wrap.style.display = (fxEnabled() || useHist) ? '' : 'none';
-  row.style.display = fxEnabled() ? '' : 'none';
-  if(!fxEnabled()){ row.innerHTML = ''; renderHist(); return; }
-  const f = window.__fxState;
-  const tg = allTags();
-  const sel = (k, opts, cur) => `<select class="fx-sel${cur && opts[0][0] !== cur ? ' on' : ''}" data-fxk="${k}" aria-label="${k}">`
-    + opts.map(o => `<option value="${esc(o[0])}"${o[0] === cur ? ' selected' : ''}>${esc(o[1])}</option>`).join('')
-    + '</select>';
-  const n = fxCount();
-  row.innerHTML =
-      sel('time', TIME_OPTS, f.time)
-    + sel('loan', [['any','借出 · 全部'],['yes','已借出'],['no','未借出']], f.loan)
-    + sel('taken', [['any','取走 · 全部'],['yes','已取走'],['no','在原位']], f.taken)
-    + (n ? '<button class="fx-clear" data-fxreset="1">清空</button>' : '');
+  wrap.style.display = useHist ? '' : 'none';
+  row.style.display = 'none';
+  row.innerHTML = '';
   renderHist();
 }
 function renderHist(){
@@ -12875,10 +12905,15 @@ function v14PaintBar(){
   }
   const fltB = el('v14Flt');
   if(fltB){
-    const on = (f.loan && f.loan !== 'any') || (f.taken && f.taken !== 'any') ||
-      (f.time && f.time !== 'all') || (f.exp && f.exp !== 'any') ||
-      (Array.isArray(f.tags) && f.tags.length);
-    fltB.classList.toggle('on', !!on);
+    let n = 0;
+    if(f.loan && f.loan !== 'any') n++;
+    if(f.taken && f.taken !== 'any') n++;
+    if(f.time && f.time !== 'all') n++;
+    if(f.exp && f.exp !== 'any') n++;
+    if(f.loc) n++;
+    if(Array.isArray(f.tags) && f.tags.length) n++;
+    fltB.classList.toggle('on', n > 0);
+    fltB.innerHTML = ic('checks', 14) + '<span style="margin-left:4px">筛选' + (n ? ' ' + n : '') + '</span>';
   }
   const tagB = el('v14Tag');
   if(tagB){
@@ -13016,7 +13051,6 @@ function v14Boot(){
   on('v14Loc', 'click', v14OpenLoc);
   on('v14Tag', 'click', v14OpenTags);
   on('v14Flt', 'click', v14OpenFilter);
-  on('v14Quick', 'click', v14OpenQuick);
   on('v14Due', 'click', () => { try{ x5openDue(); }catch(e){} });
 
   on('btnTagMgr', 'click', v14OpenTags);
@@ -13108,6 +13142,169 @@ window.v14 = {
   openQuick: v14OpenQuick, openSnaps: v14OpenSnaps, snapMake: v14SnapMake,
   tagColor: v14TagColor, expInfo: v14ExpInfo, inLoc: v14InLoc, path: v14ItemPath
 };
+})();
+</script>
+
+<script>
+/* ==================================================================
+   v1.4.1：长按首页「＋」进入快捷录入 + 一次性的新功能小提示
+   ================================================================== */
+(function(){
+  const HOLD = 420;
+  const TIP_KEY = 'item-locator-lp-tip-141';
+  let timer = null, hintEl = null, pressed = false, sx = 0, sy = 0;
+
+  function fab(){ return document.getElementById('btnAdd'); }
+  function hint(){
+    if(hintEl && document.body.contains(hintEl)) return hintEl;
+    hintEl = document.createElement('div');
+    hintEl.className = 'lp-hint';
+    hintEl.textContent = '松开进入快捷录入';
+    document.body.appendChild(hintEl);
+    return hintEl;
+  }
+  function clearHold(){
+    if(timer){ clearTimeout(timer); timer = null; }
+    const f = fab(); if(f) f.classList.remove('lp');
+    if(hintEl) hintEl.classList.remove('on');
+    pressed = false;
+  }
+  function startHold(e){
+    if(e && e.pointerType === 'mouse' && typeof e.button === 'number' && e.button !== 0) return;
+    if(!window.v14 || typeof window.v14.openQuick !== 'function') return;
+    clearHold();
+    pressed = true;
+    sx = e.clientX || 0; sy = e.clientY || 0;
+    const f = fab();
+    if(f) f.classList.add('lp');
+    hint().classList.add('on');
+    try{ if(navigator.vibrate) navigator.vibrate(8); }catch(err){}
+    timer = setTimeout(()=>{
+      timer = null;
+      window.__lpFired = true;
+      clearHold();
+      try{ if(navigator.vibrate) navigator.vibrate(14); }catch(err){}
+      try{ window.v14.openQuick(); }catch(err){ console.warn('[lp]', err); }
+    }, HOLD);
+  }
+  function moveHold(e){
+    if(!pressed) return;
+    if(Math.abs((e.clientX || 0) - sx) > 12 || Math.abs((e.clientY || 0) - sy) > 12) clearHold();
+  }
+  function bindFab(){
+    const f = fab();
+    if(!f || f.dataset.lpBound === '1') return;
+    f.dataset.lpBound = '1';
+    f.addEventListener('pointerdown', startHold);
+    f.addEventListener('pointerup', clearHold);
+    f.addEventListener('pointercancel', clearHold);
+    f.addEventListener('pointerleave', clearHold);
+    f.addEventListener('pointermove', moveHold);
+    f.addEventListener('contextmenu', e => e.preventDefault());
+  }
+
+  /* ---------- 仿新手引导样式的提示 ---------- */
+  function tipBusy(){
+    const on = id => { const el = document.getElementById(id); return !!(el && el.classList.contains('open')); };
+    if(on('welcome') || on('gate') || on('updateModal') || on('dueModal')) return true;
+    try{ if(typeof sheetStack !== 'undefined' && sheetStack && sheetStack.length) return true; }catch(e){}
+    return false;
+  }
+  function layoutTip(el){
+    const spot = document.getElementById('tourSpot');
+    const tip = document.getElementById('tourTip');
+    const arrow = document.getElementById('tourArrow');
+    if(!spot || !tip || !arrow) return;
+    const r = el.getBoundingClientRect();
+    const pad = 8;
+    spot.style.left = (r.left - pad) + 'px';
+    spot.style.top = (r.top - pad) + 'px';
+    spot.style.width = (r.width + pad * 2) + 'px';
+    spot.style.height = (r.height + pad * 2) + 'px';
+
+    tip.style.visibility = 'hidden';
+    tip.style.left = '0px'; tip.style.top = '0px';
+    const tw = tip.offsetWidth || 290;
+    const th = tip.offsetHeight || 150;
+    const left = Math.min(Math.max(12, r.right - tw), window.innerWidth - tw - 12);
+    const below = r.bottom + 18;
+    let top, side;
+    if(below + th + 12 <= window.innerHeight){ top = below; side = 'top'; }
+    else { top = Math.max(12, r.top - th - 18); side = 'bottom'; }
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.style.visibility = '';
+
+    const ar = Math.max(18, Math.min(tw - 30, r.left + r.width / 2 - left - 7));
+    arrow.style.left = ar + 'px';
+    if(side === 'top'){ arrow.style.top = '-6px'; arrow.style.bottom = 'auto'; }
+    else { arrow.style.bottom = '-6px'; arrow.style.top = 'auto'; }
+  }
+  function closeTip(){
+    window.__lpTipOpen = false;
+    const t = document.getElementById('tour');
+    if(t) t.classList.remove('open');
+    const skip = document.getElementById('tourSkip');
+    if(skip) skip.style.display = '';
+    const next = document.getElementById('tourNext');
+    if(next){ next.textContent = '下一步'; next.style.marginLeft = ''; }
+    try{ localStorage.setItem(TIP_KEY, '1'); }catch(e){}
+  }
+  function showTip(){
+    const f = fab();
+    const t = document.getElementById('tour');
+    try{ if(typeof hideNag === 'function') hideNag(); }catch(e){}
+    if(!f || !t || window.__lpTipOpen) return false;
+    window.__lpTipOpen = true;
+    window.__lpTipClose = closeTip;
+    const step = document.getElementById('tourStep');
+    const title = document.getElementById('tourTitle');
+    const text = document.getElementById('tourText');
+    const skip = document.getElementById('tourSkip');
+    const next = document.getElementById('tourNext');
+    if(step) step.textContent = '新功能';
+    if(title) title.textContent = '长按「＋」快速录入';
+    if(text) text.textContent = '按住右下角的「＋」不放，就能进入快捷录入，连着记好几样东西；单击还是原来的新增。';
+    if(skip) skip.style.display = 'none';
+    if(next){ next.textContent = '知道了'; next.style.marginLeft = 'auto'; }
+    t.classList.add('open');
+    setTimeout(()=>{ try{ layoutTip(f); }catch(e){} }, 140);
+    window.addEventListener('resize', ()=>{ if(window.__lpTipOpen) layoutTip(f); }, { passive:true });
+    return true;
+  }
+  function scheduleTip(){
+    let seen = '';
+    try{ seen = localStorage.getItem(TIP_KEY) || ''; }catch(e){}
+    if(seen) return;
+    let tourDone = '';
+    try{ tourDone = localStorage.getItem('item-locator-tour-done') || ''; }catch(e){}
+    if(tourDone !== '1') return;       /* 第一次用的人先走新手引导 */
+    let tries = 0;
+    const tick = ()=>{
+      if(window.__lpTipOpen) return;
+      let done = ''; try{ done = localStorage.getItem(TIP_KEY) || ''; }catch(e){}
+      if(done) return;
+      if(window.__lpFired){            /* 已经自己长按用过，就不用再提示了 */
+        try{ localStorage.setItem(TIP_KEY, '1'); }catch(e){}
+        return;
+      }
+      const quickEl = document.getElementById('v14QuickSheet');
+      if(quickEl && quickEl.classList.contains('open')) return;
+      if(!tipBusy() && showTip()) return;
+      tries++;
+      if(tries < 40) setTimeout(tick, 800);
+    };
+    setTimeout(tick, 1100);
+  }
+
+  function boot(){
+    bindFab();
+    scheduleTip();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else setTimeout(boot, 60);
+
+  window.v14lp = { show: showTip, close: closeTip, hold: HOLD };
 })();
 </script>
 </body>
