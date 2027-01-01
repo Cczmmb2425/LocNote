@@ -620,7 +620,7 @@ html[data-mode="dark"] .logo,html[data-mode="dark"] .about-logo{box-shadow:0 6px
 .lock{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,22,35,.5);backdrop-filter:blur(6px)}
 .lock.open{display:flex}
 .lock-card{
-  width:100%;max-width:340px;background:#fff;border-radius:24px;
+  width:100%;max-width:320px;background:#fff;border-radius:24px;
   padding:24px 22px 20px;text-align:center;box-shadow:0 20px 50px rgba(10,20,40,.25);
   animation:pin .28s ease both;max-height:90vh;overflow-y:auto;
 }
@@ -712,7 +712,7 @@ html[data-mode="dark"] .logo,html[data-mode="dark"] .about-logo{box-shadow:0 6px
 }
 .modal.open{display:flex}
 .modal-card{
-  width:100%;max-width:380px;max-height:calc(100dvh - 40px);overflow-y:auto;background:#fff;
+  width:100%;max-width:320px;max-height:calc(100dvh - 40px);overflow-y:auto;background:#fff;
   border-radius:24px;padding:22px 18px 18px;box-shadow:0 20px 50px rgba(10,20,40,.25);
   animation:pin .26s ease both;
 }
@@ -1122,7 +1122,7 @@ html[data-mode="dark"] .ai-res .rl{color:#8d9aad}
 html[data-mode="dark"] .ai-del{background:#3a1f22;color:#ff8b8f}
 
 /* ============ 设置：搜索 + 分组 ============ */
-.set-search{position:relative;z-index:5;display:flex;align-items:center;gap:8px;margin:0 0 4px;padding:8px 12px;border-radius:14px;background:#f4f7fc;border:1px solid #e6edf8}
+.set-search{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin:0 0 4px;padding:8px 12px;border-radius:14px;background:#f4f7fc;border:1px solid #e6edf8}
 html[data-mode="dark"] .set-search{background:#161d28;border-color:#242f3d}
 .set-search input{flex:1;border:none;background:transparent;font-size:13.5px;color:#22304a;min-width:0}
 .set-search input:focus{outline:none}
@@ -2119,7 +2119,7 @@ html[data-fs="xl"] .modal-card{zoom:1}
 .modal .modal-card,
 .modal-card.weui-dialog{
   position:relative;top:auto;left:auto;right:auto;bottom:auto;
-  transform:none;width:100%;max-width:380px;
+  transform:none;width:100%;max-width:320px;
   max-height:calc(100dvh - 96px);overflow-y:auto;
 }
 
@@ -2447,7 +2447,7 @@ body, body[data-weui-theme="dark"], body[data-weui-theme="light"]{
    ================================================================ */
 
 /* 33a. 确认弹窗：底边收到按钮行下沿；标题上方、左右内边距都收窄，文字区更宽 */
-#confirmModal .modal-card.weui-dialog{padding:14px 10px 0;overflow:hidden;border-radius:20px;max-width:356px}
+#confirmModal .modal-card.weui-dialog{padding:14px 10px 0;overflow:hidden;border-radius:20px;max-width:300px}
 #confirmModal .weui-dialog__hd{padding:2px 2px 8px}
 #confirmModal .weui-dialog__bd{padding:0 4px 18px}
 #confirmModal .weui-dialog__ft{margin:0 -10px 0}
@@ -2798,13 +2798,6 @@ window.v14CopyItem = function(){};
       <label>存放位置（文字描述）</label>
       <input class="input" id="fLoc" placeholder="如：家 / 客厅 / 电视柜抽屉" maxlength="60" list="locList" autocomplete="off">
       <datalist id="locList"></datalist>
-      <div class="lv-row">
-        <div class="lv-cell"><span class="lv-tag">一级</span><input class="input" id="fLoc1" placeholder="家" maxlength="12" list="locL1" autocomplete="off"></div>
-        <div class="lv-cell"><span class="lv-tag">二级</span><input class="input" id="fLoc2" placeholder="客厅" maxlength="12" list="locL2" autocomplete="off"></div>
-        <div class="lv-cell"><span class="lv-tag">三级</span><input class="input" id="fLoc3" placeholder="电视柜" maxlength="12" list="locL3" autocomplete="off"></div>
-      </div>
-      <datalist id="locL1"></datalist><datalist id="locL2"></datalist><datalist id="locL3"></datalist>
-      <div class="lv-hint">分层填会按「家 / 客厅 / 电视柜」拼成上面的位置；也可以只写上面一格，随便写。分层后首页可以按位置一层层找。</div>
     </div>
 
     <div class="field">
@@ -3375,7 +3368,7 @@ window.v14CopyItem = function(){};
   <div class="sheet-body ai-card">
     <div class="ai-msgs" id="aiMsgs"></div>
     <div class="ai-tabs" id="aiTabs">
-      <button class="ai-tab on" data-mode="new">新增物品</button>
+      <button class="ai-tab" data-mode="new">新增物品</button>
       <button class="ai-tab" data-mode="del">删除物品</button>
       <button class="ai-tab" data-mode="find">查找物品</button>
     </div>
@@ -4106,11 +4099,6 @@ function renderChips(){
     const emo = c === '全部' ? '🗂️' : (c === '未分类' ? '<span class="chip-emo-dot"></span>' : catEmoji(c));
     return `<button class="chip ${c === state.category ? 'on' : ''}" data-cat="${esc(c)}"><span class="chip-emo">${emo}</span>${esc(c)}</button>`;
   }).join('');
-  const act = $('#catChips').querySelector('.chip.on');
-  if(act && act.dataset.cat !== '全部'){
-    const el = $('#catChips');
-    el.scrollLeft = Math.max(0, act.offsetLeft - 16);
-  }
   syncChipsFade();
 }
 function syncChipsFade(){
@@ -7590,10 +7578,10 @@ $('#fbQuery').onclick = ()=> goFeedback('query');
    版本 / 更新提醒 / 首次引导 / 通知
    ================================================================== */
 /* 版本号规则：主版本 + 修复序号，例 1.1.1_1 表示 1.1.1 的第 1 次修复；修复序号为 0 时省略后缀 */
-const BASE_VERSION = '1.4.1';
+const BASE_VERSION = '1.4.2';
 const BUILD_REV = 0;   /* 已取消修订号：版本号不再带 _x 后缀 */
 /* 构建日期 yyyymmdd：关于页点版本号时显示的完整版本用 */
-const BUILD_DATE = '20261230';   /* 安装包构建日期，与版本号无关 */
+const BUILD_DATE = '20270101';   /* 安装包构建日期，与版本号无关 */
 /* 版本号格式：vx.x.x_x，主版本与修复序号之间用下划线 */
 const APP_VERSION = BASE_VERSION;   /* 只保留主版本 x.x.x */
 const baseVer = v => String(v || '').split(/[_-]/)[0];
@@ -7611,6 +7599,25 @@ if(IS_ANDROID) document.documentElement.classList.add('is-android');
 /* 第一个版本只写 release（显示「LocNote 正式发布」）；之后的版本写 intro 简介 +
    groups 分类分点，每条 type 为「新增」「调整」或「修复」：新增写加了什么，调整写原样+为什么改，修复写原来错在哪。 */
 const CHANGELOG = [
+  {
+    v:'1.4.2', date:'2027-01-01', beta:false,
+    intro:'这次主要收掉了几处界面细节：位置改回一格自由填写，对话框更窄、文字居中，分类选择时列表不再跳动；另外修了快捷录入和小N助手的几个小问题。',
+    highlight:'位置回到单格填写；去掉最近搜索；对话框收窄居中；分类/位置栏不再自动滚动；快捷录入选分类后保留已填内容。',
+    groups:[
+      { cat:'优化', items:[
+        { text:'存放位置改回一个文本框自由填写，去掉一级 / 二级 / 三级分级输入（记录物品 · 批量改位置）' },
+        { text:'对话框整体收窄，按钮上方的文字居中显示（全应用）' },
+        { text:'去掉首页的「最近搜索」记录，设置里对应的开关一并移除（首页搜索）' },
+        { text:'长按「＋」时的提示改为「长按进入快捷录入」（首页）' }
+      ]},
+      { cat:'修复', items:[
+        { text:'小N助手的「新增物品」默认不选中，点一下才选中；没选方式时不会误当成新增发送（小N助手）' },
+        { text:'快捷录入选好分类后，已经填好的物品名称和位置不再清空（快捷录入）' },
+        { text:'设置里的搜索框不再叠到标题栏上方（设置）' },
+        { text:'点分类或位置后只高亮当前项，列表不再自动滚到最左边（首页）' }
+      ]}
+    ]
+  },
   {
     v:'1.4.1', date:'2026-12-30', beta:false,
     intro:'这次只动了一处入口：按住右下角的「＋」不放，就能连着记好几样东西；单击还是原来的新增。工具条上的「快捷录入」按钮去掉了，首页更清爽。',
@@ -8583,7 +8590,7 @@ const AI_KEY = 'item-locator-ai';
 const AI_HINT_KEY = 'item-locator-ai-hint';
 let aiMsgs = [];
 let aiBusy = false;
-let aiMode = 'new';
+let aiMode = '';
 
 function aiOn(){ return lsGet(AI_KEY) === '1'; }
 function aiHintWanted(){ return lsGet(AI_HINT_KEY) !== '0'; }
@@ -9020,6 +9027,7 @@ function aiInputSend(){
   const el = $('#aiInput');
   let v = el.value.trim();
   if(!v || aiBusy) return;
+  if(!aiMode){ toast('先选一种方式：新增 / 删除 / 查找'); el.focus(); return; }
   if(aiMode === 'find' && !/^查找物品[：:]/.test(v)) v = '查找物品：' + v;
   el.value = '';
   el.style.height = 'auto';
@@ -10274,7 +10282,7 @@ function x5init(){
     const c = x5cmds()[+b.dataset.cmd];
     if(!c) return;
     const inp = document.querySelector('#aiInput');
-    if(aiMode === 'find'){
+    if(aiMode !== 'new'){
       aiMode = 'new';
       document.querySelectorAll('.ai-tab').forEach(t=> t.classList.toggle('on', t.dataset.mode === 'new'));
       inp.placeholder = '说一句话，我来整理成物品记录';
@@ -10894,14 +10902,7 @@ function histGet(){
   try{ const a = JSON.parse(lsGet(S_HIST) || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; }
   catch(e){ return []; }
 }
-function histPush(k){
-  k = String(k || '').trim();
-  if(!k || !histEnabled()) return;
-  const a = histGet().filter(x => x !== k);
-  a.unshift(k);
-  lsSet(S_HIST, JSON.stringify(a.slice(0, 8)));
-  renderHist();
-}
+function histPush(k){}
 function fxCount(){
   const f = window.__fxState;
   let n = 0;
@@ -10981,13 +10982,7 @@ function renderFx(){
 }
 function renderHist(){
   const box = Q('#histRow');
-  if(!box) return;
-  const a = (fxEnabled() && histEnabled()) ? histGet() : [];
-  if(!a.length){ box.innerHTML = ''; box.style.display = 'none'; return; }
-  box.style.display = 'flex';
-  box.style.marginTop = '12px';
-  box.innerHTML = '<span class="x-hint" style="margin:2px 4px 0 0;white-space:nowrap">最近</span>'
-    + a.map(k => `<button class="hist-chip" data-hist="${esc(k)}">${esc(k)}</button>`).join('');
+  if(box){ box.innerHTML = ''; box.style.display = 'none'; }
 }
 
 /* 筛选下拉：改一项就即时生效 */
@@ -11400,21 +11395,16 @@ function injectSettings(){
   /* 功能页：筛选与历史开关 */
   const fp = Q('#settingsBody .set-page[data-page="feat"]');
   if(fp && !Q('#fxSetItem')){
-    const it = setItem(`<div class="set-item" id="fxSetItem" data-key="搜索筛选 shaixuan 搜索历史 lishi sousuo">
+    const it = setItem(`<div class="set-item" id="fxSetItem" data-key="搜索筛选 shaixuan 搜索">
       <div class="switch-row">
         <div><div class="t">搜索筛选</div><div class="d">搜索框下面多一排筛选：时间、借出、已取走、标签</div></div>
         <div class="switch" id="swFx"></div>
       </div>
-      <div class="switch-row" style="margin-top:14px">
-        <div><div class="t">搜索历史</div><div class="d">记住最近搜过的词，点一下就能再搜</div></div>
-        <div class="switch" id="swHist"></div>
-      </div>
     </div>`);
     fp.insertBefore(it, fp.children[1] || null);
   }
-  const sf = Q('#swFx'), sh = Q('#swHist');
+  const sf = Q('#swFx');
   if(sf) sf.classList.toggle('on', fxEnabled());
-  if(sh) sh.classList.toggle('on', histEnabled());
   try{ cardifySettings(); }catch(e){}
   const dd = Q('#dlDirDesc');
   if(dd) dd.textContent = '当前：' + downloadDirText();
@@ -11475,11 +11465,6 @@ document.addEventListener('click', e => {
     PUT(FX_ON, fxEnabled() ? '0' : '1');
     Q('#swFx').classList.toggle('on', fxEnabled());
     renderFx(); renderList(); return;
-  }
-  if(e.target.closest('#swHist')){
-    PUT(H_ON, histEnabled() ? '0' : '1');
-    Q('#swHist').classList.toggle('on', histEnabled());
-    renderHist(); return;
   }
   if(e.target.closest('#btnOverview')){ overviewSheet(); return; }
   if(e.target.closest('#btnDlDir')){
@@ -12098,42 +12083,21 @@ function v14InLoc(it, prefix){
   return true;
 }
 function v14PathFromForm(loc){
-  const parts = ['#fLoc1','#fLoc2','#fLoc3'].map(sel => { const el = $(sel); return el ? el.value.trim() : ''; });
-  if(parts.some(Boolean)) return parts.filter(Boolean);
   return v14SplitLoc(loc);
 }
-function v14ComposeLoc(){
-  const raw = ['#fLoc1','#fLoc2','#fLoc3'].map(sel => { const el = $(sel); return el ? el.value.trim() : ''; });
-  let last = -1;
-  raw.forEach((x, i) => { if(x) last = i; });
-  const parts = raw.slice(0, last + 1).filter(Boolean);
-  const main = $('#fLoc');
-  if(main && parts.length) main.value = parts.join(' / ');
-}
+function v14ComposeLoc(){}
 function v14FillLocLists(){
-  const lv = [[], [], []];
   const all = [];
   x5live().forEach(it => {
-    const p = v14ItemPath(it);
-    p.forEach((x, i) => { if(i < 3 && x && lv[i].indexOf(x) < 0) lv[i].push(x); });
     if(it.location && all.indexOf(it.location) < 0) all.push(it.location);
   });
   const put = (sel, arr) => {
     const el = $(sel);
     if(el) el.innerHTML = arr.slice(0, 60).map(v => '<option value="' + esc(v) + '"></option>').join('');
   };
-  put('#locL1', lv[0]); put('#locL2', lv[1]); put('#locL3', lv[2]);
   put('#locList', all);
 }
 function v14FillLocForm(item){
-  const p = item ? v14ItemPath(item) : [];
-  ['#fLoc1','#fLoc2','#fLoc3'].forEach((sel, i) => {
-    const el = $(sel);
-    if(el){
-      el.value = p[i] || '';
-      el.oninput = v14ComposeLoc;
-    }
-  });
   v14FillLocLists();
 }
 
@@ -12690,6 +12654,8 @@ function v14OpenQuick(){
 }
 function v14RenderQuick(){
   const box = document.getElementById('v14QuickSheetBody');
+  const pv = document.getElementById('qaName') ? document.getElementById('qaName').value : '';
+  const pl = document.getElementById('qaLoc') ? document.getElementById('qaLoc').value : '';
   const recentLoc = [];
   x5live().slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).forEach(it => {
     if(it.location && recentLoc.indexOf(it.location) < 0) recentLoc.push(it.location);
@@ -12720,12 +12686,16 @@ function v14RenderQuick(){
   }
   html += '</div>';
   box.innerHTML = html;
+  const nameEl0 = document.getElementById('qaName');
+  const locEl0 = document.getElementById('qaLoc');
+  if(nameEl0) nameEl0.value = pv;
+  if(locEl0) locEl0.value = pl;
 
   box.querySelectorAll('[data-qaloc]').forEach(b => {
     b.onclick = () => { document.getElementById('qaLoc').value = b.dataset.qaloc; };
   });
   box.querySelectorAll('[data-qacat]').forEach(b => {
-    b.onclick = () => { qaCat = b.dataset.qacat; v14RenderQuick(); };
+    b.onclick = () => { qaCat = b.dataset.qacat; box.querySelectorAll('[data-qacat]').forEach(x => x.classList.toggle('on', x === b)); };
   });
   box.querySelectorAll('[data-qadel]').forEach(b => {
     b.onclick = async () => {
@@ -12930,23 +12900,20 @@ function v14BatchLoc(){
     '<div class="modal-card" style="text-align:left">' +
       '<h3 style="text-align:center">批量改位置</h3>' +
       '<p class="sub" style="text-align:center" id="v14blSub">把选中的物品放到同一个位置</p>' +
-      '<div class="lv-row" style="margin-top:16px">' +
-        '<div class="lv-cell"><span class="lv-tag">一级</span><input class="input" id="v14bl1" maxlength="12" placeholder="家" list="locL1"></div>' +
-        '<div class="lv-cell"><span class="lv-tag">二级</span><input class="input" id="v14bl2" maxlength="12" placeholder="客厅" list="locL2"></div>' +
-        '<div class="lv-cell"><span class="lv-tag">三级</span><input class="input" id="v14bl3" maxlength="12" placeholder="电视柜" list="locL3"></div>' +
-      '</div>' +
-      '<p class="x-hint">只填第一层也行。留空则不改位置。</p>' +
+      '<div class="field" style="margin-top:14px"><label>位置（留空则不改位置）</label>' +
+        '<input class="input" id="v14bl1" maxlength="60" placeholder="如：家 / 客厅 / 电视柜" list="locList"></div>' +
+      '<p class="x-hint">留空则不改位置。</p>' +
       '<div class="btn-row" style="margin-top:18px">' +
         '<button class="btn btn-ghost" data-vclose="1">取消</button>' +
         '<button class="btn btn-primary" id="v14blOk">确定</button>' +
       '</div>' +
     '</div>');
   document.getElementById('v14blSub').textContent = '把选中的 ' + list.length + ' 件物品放到同一个位置';
-  ['#v14bl1','#v14bl2','#v14bl3'].forEach(id => { const i = $(id); if(i) i.value = ''; });
+  const li = $('#v14bl1'); if(li) li.value = '';
   document.getElementById('v14blOk').onclick = async () => {
-    const parts = ['#v14bl1','#v14bl2','#v14bl3'].map(id => { const i = $(id); return i ? i.value.trim() : ''; }).filter(Boolean);
-    if(!parts.length){ toast('先写一个位置'); return; }
-    const loc = parts.join(' / ');
+    const loc = (li ? li.value : '').trim();
+    if(!loc){ toast('先写一个位置'); return; }
+    const parts = v14SplitLoc(loc);
     const items = batchList();
     try{
       for(const it of items){
@@ -13159,7 +13126,7 @@ window.v14 = {
     if(hintEl && document.body.contains(hintEl)) return hintEl;
     hintEl = document.createElement('div');
     hintEl.className = 'lp-hint';
-    hintEl.textContent = '松开进入快捷录入';
+    hintEl.textContent = '长按进入快捷录入';
     document.body.appendChild(hintEl);
     return hintEl;
   }
