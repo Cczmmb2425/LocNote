@@ -2737,7 +2737,7 @@ window.v14CopyItem = function(){};
     </div>
     <div class="weui-msg__opr-area"><p class="weui-btn-area"><button type="button" class="weui-btn weui-btn_primary" id="emptyAdd">记录第一件东西</button></p></div>
   </div>
-  <div class="site-sign">2026 LocNote</div>
+  <div class="site-sign">2027 LocNote</div>
 </div>
 
 <div class="batch-bar" id="batchBar">
@@ -7601,7 +7601,7 @@ if(IS_ANDROID) document.documentElement.classList.add('is-android');
 const CHANGELOG = [
   {
     v:'1.4.2', date:'2027-01-01', beta:false,
-    intro:'这次主要收掉了几处界面细节：位置改回一格自由填写，对话框更窄、文字居中，分类选择时列表不再跳动；另外修了快捷录入和小N助手的几个小问题。',
+    intro:'启航，2027\n新年快乐🎇\n这次主要收掉了几处界面细节：位置改回一格自由填写，对话框更窄、文字居中，分类选择时列表不再跳动；另外修了快捷录入和小N助手的几个小问题。',
     highlight:'位置回到单格填写；去掉最近搜索；对话框收窄居中；分类/位置栏不再自动滚动；快捷录入选分类后保留已填内容。',
     groups:[
       { cat:'优化', items:[
@@ -8016,7 +8016,7 @@ function hmLogHTML(cur){
   }).join('');
   return `<div class="hm-hot"><span class="hm-hot-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6L4.7 9.8l4.6-1.7L11 3.5z"/><path d="M18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8L18 15z"/></svg></span><b>✨ 本次更新亮点</b></div>
     ${cur.highlight ? `<p class="hm-intro" style="margin:6px 0 12px">${esc(cur.highlight)}</p>` : ''}
-    ${intro ? `<div class="hm-sect">版本详情</div><p class="hm-intro">${esc(intro)}</p>` : ''}
+    ${intro ? `<div class="hm-sect">版本详情</div><p class="hm-intro">${esc(intro).replace(/\n/g, '<br>')}</p>` : ''}
     ${mods || '<p class="hm-li"><span class="hm-n">1.</span><span>本版以细节优化与问题修复为主。</span></p>'}`;
 }
 function logBodyHTML(cur){ return hmLogHTML(cur); }
